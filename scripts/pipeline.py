@@ -25,15 +25,22 @@ from __future__ import division
 
 import os
 
+import os
+import gc
 try:
     from mpi4py import MPI
-    MPI_SIZE = MPI.COMM_WORLD.size
-    RANK=MPI.COMM_WORLD.rank
-    LOCAL_RANK = MPI.COMM_WORLD.Split_type(MPI.COMM_TYPE_SHARED).rank
+    import DDFacet.Other.MPIManager
+    MPI_SIZE = DDFacet.Other.MPIManager.SIZE
+    RANK=DDFacet.Other.MPIManager.RANK
+    LOCAL_RANK = DDFacet.Other.MPIManager.LOCAL_RANK
+    NODE_ID = DDFacet.Other.MPIManager.NODE_ID
 except:
     MPI_SIZE = 0
     RANK=0
     LOCAL_RANK=0
+    NODE_ID=0
+    
+MAIN_PROCESS_RANKS=("%i,%i,%i,%i"%(RANK,LOCAL_RANK,NODE_ID,MPI_SIZE))
 
 USE_MPI=(MPI_SIZE>1)
 
@@ -1552,8 +1559,8 @@ def main(o):
         
     DoResetCounter=0
     mpi_manager.Print("run MemMobitor")
-    run("env DDF_FORCE_NOT_USE_MPI=1 env MAIN_PROCESS_RANKS=%i,%i MemMonitor.py --Mode Dump --Reset %i &"%(RANK,LOCAL_RANK,DoResetCounter),dryrun=o['dryrun'],mpiManager=MPI_Manager,local_rank=0)
-    run("env DDF_FORCE_NOT_USE_MPI=1 env MAIN_PROCESS_RANKS=%i,%i IOMonitor.py --Mode Dump --Reset %i &"%(RANK,LOCAL_RANK,DoResetCounter),dryrun=o['dryrun'],mpiManager=MPI_Manager,local_rank=0)
+    run("env DDF_FORCE_NOT_USE_MPI=1 env MAIN_PROCESS_RANKS=%s MemMonitor.py --Mode Dump --Reset %i &"%(MAIN_PROCESS_RANKS,DoResetCounter),dryrun=o['dryrun'],mpiManager=MPI_Manager,local_rank=0)
+    run("env DDF_FORCE_NOT_USE_MPI=1 env MAIN_PROCESS_RANKS=%s IOMonitor.py --Mode Dump --Reset %i &"%(MAIN_PROCESS_RANKS,DoResetCounter),dryrun=o['dryrun'],mpiManager=MPI_Manager,local_rank=0)
     mpi_manager.Print("Barrier after Monitors")
     if USE_MPI: MPI.COMM_WORLD.Barrier()
     mpi_manager.Print("   ... barrier ok")
