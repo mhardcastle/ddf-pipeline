@@ -23,6 +23,38 @@ def test_phase_invariant_diff_detects_a_real_change():
     assert phase_invariant_diff(g, g2) > 0.05
 
 
+def test_projection_is_exact_for_the_degeneracy():
+    from scripts.compare_sols import residual_fraction
+
+    g = _g(0)
+    factor = np.exp(2j * np.pi * np.random.default_rng(1).random((2, 1, 1, 3)))
+    assert np.nanmax(residual_fraction(g, g * factor)) < 1e-12
+
+
+def test_projection_does_not_blow_up_on_a_weak_reference_antenna():
+    """The regression that made a 2-node pair report a 17.2 gain difference."""
+    from scripts.compare_sols import residual_fraction
+
+    g = _g(0)
+    g[..., 0, :] *= 1e-3  # antenna 0 is weak in *both* runs
+    rng = np.random.default_rng(3)
+    factor = np.exp(2j * np.pi * rng.random((2, 1, 1, 3)))
+    noise = 1 + 0.01 * (rng.standard_normal(g.shape)
+                        + 1j * rng.standard_normal(g.shape)) / np.sqrt(2)
+    g2 = g * factor * noise
+    assert phase_invariant_diff(g, g2) > 1.0  # ~20, purely from dividing by g[0]
+    assert np.nanmax(residual_fraction(g, g2)) < 0.1
+
+
+def test_projection_detects_a_real_per_antenna_change():
+    from scripts.compare_sols import residual_fraction
+
+    g = _g(0)
+    g2 = g.copy()
+    g2[..., 2, :] *= 1.5
+    assert np.nanmax(residual_fraction(g, g2)) > 0.05
+
+
 def test_direction_order_matches_reordered_runs():
     ra = np.array([0.30, 0.10, 0.20])
     dec = np.array([0.00, 0.00, 0.00])

@@ -43,10 +43,43 @@ def direction_order(ra, dec):
 
 
 def phase_invariant_diff(g_a, g_b):
-    """g_a, g_b: (nt, nch, na, nd). Removes the global complex factor per slot."""
+    """g_a, g_b: (nt, nch, na, nd). Removes the global complex factor per slot.
+
+    Dividing by antenna 0 is exact for the degeneracy but amplifies any error by
+    1/|g_0|: when the reference antenna is nearly flagged the number explodes for
+    reasons that have nothing to do with the solver. Kept for continuity; prefer
+    ``residual_fraction``, which fits the factor instead of assuming an antenna.
+    """
     a = g_a / g_a[..., :1, :]
     b = g_b / g_b[..., :1, :]
     return float(np.nanmax(np.abs(a - b)))
+
+
+def fit_degeneracy(g_a, g_b):
+    """Per-slot complex factor c (shape (nt, nch, 1, nd)) with g_b ~ c * g_a.
+
+    Least squares over the antenna axis, per (time, channel, direction) slot: that
+    is exactly the set of factors the self-calibration degeneracy allows.
+    """
+    num = np.nansum(g_b * np.conj(g_a), axis=-2, keepdims=True)
+    den = np.nansum(np.abs(g_a) ** 2, axis=-2, keepdims=True)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return num / den
+
+
+def residual_fraction(g_a, g_b):
+    """Per-slot fraction of gain power in g_b not explained by a global factor.
+
+    Returns shape (nt, nch, nd), in [0, ~1]: 0 means the two runs are the same
+    solutions up to the degeneracy, 1 means they are unrelated. Bounded, so a
+    single bad antenna cannot masquerade as a catastrophic difference.
+    """
+    c = fit_degeneracy(g_a, g_b)
+    r = g_b - c * g_a
+    num = np.nansum(np.abs(r) ** 2, axis=-2)
+    den = np.nansum(np.abs(g_b) ** 2, axis=-2)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.sqrt(num / den)
 
 
 def main(argv=None):
@@ -75,8 +108,32 @@ def main(argv=None):
         return 1
 
     d = phase_invariant_diff(ga[..., ia], gb[..., ib])
-    verdict = "ok" if d <= args.tol else "DIFFERS"
-    print("max phase-invariant gain diff = %.4f (tol %.3f) %s" % (d, args.tol, verdict))
+    rho = residual_fraction(ga[..., ia], gb[..., ib])
+    finite = np.isfinite(rho)
+    print("max diffs (legacy, antenna-0 normalised) = %.4f  <- explodes if the reference antenna is weak"
+          % d)
+    print("median |g[ant0]| = %.3e (a) / %.3e (b)" % (
+        float(np.nanmedian(np.abs(ga[..., 0, :]))),
+        float(np.nanmedian(np.abs(gb[..., 0, :])))))
+    if not finite.any():
+        print("incomparable: no finite solution slots")
+        return 1
+    r = rho[finite]
+    p50, p90, p99 = np.percentile(r, [50, 90, 99])
+    print("degeneracy-projected residual: p50=%.4f p90=%.4f p99=%.4f max=%.4f"
+          % (p50, p90, p99, r.max()))
+    it, ich, idir = np.unravel_index(np.nanargmax(np.where(finite, rho, np.nan)), rho.shape)
+    print("worst slot: t=%d ch=%d dir=%d (ra=%.4f deg dec=%.4f deg)"
+          % (it, ich, idir, np.degrees(ra_a[ia][idir]), np.degrees(dec_a[ia][idir])))
+    c = np.abs(fit_degeneracy(ga[..., ia], gb[..., ib]))
+    c = c[np.isfinite(c)]
+    if c.size:
+        print("fitted amplitude scale |c|: median=%.3f min=%.3f max=%.3f"
+              % (np.median(c), c.min(), c.max()))
+
+    dmax = float(r.max())
+    verdict = "ok" if dmax <= args.tol else "DIFFERS"
+    print("verdict (projected max %.4f vs tol %.3f) %s" % (dmax, args.tol, verdict))
     return 0 if verdict == "ok" else 1
 
 
