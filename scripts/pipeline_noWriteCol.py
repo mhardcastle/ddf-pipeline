@@ -1161,6 +1161,29 @@ def clearcache(mslist,options):
         except OSError:
             pass
 
+def _zarr_tmpname(name):
+    """name of the store a step writes before it is renamed to name: an interrupted step leaves no store under the
+    final name, so restart=True redoes it"""
+    return name[:-len(".zarr")]+".inprogress.zarr"
+
+def _zarr_commit(tmpname,name):
+    """rename the finished store tmpname to name, replacing the store of an earlier run (as the .npz files were
+    overwritten)"""
+    import shutil
+    if not os.path.isdir(tmpname):
+        die('%s was not written'%tmpname)
+    if os.path.isdir(name) and not os.path.islink(name) and name.endswith('.zarr'):
+        warn('Replacing %s'%name)
+        shutil.rmtree(name)
+    os.rename(tmpname,name)
+
+def _smooth_zarr(InZarr,OutZarr,options,comm):
+    """SmoothSols of the zarr store InZarr into OutZarr, in-process; called by every MPI rank of comm together,
+    each smoothing a range of directions with NCPU_killms processes"""
+    from killMS import SmoothSols
+    SmoothSols.SmoothSolsZarr(InZarr,OutZarr,InterpMode=options['smoothingtype'],comm=comm,
+                              NCPU=options['NCPU_killms'],DoPBar=not options['nobar'])
+
 def smooth_solutions(mslist,ddsols,catcher=None,dryrun=False,InterpToMSListFreqs=None,SkipSmooth=False,SigmaFilterOutliers=None,
                      options=None,mpiManager=None):
     if options is None:
@@ -1169,6 +1192,9 @@ def smooth_solutions(mslist,ddsols,catcher=None,dryrun=False,InterpToMSListFreqs
     should_run, comm, size, rank = _mpi_rank0_guard()
     if not should_run:
         if comm is not None and size > 1:
+            # rank 0 merges; then all the ranks smooth together (each a range of directions)
+            for InZarr,OutZarr in comm.bcast(None, root=0):
+                _smooth_zarr(InZarr,OutZarr,options,comm)
             outname = comm.bcast(None, root=0)
             return outname
         
@@ -1198,6 +1224,12 @@ def smooth_solutions(mslist,ddsols,catcher=None,dryrun=False,InterpToMSListFreqs
             full_sollist_zarr.append(solname_zarr)
     Ustart_times = np.unique(start_times)
 
+    if InterpToMSListFreqs:
+        raise NotImplementedError("InterpToMSListFreqs (InterpSols) needs .npz solutions: merged/smoothed solutions are zarr stores")
+    # the merged and smoothed solutions are zarr stores chunked by direction. With several MPI ranks on a shared
+    # filesystem, every rank smooths a range of directions (SmoothSols in-process); otherwise SmoothSols.py runs here
+    UseMPISmooth = (comm is not None and size > 1 and mpi_manager.CheckDistributedFS())
+    SmoothTasks = []
     for start_time in Ustart_times:
         with open('solslist_%.2f.txt'%start_time,'w') as f:
             for i in range(0,len(full_sollist)):
@@ -1205,82 +1237,58 @@ def smooth_solutions(mslist,ddsols,catcher=None,dryrun=False,InterpToMSListFreqs
                     solname = full_sollist[i]
                     f.write('%s\n'%(solname))
 
-        checkname='%s_%.2f_merged.npz'%(ddsols,start_time)
-        if options['restart'] and os.path.isfile(checkname):
-            warn('Solutions file '+checkname+' already exists, not running MergeSols step')
+        mergedname='%s_%.2f_merged.zarr'%(ddsols,start_time)
+        if options['restart'] and os.path.isdir(mergedname):
+            warn('Solutions file '+mergedname+' already exists, not running MergeSols step')
         else:
-            ss='MergeSols.py --SolsFilesIn=solslist_%.2f.txt --SolFileOut=%s '%(start_time,checkname)
+            tmpname=_zarr_tmpname(mergedname)
+            ss='MergeSols.py --SolsFilesIn=solslist_%.2f.txt --SolFileOut=%s '%(start_time,tmpname)
             if SigmaFilterOutliers:
                 ss+=" --SigmaFilterOutliers %f"%SigmaFilterOutliers
             run(ss,dryrun=dryrun)
+            if not dryrun:
+                _zarr_commit(tmpname,mergedname)
 
-        checkname='%s_%.2f_smoothed.npz'%(ddsols,start_time)
-        if options['restart'] and os.path.isfile(checkname):
-            warn('Solutions file '+checkname+' already exists, not running SmoothSols step')
-            if SkipSmooth:
-                smoothoutname='%s_%.2f_merged.npz'%(ddsols,start_time)
-                smoothoutname_zarr='%s_%.2f_merged.zarr'%(ddsols,start_time)
-            else:
-                smoothoutname='%s_%.2f_smoothed.npz'%(ddsols,start_time)
-                smoothoutname_zarr='%s_%.2f_smoothed.zarr'%(ddsols,start_time)
-        elif SkipSmooth:
+        smoothedname='%s_%.2f_smoothed.zarr'%(ddsols,start_time)
+        if SkipSmooth:
             warn('Skipping smoothing Solutions file')
-            smoothoutname='%s_%.2f_merged.npz'%(ddsols,start_time)
-            smoothoutname_zarr='%s_%.2f_merged.zarr'%(ddsols,start_time)
+        elif options['restart'] and os.path.isdir(smoothedname):
+            warn('Solutions file '+smoothedname+' already exists, not running SmoothSols step')
+        elif not dryrun:
+            SmoothTasks.append((mergedname,smoothedname))
+
+    if comm is not None and size > 1:
+        # the other ranks wait in this bcast: they smooth with rank 0 (into the same temporary stores), or get
+        # nothing to do
+        comm.bcast([(m,_zarr_tmpname(sm)) for m,sm in SmoothTasks] if UseMPISmooth else [], root=0)
+    for mergedname,smoothedname in SmoothTasks:
+        tmpname=_zarr_tmpname(smoothedname)
+        if UseMPISmooth:
+            _smooth_zarr(mergedname,tmpname,options,comm)
         else:
-            run('SmoothSols.py --SolsFileIn=%s_%.2f_merged.npz --SolsFileOut=%s --InterpMode=%s --NCPU=%s'%(ddsols,start_time,checkname,options['smoothingtype'],options['NCPU_killms']),dryrun=dryrun)
-            smoothoutname='%s_%.2f_smoothed.npz'%(ddsols,start_time)
-            smoothoutname_zarr='%s_%.2f_smoothed.zarr'%(ddsols,start_time)
+            run('SmoothSols.py --SolsFileIn=%s --SolsFileOut=%s --InterpMode=%s --NCPU=%s'%(mergedname,tmpname,options['smoothingtype'],options['NCPU_killms']),dryrun=dryrun)
+        _zarr_commit(tmpname,smoothedname)
 
-
-
-        
-        if InterpToMSListFreqs:
-            interp_outname="%s_%.2f_interp.npz"%(smoothoutname,start_time)
-            checkname=interp_outname
-            if options['restart'] and os.path.isfile(checkname):
-                warn('Solutions file '+checkname+' already exists, not running InterpSols step')
-            else:
-                command="InterpSols.py --SolsFileIn %s --SolsFileOut %s --MSOutFreq %s --NCPU=%s"%(smoothoutname,interp_outname,InterpToMSListFreqs,options['NCPU_killms'])
-                run(command,dryrun=dryrun)
-
-
-        checkname=smoothoutname_zarr
-        if options['restart'] and os.path.isfile(checkname):
-            warn('Solutions file '+checkname+' already exists, not running InterpSols step')
+    for start_time in Ustart_times:
+        if SkipSmooth:
+            SolName_zarr=os.path.abspath('%s_%.2f_merged.zarr'%(ddsols,start_time))
+            suffix='_merged'
         else:
-            command="Npz2xarray.py --SolsFile=%s --TimeChunk=-1 --FreqChunk=1"%(smoothoutname)
-            run(command,dryrun=dryrun)
-
+            SolName_zarr=os.path.abspath('%s_%.2f_smoothed.zarr'%(ddsols,start_time))
+            suffix='_smoothed'
         for i in range(0,len(full_sollist)):
             if start_times[i] == start_time:
-                if not SkipSmooth:
-                    symsolname = full_sollist[i].replace(ddsols,ddsols+'_smoothed')
-                    symsolname_zarr = full_sollist_zarr[i].replace(ddsols,ddsols+'_smoothed')
-                else:
-                    symsolname = full_sollist[i].replace(ddsols,ddsols+'_merged')
-                    symsolname_zarr = full_sollist_zarr[i].replace(ddsols,ddsols+'_merged')
+                symsolname = full_sollist[i].replace(ddsols,ddsols+suffix)
+                symsolname_zarr = full_sollist_zarr[i].replace(ddsols,ddsols+suffix)
                 # always overwrite the symlink to allow the dataset to move -- costs nothing
-                if os.path.islink(symsolname):
-                    warn('Symlink ' + symsolname + ' already exists, recreating')
-                    os.unlink(symsolname)
-                if os.path.islink(symsolname_zarr):
-                    warn('Symlink ' + symsolname_zarr + ' already exists, recreating')
-                    os.unlink(symsolname_zarr)
-
-                if not SkipSmooth:
-                    SolName=os.path.abspath('%s_%.2f_smoothed.npz'%(ddsols,start_time))
-                    os.symlink(SolName,symsolname)
-                    SolName_zarr=os.path.abspath('%s_%.2f_smoothed.zarr'%(ddsols,start_time))
-                    os.symlink(SolName_zarr,symsolname_zarr)
-                else:
-                    SolName=os.path.abspath('%s_%.2f_merged.npz'%(ddsols,start_time))
-                    os.symlink(SolName,symsolname)
-                    SolName_zarr=os.path.abspath('%s_%.2f_merged.zarr'%(ddsols,start_time))
-                    os.symlink(SolName_zarr,symsolname_zarr)
+                # (a .npz symlink left by an earlier run would be read by killMS instead of the zarr store)
+                for link in (symsolname,symsolname_zarr):
+                    if os.path.islink(link):
+                        warn('Symlink ' + link + ' already exists, removing/recreating')
+                        os.unlink(link)
+                os.symlink(SolName_zarr,symsolname_zarr)
 
                 if mpiManager is not None:
-                    mpiManager.scpScatterSolutions(filenames[i],SolName,symsolname)
                     mpiManager.scpScatterSolutions(filenames[i],SolName_zarr,symsolname_zarr)
 
         if SkipSmooth:
