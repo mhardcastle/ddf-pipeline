@@ -6,7 +6,7 @@ are a by-product. Quality control therefore targets the **visibilities and solut
 and the images second.
 
 The smoke test proves the plumbing runs end to end; it says nothing about flux scale,
-astrometry, dynamic range or convergence (see `GLOSSARY.md`). This page defines the metrics
+astrometry, dynamic range or convergence. This page defines the metrics
 that turn "the run finished" into "the run produced defensible science", and where each one
 is implemented.
 

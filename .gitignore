@@ -2,7 +2,6 @@
 *.pyc
 *.o
 *.so
-site/
 __pycache__/
 # downloaded smoke inputs and run outputs
 CATALOGS.zip
