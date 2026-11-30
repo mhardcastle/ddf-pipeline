@@ -25,11 +25,11 @@ set -u
 # sources — pinned to the commits validated on Jean Zay
 git clone ${METHOD_CLONE}cyriltasse/DDFacet -b HackathonRennes ../DDFacet || true
 git -C ../DDFacet fetch --quiet --all || true
-git -C ../DDFacet checkout 675ce535422c70bb1499d00a2437657a8bfcb9ff
+git -C ../DDFacet checkout ef582a2d980594c5cc6c92af2d6dd6d20c7798c2
 
 git clone ${METHOD_CLONE}cyriltasse/killMS -b HackathonRennes ../killMS || true
 git -C ../killMS fetch --quiet --all || true
-git -C ../killMS checkout c8f178848e6effaede8bdfb97dfe7c3303dedaeb
+git -C ../killMS checkout f80239b78895880e7f1c61e0f5b57fdf36a711e5
 
 # python environment
 uv venv -p 3.10
