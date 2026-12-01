@@ -17,6 +17,7 @@ rm -r logs
 rm -rf *.ddfcache
 rm -rf SOLSDIR
 rm DD*.npz
+rm -rf DD*.zarr
 rm MaskDiffuse.pickle Noise*fits MaskDiffuse.reg MaskDiffuse.fits
 rm Predict_*
 rm _has*
