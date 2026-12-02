@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12'",
@@ -238,10 +238,31 @@ wheels = [
 
 [[package]]
 name = "casatasks"
+version = "6.7.0.31"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.12'",
+]
+dependencies = [
+    { name = "casatools", version = "6.7.0.31", source = { registry = "https://pypi.org/simple" } },
+    { name = "certifi" },
+    { name = "matplotlib" },
+    { name = "pyerfa" },
+    { name = "scipy" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2c/fd/e6c7da4262138ceffbbb1adfc647892c590e4e698d5d0f06d03af587eea3/casatasks-6.7.0.31-py3-none-any.whl", hash = "sha256:61621b22e74cd9fb1e87af0c0626e3ff1e3c6e824e4f203e60a25d623e741dec", size = 1844347, upload-time = "2025-02-25T18:08:59.901Z" },
+]
+
+[[package]]
+name = "casatasks"
 version = "6.7.5.18"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.12'",
+]
 dependencies = [
-    { name = "casatools" },
+    { name = "casatools", version = "6.7.5.18", source = { registry = "https://pypi.org/simple" } },
     { name = "certifi" },
     { name = "matplotlib" },
     { name = "pyerfa" },
@@ -253,8 +274,29 @@ wheels = [
 
 [[package]]
 name = "casatools"
+version = "6.7.0.31"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.12'",
+]
+dependencies = [
+    { name = "casaconfig" },
+    { name = "numpy" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/bc/2f/eea5cee81ea74adc42d2c23d6f053f6b72e3b9dbba405f696e1a4f52e335/casatools-6.7.0.31-cp311-cp311-macosx_14_0_arm64.whl", hash = "sha256:f54e8ed8649fd208079e09e757a8fc56e0c22b9919f92cdbb2297d6aa03f8f24", size = 73297205, upload-time = "2025-02-25T17:22:46.039Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/18/eed8145a606e8a309009b428be12affce8f08f8f7ac75dfb998e87e0fbce/casatools-6.7.0.31-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:273c80c9f378bb2fcaef29ccaae06cd10369e5a48b1771e56dc00574d90314ff", size = 182297332, upload-time = "2025-02-25T17:23:57.125Z" },
+    { url = "https://files.pythonhosted.org/packages/4e/aa/65629384da073da8fb20ccb834a0cc45d9e101014908578ff61d5dc5666e/casatools-6.7.0.31-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:aa4f21caf3dd30bc8d923a80cec0a0c1ff3a856b650ffcc3495225d108c65141", size = 73309634, upload-time = "2025-02-25T17:24:35.796Z" },
+    { url = "https://files.pythonhosted.org/packages/18/3d/1642b179ec16efc13685b3d7512fb198d7f17c289f9fcb0226c8b6e88219/casatools-6.7.0.31-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:3a9875fe68d37494f136666c401951c1f48717f8275ec79135d0896e9b4a3a02", size = 182723987, upload-time = "2025-02-25T17:25:47.482Z" },
+]
+
+[[package]]
+name = "casatools"
 version = "6.7.5.18"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.12'",
+]
 dependencies = [
     { name = "casaconfig" },
     { name = "numpy" },
@@ -706,6 +748,11 @@ mpi-support = [
     { name = "mpi4py" },
 ]
 
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "astropy", specifier = "==6.1.7" },
@@ -746,6 +793,9 @@ requires-dist = [
     { name = "zarr" },
 ]
 provides-extras = ["mpi-support"]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = ">=8" }]
 
 [[package]]
 name = "ddfacet"
@@ -1118,6 +1168,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/a9/01/15bb152d77b21318514a96f43af312635eb2500c96b55398d020c93d86ea/importlib_metadata-9.0.0.tar.gz", hash = "sha256:a4f57ab599e6a2e3016d7595cfd72eb4661a5106e787a95bcc90c7105b831efc", size = 56405, upload-time = "2026-03-20T06:42:56.999Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/38/3d/2d244233ac4f76e38533cfcb2991c9eb4c7bf688ae0a036d30725b8faafe/importlib_metadata-9.0.0-py3-none-any.whl", hash = "sha256:2d21d1cc5a017bd0559e36150c21c830ab1dc304dedd1b7ea85d20f45ef3edd7", size = 27789, upload-time = "2026-03-20T06:42:55.665Z" },
+]
+
+[[package]]
+name = "iniconfig"
+version = "2.3.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/01/e1/2069291243c926a2ff1cd706c7f3eeb9b62144bf60f77c9fb9ff2fb26bd3/iniconfig-2.3.1.tar.gz", hash = "sha256:67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960", size = 21209, upload-time = "2026-10-06T22:48:38.076Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl", hash = "sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7", size = 7552, upload-time = "2026-10-06T22:48:36.959Z" },
 ]
 
 [[package]]
@@ -2080,6 +2139,15 @@ wheels = [
 ]
 
 [[package]]
+name = "pluggy"
+version = "1.7.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/bf/db/7fc19e6f2dc92a966727031389fc2e08b558f0f25eb7403c1119ad4713cd/pluggy-1.7.0.tar.gz", hash = "sha256:d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8", size = 123304, upload-time = "2026-10-15T09:50:58.343Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl", hash = "sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec", size = 27082, upload-time = "2026-10-15T09:50:56.808Z" },
+]
+
+[[package]]
 name = "polygon3"
 version = "3.0.9.1"
 source = { registry = "https://pypi.org/simple" }
@@ -2511,6 +2579,22 @@ wheels = [
 ]
 
 [[package]]
+name = "pytest"
+version = "9.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "iniconfig" },
+    { name = "packaging" },
+    { name = "pluggy" },
+    { name = "pygments" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b", size = 1797555, upload-time = "2026-10-27T21:30:20.728Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl", hash = "sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588", size = 411776, upload-time = "2026-10-27T21:30:19.131Z" },
+]
+
+[[package]]
 name = "python-casacore"
 version = "3.7.1"
 source = { registry = "https://pypi.org/simple" }
@@ -2753,8 +2837,10 @@ name = "simms"
 version = "2.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "casatasks" },
-    { name = "casatools" },
+    { name = "casatasks", version = "6.7.0.31", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "casatasks", version = "6.7.5.18", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "casatools", version = "6.7.0.31", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "casatools", version = "6.7.5.18", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "numpy" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d0/20/4dca1e7067f69127bb458665d1dc12a60321366981517c9eeec4e1e44938/simms-2.1.0.tar.gz", hash = "sha256:9e93e42c40544321764a4191d72e3986a48647a25da9955f21acad72c4fa8f02", size = 37705, upload-time = "2026-03-20T11:06:05.727Z" }

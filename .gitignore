@@ -2,3 +2,13 @@
 *.pyc
 *.o
 *.so
+__pycache__/
+uv_cache/
+# downloaded inputs and run outputs
+CATALOGS.zip
+CATALOGS/
+Sim.tgz
+Simul-Hackaton.cfg
+DDF_MPI_*.out
+DDF_MPI_*.err
+summary.txt
