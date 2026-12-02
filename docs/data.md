@@ -17,7 +17,7 @@ decompress into `SCRATCH` for each experiment.
 
 ### LoTSS L234026 "big" — realistic, several GB
 - Measurement Sets (zip export of the folder): <https://sdrive.cnrs.fr/s/azWk38oXb6BwrRS>
-  (downloaded by `install_data_big.sh` as `lotss-big.zip`, SHA256-pinned)
+  (downloaded by `install/install_data_big.sh` as `lotss-big.zip`, SHA256-pinned)
 - List `mslist.txt`: <https://sdrive.cnrs.fr/s/YjPXwZJ62FwX6Jo>
 - List `big-mslist.txt`: <https://sdrive.cnrs.fr/s/NRHNdrLGZs6o7a4>
 - Configuration `lotss_mpi.cfg`: <https://sdrive.cnrs.fr/s/omnAgeZL5cPHAAn>
@@ -62,15 +62,15 @@ wget -O Sim.tgz https://sdrive.cnrs.fr/public.php/dav/files/PNmRiW3zc7XmEwN
 scripts/repackage_dataset.sh Sim.tgz Sim_clean.tgz   # removes 384 table.lock, prints SHA256
 ```
 
-Then update the `SIM_SHA256` pin in `install_data_jean_zay.sh` to the printed value once the
+Then update the `SIM_SHA256` pin in `install/install_data_jean_zay.sh` to the printed value once the
 clean archive is published. The same `find <dir> -name table.lock -delete` applies to an
 already-extracted dataset on `SCRATCH`.
 
 ## First run (simulated "small")
 
-1. **Install** the software on Jean Zay with `install_uv_jean_zay.sh` (loads the modules,
+1. **Install** the software on Jean Zay with `install/install_uv_jean_zay.sh` (loads the modules,
    clones DDFacet + KillMS at the pinned commits, `uv sync --extra mpi-support`).
-2. **Install the data** with `install_data_jean_zay.sh` — it downloads and SHA256-verifies
+2. **Install the data** with `install/install_data_jean_zay.sh` — it downloads and SHA256-verifies
    `CATALOGS.zip`, `Sim.tgz` and `Simul-Hackaton.cfg`.
 3. **Prepare** — code and compressed data on `WORK`; decompress to `SCRATCH` per experiment.
    If interrupted, clear the directory and re-decompress.
@@ -95,10 +95,13 @@ DDF_SMOKE_CHECK=1 DDF_SIM_DIR=... sbatch --time=00:40:00 slurm/jean-zay.slurm
 
 ## Scripts
 
-- `install_uv_jean_zay.sh` — Jean Zay environment (modules + `uv sync`). Adastra loads its
-  CrayPE modules in `slurm/adastra.slurm`; a matching `install_uv_adastra.sh` is still pending.
-- `install_data_jean_zay.sh` — the simulated "small" dataset + catalogs, SHA256-pinned.
-- `install_data_big.sh` — the LoTSS "big" dataset (lists, config, catalogs; SHA256-pinned)
+- `install/install_uv_adastra.sh` — Adastra GENOA environment (CrayPE modules + `uv sync`,
+  Python 3.12, Cray MPICH). DDFacet/killMS follow the branch head unless `DDFACET_REF` /
+  `KILLMS_REF` pin them.
+- `install/install_uv_jean_zay.sh` — Jean Zay environment (modules + `uv sync`), kept for the
+  astra lineage: it pins Python 3.10 and does not apply to this branch.
+- `install/install_data_jean_zay.sh` — the simulated "small" dataset + catalogs, SHA256-pinned.
+- `install/install_data_big.sh` — the LoTSS "big" dataset (lists, config, catalogs; SHA256-pinned)
   for a realistic run. Not used by CI: it needs the multi-GB Measurement Sets.
 
 The **SKA Low AAstar** dataset has no install script; download `skalow_aastar_mini.cfg`
