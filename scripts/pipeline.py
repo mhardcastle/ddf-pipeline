@@ -98,7 +98,7 @@ if not LOCAL_DEV:
 else:
     print("Using local dev")
     from utils.getcpus import getcpus
-    from utils.auxcodes import report,run,warn,die,Catcher,dotdict,separator,MSList
+    from utils.auxcodes import report,run,warn,die,Catcher,dotdict,separator,MSList,run_serial
     from utils.parset import option_list
     from utils.options import options,print_options
     from shutil import copyfile,rmtree,move
