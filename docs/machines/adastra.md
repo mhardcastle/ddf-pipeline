@@ -116,3 +116,10 @@ pytest -q
 
 The unit tests need numpy, psutil and pytest only; they do not import DDFacet or
 killMS.
+
+The smoke check (`DDF_SMOKE_CHECK=1` in the launcher) uses
+`tests/data/smoke_reference_adastra.json`, pinned from four runs on this machine with
+the simulated dataset and this branch's configuration (12 MS, 192 threads). A reference
+is only valid for one dataset and one configuration: the Jean Zay file
+(`tests/data/smoke_reference.json`) differs by 8–17 % and is not used here. Override with
+`DDF_SMOKE_REFERENCE=<file>` when you change the configuration.
