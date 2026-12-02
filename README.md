@@ -21,3 +21,21 @@ papers and provide a link to the ddf-pipeline github.
 ddf-pipeline is licensed under the GPL and is free to use. For full
 documentation and installation instructions
 see docs/manual.md.
+
+## Quick start on this branch
+
+This branch (`HackathonRennes_June26_Adastra_mpiSmooth`) is the Adastra/June26
+lineage: one MPI rank per node, 192 threads inside it.
+
+```bash
+./install/install_uv_adastra.sh                  # Adastra GENOA, Python 3.12
+pytest -q                                        # unit tests, no DDFacet needed
+sbatch --account=<project> slurm/adastra.slurm   # simulated dataset
+```
+
+- Machine notes: `docs/machines/adastra.md`, `docs/machines/jean-zay.md`.
+- Data installers: `install/install_data_jean_zay.sh` (simulated),
+  `install/install_data_big.sh` (LoTSS "big").
+- Quality-control metrics: `docs/quality-control.md`; datasets: `docs/data.md`.
+- Validated commits: `VERSIONS.md`.
+
