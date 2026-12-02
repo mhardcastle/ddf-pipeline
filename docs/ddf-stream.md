@@ -1,8 +1,10 @@
 # ddf-stream: column-free, on-the-fly DDF/kMS on Adastra
 
 Summary of the design note *Streaming ddf-pipeline: column-free, on-the-fly DDF/kMS
-calibration on Adastra* (18 Nov 2026), which is the reference for the numbers below. This
-page keeps the operational parts next to the code that implements them.
+calibration on Adastra* (18 Nov 2026), which is the reference for the numbers below. The
+note itself is in this directory:
+[`streaming-ddf-pipeline-adastra.pdf`](streaming-ddf-pipeline-adastra.pdf). This page keeps
+the operational parts next to the code that implements them.
 
 Code: `scripts/pipeline_noWriteCol.py`, on the `HackathonRennes_June26_Adastra` lineage of
 DDFacet, killMS and ddf-pipeline. The column-writing `scripts/pipeline.py` is unchanged.
