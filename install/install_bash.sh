@@ -1,3 +1,8 @@
+#!/bin/bash
+# Legacy pip/venv installer: creates $HOME/VE_P3.12_Merge and installs the
+# HackathonRennes_June26 branches with pip. Kept for reference; prefer
+# install_uv.sh or install_uv_adastra.sh.
+
 cd
 python3.12 -m venv VE_P3.12_Merge
 cd VE_P3.12_Merge
