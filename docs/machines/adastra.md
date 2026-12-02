@@ -44,6 +44,14 @@ as the checkout, creates a Python 3.12 virtual environment, installs the
 `mpi-support` extra, rebuilds `mpi4py` from source against Cray MPICH and
 installs the LOFAR beam wheel.
 
+The C extensions **must be built with GCC and GNU OpenMP**. The installer loads
+`gcc-native/14`, which makes the compiler wrapper GCC; on another Adastra setup
+(the generic `install/install_uv.sh`) uncomment `export CC=gcc` before running.
+Built with Cray CCE, the extensions depend on CCE's OpenMP runtime, which the
+streaming job strips from `LD_LIBRARY_PATH` — and they may then fail to load.
+`source init_dev_venv.sh` activates the venv and sets `PATH`/`PYTHONPATH`; the
+job scripts and `ddf-pystage` rely on it.
+
 DDFacet and killMS are **not pinned** by default: the clones follow the branch
 head. The commits this branch was last validated with are written at the top of
 the script. To reproduce a run exactly:
@@ -61,6 +69,29 @@ sbatch --account=<project> slurm/adastra.slurm
 No project account is shipped in the launcher. By default it requests a full
 exclusive GENOA node (192 cores, 40 min). A cheaper shared run drops
 `--exclusive` and asks for 48 cores; the job then lands in the shared partition.
+
+### Streaming jobs (`pipeline_noWriteCol.py`)
+
+The column-free pipeline uses a different layout and a stricter environment; see
+`docs/ddf-stream.md` and `slurm/adastra-stream.slurm`:
+
+- **two MPI ranks per node, 96 cores each** (192 cores per node), against one rank of 192
+  for `pipeline.py`;
+- **no Cray CCE OpenMP runtime in the Python processes**: `/pe/cce/` is stripped from
+  `LD_LIBRARY_PATH` and the job fails if it is still there. Mixed CCE/GNU OpenMP makes
+  workers abort at `fork()` once every one or two runs;
+- **`ddf-pystage`**: the Python stack is extracted to node-local tmpfs, because a single
+  import stuck on a Lustre OST can freeze a rank for an hour while the others wait in
+  `MPI_Barrier`. Submit through `scripts/sbatch_log`, which rebuilds the staged tar when
+  the code changes;
+- `OMP_NUM_THREADS=1` (and BLAS), `MALLOC_ARENA_MAX=4`, `MPICH_SMP_SINGLE_COPY_MODE=NONE`,
+  `CXI_FORK_SAFE=1`, `srun --label --kill-on-bad-exit=1`.
+
+`sbatch --account=<project>` from the run directory:
+
+```bash
+DDF_REPO=<repo> scripts/sbatch_log <repo>/slurm/adastra-stream.slurm --account=<project> --nodes=10
+```
 
 ## Data
 

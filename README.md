@@ -34,6 +34,8 @@ sbatch --account=<project> slurm/adastra.slurm   # simulated dataset
 ```
 
 - Machine notes: `docs/machines/adastra.md`, `docs/machines/jean-zay.md`.
+- Column-free streaming pipeline: `docs/ddf-stream.md` (`scripts/pipeline_noWriteCol.py`,
+  `slurm/adastra-stream.slurm`).
 - Data installers: `install/install_data_jean_zay.sh` (simulated),
   `install/install_data_big.sh` (LoTSS "big").
 - Quality-control metrics: `docs/quality-control.md`; datasets: `docs/data.md`.

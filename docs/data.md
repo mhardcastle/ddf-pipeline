@@ -30,6 +30,26 @@ decompress into `SCRATCH` for each experiment.
 - Measurement Sets: on Adastra, `$WORK_cad14221_SHARED` (no download)
 - Configuration `skalow_aastar_mini.cfg`: <https://sdrive.cnrs.fr/s/Rn6sdE5n85K8SjY>
 
+### SKA-LOW AA* streaming test set — `LoTSS_example_field.tgz`
+Inputs of the column-free pipeline (`docs/ddf-stream.md`): a real LoTSS field predicted
+into empty SKA-LOW AA4 MSs. **2.1 GB** (2,235,597,094 bytes).
+- Archive: <https://share.obspm.fr/s/CtiqSbsdcFDXKPM> (DAV:
+  `/public.php/dav/files/CtiqSbsdcFDXKPM/?accept=zip`)
+
+| File in `LoTSS_example_field/` | What it is | Used by |
+| --- | --- | --- |
+| `ska1_low_aa4_telescope.tm/` | OSKAR telescope model: array position, 512 station layouts, element layouts | `generate_ms_set_simms.py`, EveryBeam |
+| `image_full_ampphase_di_m.NS.DicoModel` | Deconvolved sky model of the LoTSS field | `--Predict-InitDicoModel` |
+| `DDS3_full_4912062204.01_smoothed.zarr` | LoTSS DD solutions, 24 frequency domains, zarr | `--DDESolutions-DDSols` |
+| `DDS3_full_4912062204.01_smoothed.npz` | Same solutions, killMS format | reference |
+| `image_dirin_SSD_m.npy.ClusterCat.npy` | Direction catalogue of the solutions | reference |
+| `Template_big_image_full_ampphase_di_m.NS.parset` | LoTSS imaging parset, base of the predict | DDF predict |
+| `SelectedSubFields.reg` | ds9 circles around the test sources S1–S4 | `plot_source_cutouts.py` |
+| `last_npz2xarray.obj` | Options of the npz → zarr conversion | reference |
+
+This is not a set of Measurement Sets: the MSs are generated from it (400 MSs at full size,
+~20 TB), so keep the archive on `WORK` and generate into `SCRATCH`.
+
 ### Catalogs
 - `CATALOGS.zip`: <https://sdrive.cnrs.fr/s/awWCRsaoeax8t4K>
 
@@ -46,6 +66,7 @@ wget -O Sim.tgz                https://sdrive.cnrs.fr/public.php/dav/files/PNmRi
 wget -O Simul-Hackaton.cfg     https://sdrive.cnrs.fr/public.php/dav/files/qgptXzGa6BCE56J
 wget -O skalow_aastar_mini.cfg https://sdrive.cnrs.fr/public.php/dav/files/Rn6sdE5n85K8SjY
 wget -O CATALOGS.zip           https://sdrive.cnrs.fr/public.php/dav/files/awWCRsaoeax8t4K
+wget -O LoTSS_example_field.tgz 'https://share.obspm.fr/public.php/dav/files/CtiqSbsdcFDXKPM/?accept=zip'
 ```
 
 The **big** Measurement Sets are a folder share (several GB); download them from the web
@@ -107,6 +128,11 @@ DDF_SMOKE_CHECK=1 DDF_SIM_DIR=... sbatch --time=00:40:00 slurm/jean-zay.slurm
 The **SKA Low AAstar** dataset has no install script; download `skalow_aastar_mini.cfg`
 manually and use the Measurement Sets already on Adastra.
 
+The **SKA-LOW streaming test set** has no installer either: it is a single 2.1 GB archive,
+pinned above. Its Measurement Sets are generated from it, not downloaded; see
+`docs/ddf-stream.md` for `generate_ms_set_simms.py`, the predict step and
+`chunk_ms_time.py`.
+
 `scripts/compare_runs.py manifest DIR OUT [--exclude PAT]` / `compare A B` hashes two run
 directories and reports what stayed identical, so a stable smoke oracle can be picked from
 real runs. Use `--exclude 'DDF_monitor*,DDF_register*,DDF_io_monitor*'` to keep monitoring
@@ -123,3 +149,4 @@ artefacts out of the science diff.
 | `big-mslist.txt` | `33d6b67cdab8ee17f50def90ac5ba936999ff9685d48a7341874912072044a5c` |
 | `lotss_mpi.cfg` | `e0d0a16ad0cfd39183ab9d4c70d0cce8fae501e220cb0dd7f960f4bf3ee3ecfe` |
 | `skalow_aastar_mini.cfg` | `ff20c95ba36a891e732c8bdad4eaa157d16cd35507e9c8e06e4074d815efd9aa` |
+| `LoTSS_example_field.tgz` | `75eb180573805ca857896595e38304c875720e5946a0f46ad56152b6474d23f6` |
