@@ -73,6 +73,10 @@ def residual_fraction(g_a, g_b):
     Returns shape (nt, nch, nd), in [0, ~1]: 0 means the two runs are the same
     solutions up to the degeneracy, 1 means they are unrelated. Bounded, so a
     single bad antenna cannot masquerade as a catastrophic difference.
+
+    It is an RMS over antennas, so a single bad antenna is diluted: an 80 %
+    error on one of 350 antennas moves it by only ~4 %. Use
+    ``per_antenna_residual`` to see that antenna.
     """
     c = fit_degeneracy(g_a, g_b)
     r = g_b - c * g_a
@@ -80,6 +84,19 @@ def residual_fraction(g_a, g_b):
     den = np.nansum(np.abs(g_b) ** 2, axis=-2)
     with np.errstate(invalid="ignore", divide="ignore"):
         return np.sqrt(num / den)
+
+
+def per_antenna_residual(g_a, g_b):
+    """Per-antenna residual after removing the best global factor (shape as input).
+
+    Expressed in units of the slot's gain scale, so a single antenna that moved
+    between the runs is visible even when it is diluted in the RMS.
+    """
+    c = fit_degeneracy(g_a, g_b)
+    r = np.abs(g_b - c * g_a)
+    scale = np.sqrt(np.nanmean(np.abs(g_b) ** 2, axis=-2, keepdims=True))
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return r / scale
 
 
 def main(argv=None):
@@ -130,6 +147,14 @@ def main(argv=None):
     if c.size:
         print("fitted amplitude scale |c|: median=%.3f min=%.3f max=%.3f"
               % (np.median(c), c.min(), c.max()))
+
+    pa = per_antenna_residual(ga[..., ia], gb[..., ib])
+    fi = np.isfinite(pa)
+    if fi.any():
+        it, ich, iant, idir = np.unravel_index(
+            np.nanargmax(np.where(fi, pa, np.nan)), pa.shape)
+        print("worst antenna: %.3f of the slot gain scale (t=%d ch=%d ant=%d dir=%d)"
+              % (pa[it, ich, iant, idir], it, ich, iant, idir))
 
     dmax = float(r.max())
     verdict = "ok" if dmax <= args.tol else "DIFFERS"

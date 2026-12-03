@@ -85,6 +85,10 @@ Most of these are already implemented in `scripts/quality_pipeline.py` and its h
    regions and outlier rejection, or artefacts contaminate the number.
 8. **Single-pointing source counts are biased** by the bright population and survey area;
    meaningful only with a defined area and flux scale (and, on the sim, the injected list).
+9. **A per-slot RMS hides a single antenna.** `compare_sols.py`'s projected residual is an
+   RMS over antennas: an 80 % error on one of 350 antennas moves it by only ~4 %, so the
+   verdict can pass while one station is wrong. Read the `worst antenna` line it prints,
+   which is expressed in units of the slot gain scale.
 
 ## Recommended minimal set (smoke)
 

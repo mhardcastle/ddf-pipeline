@@ -1,7 +1,9 @@
 """Unit tests for the phase-invariant, direction-aligned solution comparison."""
 import numpy as np
 
-from scripts.compare_sols import direction_order, phase_invariant_diff, scalar_gains
+from scripts.compare_sols import (direction_order, per_antenna_residual,
+                                  phase_invariant_diff, residual_fraction,
+                                  scalar_gains)
 
 
 def _g(seed, nt=2, nch=1, na=5, nd=3):
@@ -53,6 +55,21 @@ def test_projection_detects_a_real_per_antenna_change():
     g2 = g.copy()
     g2[..., 2, :] *= 1.5
     assert np.nanmax(residual_fraction(g, g2)) > 0.05
+
+
+def test_per_antenna_residual_is_flat_for_the_degeneracy():
+    g = _g(0)
+    factor = np.exp(2j * np.pi * np.random.default_rng(5).random((2, 1, 1, 3)))
+    assert np.nanmax(per_antenna_residual(g, g * factor)) < 1e-12
+
+
+def test_per_antenna_residual_sees_what_the_rms_dilutes():
+    """One antenna of forty moving by 50 %: ~8 % in the RMS, 50 % here."""
+    g = _g(0, na=40)
+    g2 = g.copy()
+    g2[..., 3, :] *= 1.5
+    assert np.nanmax(residual_fraction(g, g2)) < 0.2
+    assert np.nanmax(per_antenna_residual(g, g2)) > 0.3
 
 
 def test_direction_order_matches_reordered_runs():

@@ -37,13 +37,25 @@ The smoke reference is per machine **and per configuration**:
 `tests/data/smoke_reference_june26.json` was pinned from the four 3/6-node runs and
 passes all five statistics at 12 nodes (worst 2.3 % against a 5 % tolerance).
 
-**Jean Zay (cpu_p1)** — parity in progress. `install/install_uv_jean_zay.sh` is a copy of
-the Adastra installer with the Jean Zay modules (Python 3.12 from uv, cp312 LOFARBeam
-wheel). A first 3-node run completed (job `1162858`, pipeline step `0:0`, 24 min) with
-statistics within 0.3–1.0 % of the June26 reference: the reference is set by the
-configuration, not by the machine, and `slurm/jean-zay.slurm` now uses the same file. The
-job was marked `FAILED` only because the launcher exits with the smoke status and the old
-astra reference failed on statistics.
+**Jean Zay (cpu_p1)** — first pair at 3 nodes on the same dataset and configuration
+(`NCPU_DDF = NCPU_killms = 40`; first run job `1162858`):
+
+| | run A | run B | spread |
+| --- | --- | --- | --- |
+| mean | 0.001686 | 0.001684 | 0.12 % |
+| std | 0.1095 | 0.1091 | 0.37 % |
+| p1 | −0.1643 | −0.1642 | 0.06 % |
+| p99 | 0.1655 | 0.1659 | 0.24 % |
+| max | 10.29 | 10.26 | 0.29 % |
+
+Pixel difference `rms_ratio` 0.24 / 0.24 / 0.34. The facet partition is **identical**
+between the two runs (`9.3e-06 rad`), unlike Adastra (3.6–7.2°): with the facets aligned
+the gains are comparable, and the degeneracy-projected residual is p50 3.3 %, p99 6.6 %,
+max 8.8 %, with one antenna at 80 % of the slot gain scale in the worst slot. This is
+recorded as an observation for this pair, not yet as a property of the machine.
+
+The first run is marked `FAILED` only because it used the astra reference; its statistics
+match the June26 file to 0.3–1.0 %. The second run uses that file.
 
 ## Checks
 

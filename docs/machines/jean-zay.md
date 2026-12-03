@@ -52,6 +52,26 @@ project: `sbatch --account=<project> slurm/jean-zay.slurm`.
 
 Both verify every download against a pinned SHA256 before extracting it.
 
+## Validation
+
+One pair at 3 nodes on the simulated dataset (12 MS in both lists,
+`NCPU_DDF = NCPU_killms = 40`), one MPI rank per node:
+
+| | run A | run B | spread |
+| --- | --- | --- | --- |
+| mean | 0.001686 | 0.001684 | 0.12 % |
+| std | 0.1095 | 0.1091 | 0.37 % |
+| max | 10.29 | 10.26 | 0.29 % |
+
+Pixel difference `rms_ratio` 0.24–0.34. The facet partition is **identical** between the
+two runs (`9.3e-06 rad`), where the Adastra pairs moved by 3.6–7.2°: on this machine the
+clustering converged to the same facets, so the gains are comparable — degeneracy-projected
+residual p50 3.3 %, p99 6.6 %, max 8.8 %. One antenna sits at 80 % of the slot gain scale
+in the worst slot, which the RMS over antennas dilutes.
+
+The smoke statistics are checked against `tests/data/smoke_reference_june26.json`, shared
+with Adastra: they agree to 0.3–1.0 %.
+
 ## Tests
 
 ```bash
