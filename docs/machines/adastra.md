@@ -152,7 +152,7 @@ Run-to-run spread over the three pairs: mean 2.3 / 0.4 / 3.1 %, std 0.7 / 1.0 / 
 max 1.6 / 1.9 / 2.0 % (3 / 6 / 12 nodes). Pixel difference stays at `rms_ratio`
 0.24–0.37 and the facet partition moves by 3.6–7.2°: the pipeline is statistically
 reproducible, not pixel- or solution-reproducible. The smoke statistics are checked
-against `tests/data/smoke_reference_adastra.json`.
+against `tests/data/smoke_reference_june26.json`.
 
 ## Tests
 
@@ -163,9 +163,10 @@ pytest -q
 The unit tests need numpy, psutil and pytest only; they do not import DDFacet or
 killMS.
 
-The smoke check (`DDF_SMOKE_CHECK=1` in the launcher) uses
-`tests/data/smoke_reference_adastra.json`, pinned from four runs on this machine with
-the simulated dataset and this branch's configuration (12 MS, 192 threads). A reference
-is only valid for one dataset and one configuration: the Jean Zay file
-(`tests/data/smoke_reference.json`) differs by 8–17 % and is not used here. Override with
-`DDF_SMOKE_REFERENCE=<file>` when you change the configuration.
+The smoke check (`DDF_SMOKE_CHECK=1`) uses
+`tests/data/smoke_reference_june26.json`, pinned from four Adastra runs of the simulated
+dataset with this configuration (12 MS, 192 threads). A reference is valid for one dataset
+and one configuration, not for one machine: the 3-node Jean Zay run (40 threads) agrees to
+0.3–1.0 % and uses the same file. The historical astra reference
+(`tests/data/smoke_reference.json`, 6 MS) differs by 8–17 % and does not apply. Override
+with `DDF_SMOKE_REFERENCE=<file>` for another configuration.

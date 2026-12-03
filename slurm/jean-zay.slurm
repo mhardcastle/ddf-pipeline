@@ -42,5 +42,9 @@ if [ "$rc" -ne 0 ]; then
     exit "$rc"
 fi
 if [ "${DDF_SMOKE_CHECK:-0}" = "1" ]; then
-    python "$REPO_DIR/scripts/smoke_check.py" "$DATA_DIR"
+    # Configuration reference (simulated dataset, 12 MS): the same file is used on
+    # Adastra, where it was pinned. Override with DDF_SMOKE_REFERENCE.
+    REF="${DDF_SMOKE_REFERENCE:-$REPO_DIR/tests/data/smoke_reference_june26.json}"
+    [ -f "$REF" ] || REF="$REPO_DIR/tests/data/smoke_reference.json"
+    python "$REPO_DIR/scripts/smoke_check.py" "$DATA_DIR" --reference "$REF"
 fi

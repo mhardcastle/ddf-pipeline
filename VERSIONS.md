@@ -34,17 +34,19 @@ Run-to-run spread over the three pairs: mean **2.3 / 0.4 / 3.1 %**, std **0.7 / 
 statistical, as documented in ADR-0003, not pixel-level or solution-level.
 
 The smoke reference is per machine **and per configuration**:
-`tests/data/smoke_reference_adastra.json` was pinned from the four 3/6-node runs and
+`tests/data/smoke_reference_june26.json` was pinned from the four 3/6-node runs and
 passes all five statistics at 12 nodes (worst 2.3 % against a 5 % tolerance).
 
 **Jean Zay (cpu_p1)** — parity in progress. `install/install_uv_jean_zay.sh` is a copy of
 the Adastra installer with the Jean Zay modules (Python 3.12 from uv, cp312 LOFARBeam
-wheel). The historical reference there (`tests/data/smoke_reference.json`) was pinned with
-the astra configuration and does not apply to a 12-MS run: a Jean Zay reference has to be
-pinned after two runs of this configuration.
+wheel). A first 3-node run completed (job `1162858`, pipeline step `0:0`, 24 min) with
+statistics within 0.3–1.0 % of the June26 reference: the reference is set by the
+configuration, not by the machine, and `slurm/jean-zay.slurm` now uses the same file. The
+job was marked `FAILED` only because the launcher exits with the smoke status and the old
+astra reference failed on statistics.
 
 ## Checks
 
 - `pytest -q`: 35 unit tests (utils modules, tools and comparison helpers).
 - `slurm/adastra.slurm` runs `scripts/smoke_check.py` when `DDF_SMOKE_CHECK=1`, with
-  `tests/data/smoke_reference_adastra.json` (override with `DDF_SMOKE_REFERENCE`).
+  `tests/data/smoke_reference_june26.json` (override with `DDF_SMOKE_REFERENCE`).

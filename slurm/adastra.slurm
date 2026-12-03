@@ -57,7 +57,7 @@ if [ "${DDF_SMOKE_CHECK:-0}" = "1" ]; then
     # The reference is config- and machine-specific: the Adastra one was pinned from
     # four runs with this launcher's dataset and config. Override with
     # DDF_SMOKE_REFERENCE for another config.
-    REF="${DDF_SMOKE_REFERENCE:-$REPO_DIR/tests/data/smoke_reference_adastra.json}"
+    REF="${DDF_SMOKE_REFERENCE:-$REPO_DIR/tests/data/smoke_reference_june26.json}"
     [ -f "$REF" ] || REF="$REPO_DIR/tests/data/smoke_reference.json"
     python "$REPO_DIR/scripts/smoke_check.py" "$DATA_DIR" --reference "$REF"
 fi

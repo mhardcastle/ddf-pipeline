@@ -105,8 +105,9 @@ Extend `smoke_check.py`'s artefact/log/image-stat checks with, in value-per-effo
 - **MS-level** (1, 4–9): `scripts/ms_quality.py` (new) — reads the MS and the
   `killMS.*.sols.npz`/`gu.npy`, emits a JSON summary with the same tolerance machinery as the
   smoke check.
-- **Image RMS** (image #1): `smoke_check.py` (already) against `tests/data/smoke_reference.json`
-  — per machine and configuration: `tests/data/smoke_reference_adastra.json` on Adastra.
+- **Image RMS** (image #1): `smoke_check.py` (already) against a per-configuration
+  reference: `tests/data/smoke_reference_june26.json` for the 12-MS June26 runs (Adastra
+  and Jean Zay), `tests/data/smoke_reference.json` for the astra 6-MS configuration.
 - **Flux scale, astrometry, completeness, artefacts** (image #2–#6): `scripts/quality_pipeline.py`
   + catalogues — release-level, not CI (needs `bdsf`, external catalogues, `SurveysDB`).
 

@@ -58,6 +58,7 @@ Both verify every download against a pinned SHA256 before extracting it.
 pytest -q
 ```
 
-The unit tests are machine-independent; the smoke check reads
-`tests/data/smoke_reference.json` and runs inside the launchers when
-`DDF_SMOKE_CHECK=1`.
+The unit tests are machine-independent. The smoke check (`DDF_SMOKE_CHECK=1`) uses the
+June26 configuration reference, `tests/data/smoke_reference_june26.json`, shared with
+Adastra: the 3-node run here agrees with it to 0.3–1.0 %. The historical astra reference
+(`tests/data/smoke_reference.json`) is for the 6-MS configuration and does not apply.
