@@ -24,16 +24,13 @@ from __future__ import absolute_import
 from __future__ import division
 
 import os
-
+import gc
 try:
     from mpi4py import MPI
     import DDFacet.Other.MPIManager
     MPI_SIZE = DDFacet.Other.MPIManager.SIZE
-    #MPI_SIZE = MPI.COMM_WORLD.size
     RANK=DDFacet.Other.MPIManager.RANK
-    #RANK=MPI.COMM_WORLD.rank
     LOCAL_RANK = DDFacet.Other.MPIManager.LOCAL_RANK
-    #LOCAL_RANK = MPI.COMM_WORLD.Split_type(MPI.COMM_TYPE_SHARED).rank
     NODE_ID = DDFacet.Other.MPIManager.NODE_ID
 except:
     MPI_SIZE = 0
@@ -70,6 +67,8 @@ Register=None
 import time
 import copy # deepcopy
 
+KMS_CLIP_TH=10.   # killMS --ClipTh: residual clipping of the weights, in sigma (replaces the ClipCal step)
+
 if not LOCAL_DEV:
     standard_library.install_aliases()
     from auxcodes import report,run,warn,die,Catcher,dotdict,separator,MSList,run_serial
@@ -96,7 +95,7 @@ if not LOCAL_DEV:
 else:
     print("Using local dev")
     from utils.getcpus import getcpus
-    from utils.auxcodes import report,run,warn,die,Catcher,dotdict,separator,MSList
+    from utils.auxcodes import report,run,warn,die,Catcher,dotdict,separator,MSList,run_serial
     from utils.parset import option_list
     from utils.options import options,print_options
     from shutil import copyfile,rmtree,move
@@ -461,24 +460,6 @@ def ddf_image(
     wscms_allow_refreeze=False,
     wscms_refreeze_depth=None,
 
-    # DDMSC (fast-deconv) settings. Mirrors the [DDMSC] section the DDFacet
-    # DDMSC hook reads; ddmsc_device is a stub for a later GPU switch (0 = CPU).
-    ddmsc_num_freq_basis_funcs=None,
-    ddmsc_multiscale_bias=None,
-    ddmsc_scales=None,
-    ddmsc_max_scale=None,
-    ddmsc_nsubminoriter=250,
-    ddmsc_subminorpeakfact=0.85,
-    ddmsc_minorstallthreshold=None,
-    ddmsc_minordivergencefactor=None,
-    ddmsc_automask=None,
-    ddmsc_automask_threshold=None,
-    ddmsc_automask_rms_factor=None,
-    ddmsc_padding=None,
-    ddmsc_gain=None,
-    ddmsc_allow_negative=None,
-    ddmsc_device=0,
-
     # GAClean
     HMPsize=None,
     RMSFactorInitHMP=1.0,
@@ -511,7 +492,7 @@ def ddf_image(
     if options is None:
         options = o # attempt to get global if it exists
 
-    for key in ('wscms_rms_factor', 'wscms_peakfactor', 'wscms_automask_rms_factor', 'wscms_neg_model_mode', 'wscms_max_scale', 'wscms_flux_threshold', 'wscms_local_rms_sig', 'ddmsc_max_scale', 'ddmsc_automask_rms_factor', 'thresholds', 'use_external_mask'):
+    for key in ('wscms_rms_factor', 'wscms_peakfactor', 'wscms_automask_rms_factor', 'wscms_neg_model_mode', 'wscms_max_scale', 'wscms_flux_threshold', 'wscms_local_rms_sig', 'thresholds', 'use_external_mask'):
         if STEP > len(options[key]) - 1:
             raise ValueError(f"STEP={STEP} out of range for {key} (length {len(options[key])})")
 
@@ -545,20 +526,6 @@ def ddf_image(
     if wscms_local_rms_strength  is None: wscms_local_rms_strength  = options['wscms_local_rms_strength']
     if wscms_local_rms_sig       is None: wscms_local_rms_sig       = options['wscms_local_rms_sig'][STEP]
     if wscms_signed_log_basis    is None: wscms_signed_log_basis    = options['wscms_signed_log_basis']
-
-    # pull default DDMSC settings from options if not specified
-    if ddmsc_num_freq_basis_funcs  is None: ddmsc_num_freq_basis_funcs  = options['ddmsc_num_freq_basis_funcs']
-    if ddmsc_multiscale_bias       is None: ddmsc_multiscale_bias       = options['ddmsc_multiscale_bias']
-    if ddmsc_scales                is None: ddmsc_scales                = options['ddmsc_scales']
-    if ddmsc_max_scale             is None: ddmsc_max_scale             = options['ddmsc_max_scale'][STEP]
-    if ddmsc_minorstallthreshold   is None: ddmsc_minorstallthreshold   = options['ddmsc_minorstallthreshold']
-    if ddmsc_minordivergencefactor is None: ddmsc_minordivergencefactor = options['ddmsc_minordivergencefactor']
-    if ddmsc_automask              is None: ddmsc_automask              = options['ddmsc_automask']
-    if ddmsc_automask_threshold    is None: ddmsc_automask_threshold    = options['ddmsc_automask_threshold']
-    if ddmsc_automask_rms_factor   is None: ddmsc_automask_rms_factor   = options['ddmsc_automask_rms_factor'][STEP]
-    if ddmsc_padding               is None: ddmsc_padding               = options['ddmsc_padding']
-    if ddmsc_gain                  is None: ddmsc_gain                  = options['ddmsc_gain']
-    if ddmsc_allow_negative        is None: ddmsc_allow_negative        = options['ddmsc_allow_negative']
 
     import DDFacet.Parset
     parset_file="%s/DefaultParset.cfg" % os.path.dirname(DDFacet.Parset.__file__)
@@ -737,6 +704,9 @@ def ddf_image(
              runcommand += ' --GAClean-NSourceKin 30'
              runcommand += ' --Mask-ThFilterRFI 3'
              runcommand += ' --MultiSliceDeconv-HyperSmooth 3.5'
+             # GA only on islands within this size range (pixels across); the others keep their initial model
+             if options['ga_island_size'] not in (None, "", "None") and 'SSD3-GAIslSize' in keywords:
+                 runcommand += f' --SSD3-GAIslSize={str(options["ga_island_size"]).replace(" ", "")}'
              
     ########################
     #### WSCMS / WSCMS2 ####
@@ -777,35 +747,14 @@ def ddf_image(
             runcommand += ' --WSCMS-AllowRefreeze=True'
         if wscms_refreeze_depth is not None: runcommand += f' --WSCMS-RefreezeDepth={wscms_refreeze_depth}'
 
-    ############################
-    #### DDMSC (fast-deconv) ###
-    ############################
-    elif cleanmode == 'DDMSC':
-        # Flags the DDFacet DDMSC hook reads from GD['DDMSC'] and GD['Deconv'].
-        # Base command already covers Deconv-{Mode,MaxMajorIter,MaxMinorIter,
-        # PeakFactor,FluxThreshold,RMSFactor,CycleFactor}; Gain/AllowNegative added here.
-        runcommand += f' --DDMSC-NumFreqBasisFuncs={int(ddmsc_num_freq_basis_funcs)}'
-        runcommand += f' --DDMSC-MultiScaleBias={ddmsc_multiscale_bias}'
-
-        # scalebank: same ladder logic as WSCMS; forces to 2 for now for testing
-        ddmsc_scales_px, ddmsc_max_scale_px, _ = wscms_make_scalebank(cellsize, ddmsc_scales, ddmsc_max_scale, None, options, density=2.0)
-        runcommand += f' --DDMSC-Scales={ddmsc_scales_px} --DDMSC-MaxScale={ddmsc_max_scale_px}'
-
-        runcommand += f' --DDMSC-NSubMinorIter={int(ddmsc_nsubminoriter)} --DDMSC-SubMinorPeakFact={ddmsc_subminorpeakfact}'
-        runcommand += f' --DDMSC-MinorStallThreshold={ddmsc_minorstallthreshold} --DDMSC-MinorDivergenceFactor={ddmsc_minordivergencefactor}'
-        runcommand += f' --DDMSC-AutoMask={ddmsc_automask}'
-        if ddmsc_automask:
-            if ddmsc_automask_threshold is not None: runcommand += f' --DDMSC-AutoMaskThreshold={ddmsc_automask_threshold}'
-            runcommand += f' --DDMSC-AutoMaskRMSFactor={ddmsc_automask_rms_factor}'
-        runcommand += f' --DDMSC-Padding={ddmsc_padding}'
-
-        # Deconv-section knobs the hook reads that the base command doesn't emit.
-        # Peak/RMS overrides use the WSCMS STEP lists (fast early-stop defaults).
-        runcommand += f' --Deconv-Gain={ddmsc_gain} --Deconv-AllowNegative={ddmsc_allow_negative}'
-        runcommand += f' --Deconv-PeakFactor {options["wscms_peakfactor"][STEP]}'
-        runcommand += f' --Deconv-RMSFactor={options["wscms_rms_factor"][STEP]}'
-        # ddmsc_device is a pipeline-side stub for now: 0 = CPU/host backend.
-        # GPU execution will be wired here (and in DDF) once supported.
+    ###############
+    #### DDMSC ####
+    ###############
+    # elif cleanmode in ('DDMSC'):
+    #     import DDSMC... and do the magic things that need to make it work
+    #
+    #     die("not supported yet")
+    #
 
     # Mask
     if cleanmask is not None: runcommand += f' --Mask-External={cleanmask}'
@@ -1041,7 +990,7 @@ def killms_data(imagename,mslist,outsols,clusterfile=None,colname='CORRECTED_DAT
                 uvrange=None,wtuv=None,robust=None,catcher=None,dt=None,options=None,
                 SolverType="KAFCA",PolMode="Scalar",MergeSmooth=False,NChanSols=None,
                 DISettings=None,EvolutionSolFile=None,CovQ=0.1,InterpToMSListFreqs=None,
-                SkipSmooth=False,PreApplySols=None,SigmaFilterOutliers=None,UpdateWeights=None,
+                SkipSmooth=False,PreApplySols=None,SigmaFilterOutliers=None,
                 mpiManager=None, mslist_str=""
                 ):
 
@@ -1054,7 +1003,7 @@ def killms_data(imagename,mslist,outsols,clusterfile=None,colname='CORRECTED_DAT
                 uvrange,wtuv,robust,catcher,dt,options,
                 SolverType,PolMode,MergeSmooth,NChanSols,
                 DISettings,EvolutionSolFile,CovQ,InterpToMSListFreqs,
-                SkipSmooth,PreApplySols,SigmaFilterOutliers,UpdateWeights,
+                SkipSmooth,PreApplySols,SigmaFilterOutliers,
                 mpiManager, mslist_str
         )
         return rep
@@ -1064,7 +1013,7 @@ def killms_data(imagename,mslist,outsols,clusterfile=None,colname='CORRECTED_DAT
                 uvrange,wtuv,robust,catcher,dt,options,
                 SolverType,PolMode,MergeSmooth,NChanSols,
                 DISettings,EvolutionSolFile,CovQ,InterpToMSListFreqs,
-                SkipSmooth,PreApplySols,SigmaFilterOutliers,UpdateWeights,
+                SkipSmooth,PreApplySols,SigmaFilterOutliers,
         )
         return rep
 
@@ -1072,7 +1021,7 @@ def killms_data_mpi(imagename,mslist,outsols,clusterfile=None,colname='CORRECTED
                 uvrange=None,wtuv=None,robust=None,catcher=None,dt=None,options=None,
                 SolverType="KAFCA",PolMode="Scalar",MergeSmooth=False,NChanSols=None,
                 DISettings=None,EvolutionSolFile=None,CovQ=0.1,InterpToMSListFreqs=None,
-                SkipSmooth=False,PreApplySols=None,SigmaFilterOutliers=None,UpdateWeights=None, mpiManager=None, mslist_str=""):
+                SkipSmooth=False,PreApplySols=None,SigmaFilterOutliers=None, mpiManager=None, mslist_str=""):
     ListJobs=[]
     if mslist_str != "":
         for Node in mpiManager.DicoNode2mslist.keys():
@@ -1087,7 +1036,7 @@ def killms_data_mpi(imagename,mslist,outsols,clusterfile=None,colname='CORRECTED
                 uvrange,wtuv,robust,catcher,dt,options,
                 SolverType,PolMode,False,NChanSols,
                 DISettings,EvolutionSolFile,CovQ,InterpToMSListFreqs,
-                SkipSmooth,PreApplySols,SigmaFilterOutliers,UpdateWeights),{ }))
+                SkipSmooth,PreApplySols,SigmaFilterOutliers),{ }))
 
 
     res=mpi_manager.callParallel(ListJobs)
@@ -1111,7 +1060,7 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
                 uvrange=None,wtuv=None,robust=None,catcher=None,dt=None,options=None,
                 SolverType="KAFCA",PolMode="Scalar",MergeSmooth=False,NChanSols=None,
                 DISettings=None,EvolutionSolFile=None,CovQ=0.1,InterpToMSListFreqs=None,
-                SkipSmooth=False,PreApplySols=None,SigmaFilterOutliers=None,UpdateWeights=None):
+                SkipSmooth=False,PreApplySols=None,SigmaFilterOutliers=None):
     if options is None:
         options=o # attempt to get global if it exists
 
@@ -1136,7 +1085,6 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
             MSName=os.path.abspath(f).split("/")[-1]
             solname =os.path.abspath(SolsDir)+"/"+MSName+'/killMS.'+outsols+'.sols.npz'
         checkname=solname
-        clipcal_checkname=checkname.replace('.sols.npz','.clipcal_done')
         rootfilename=outsols.split('/')[-1]
         f_=f.replace("/","_")
 
@@ -1165,8 +1113,6 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
                 runcommand += ' --Weighting Natural'
             else:
                 runcommand += f' --Weighting Briggs --Robust={robust}'
-            if UpdateWeights is not None:
-                runcommand += f' --UpdateWeights={UpdateWeights}'               
 
             if uvrange is not None:
                 if wtuv is not None:
@@ -1191,7 +1137,7 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
                     NChanSols=1 # reproduce old behaviour
                 runcommand+=' --NChanSols %i' % NChanSols
                 if options['BeamModel'] not in (None, 'None'):
-                    runcommand+=' --BeamMode %s'%options['BeamModel']
+                    runcommand += f" --BeamModel {options['BeamModel']}"
                 print(f"keywords={keywords}")
                 if 'Beam-PhasedArrayMode' in keywords: # incompatible change
                     runcommand+=' --PhasedArrayMode=A'
@@ -1234,21 +1180,10 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
                 Register.register("[killMS ms%i] %s"%(iFile,outsols),"Calibration")
             except:
                 pass
+            # residual clipping inside killMS (replaces the ClipCal step that followed each killMS run): zero weight
+            # for the visibilities whose residual, from killMS' free predict, is above KMS_CLIP_TH sigma
+            runcommand+=" --ClipTh %f"%KMS_CLIP_TH
             run(runcommand,dryrun=options['dryrun'],log=logfilename('KillMS-'+f_+'_'+rootfilename+'.log',options=options),quiet=options['quiet'])
-
-        # Clip anyway - on IMAGING_WEIGHT by default
-        if DISettings is not None:
-            ClipCol="%s-%s"%(DISettings[-1],DISettings[-2])
-        else:
-            ClipCol=colname
-        runcommand = f"ClipCal.py --MSName {f} --ColName {ClipCol}"
-
-        if options['restart'] and os.path.isfile(clipcal_checkname):
-            warn('ClipCal done file '+clipcal_checkname+' already exists, not running ClipCal step')
-        else:
-            run(runcommand,dryrun=options['dryrun'],log=logfilename('ClipCal-'+f_+'_'+rootfilename+'.log',options=options),quiet=options['quiet'])
-            if not options['dryrun']:
-                os.system(f"touch {clipcal_checkname}")
 
             try:
                 Register.register("[killMS ms%i] %s"%(iFile,outsols),"Stop")
@@ -2029,6 +1964,15 @@ def main(o):
         o['full_mslist']=MPI_Manager.DicoNode2fullmslist.get(socket.gethostname(),o['full_mslist'])
     
 
+    ################################
+    # directory of the monitoring CSV files (DDFacet.Other.MonitorDir): home by default, [control] monitor_dir if set
+    # ('.' = the running directory). Exported, so that the monitors, the register and the DDF/kMS processes use it
+    if o['monitor_dir'] not in (None,"","None"):
+        MonitorDir=os.path.abspath(os.path.expanduser(o['monitor_dir']))
+        os.makedirs(MonitorDir,exist_ok=True)
+        os.environ["DDF_MONITOR_DIR"]=MonitorDir
+    mpi_manager.Print("Monitoring CSV files in %s"%(os.environ.get("DDF_MONITOR_DIR") or os.path.expanduser("~")))
+
     separator('Run MemMonitor')
     mpi_manager.Print("kill MemMobitor")
     def PKILL(exe="MemMonitor.py"):
@@ -2606,7 +2550,6 @@ def main(o):
                         catcher=catcher,
                         dt=o['dt_di'],
                         DISettings=("CohJones",o['di_cal_mode'],"DD_PREDICT","DATA_DI_CORRECTED"),
-                        UpdateWeights=1,
                         mpiManager=MPI_Manager, mslist_str='mslist'
                         )
 
@@ -2780,7 +2723,7 @@ def main(o):
                     niterkf=o['NIterKF'][5],uvrange=killms_uvrange,wtuv=o['wtuv'],robust=o['solutions_robust'],
                     catcher=catcher,
                     dt=o['dt_di'],
-                    DISettings=("CohJones",o['di_cal_mode'],"DD_PREDICT","DATA_DI_CORRECTED"),UpdateWeights=1,
+                    DISettings=("CohJones",o['di_cal_mode'],"DD_PREDICT","DATA_DI_CORRECTED"),
                     mpiManager=MPI_Manager, mslist_str='full_mslist'
                     )
         colname="DATA_DI_CORRECTED"
