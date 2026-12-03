@@ -120,12 +120,35 @@ cd <run directory>
 tar xzf LoTSS_example_field.tgz          # creates LoTSS_example_field/
 ```
 
-1. **Empty MSs** (1 node, 1 h; relaunch if it runs out of time, it resumes):
+**Size it before you build it.** `--dry-run` prints the frequency plan and the size
+estimate, and writes nothing. Two knobs decide the cost, and they are independent:
+
+- `--nMS` splits the **band**: each MS carries `(f1-f0)/df/nMS` channels. The report's
+  production layout (`nMS=400`, 100 kHz) gives ~6 channels per MS; a coarse split such as
+  `nMS=4` gives 625 channels per MS, so each MS is ~100× heavier at the same time span.
+- `--dT` with `--dt` (or `--num-time-steps`) sets the **time** axis: rows per MS are
+  `n_baselines × n_steps`.
+
+`DATA` alone is `rows × channels × 4 correlations × 8 bytes`; simms first writes three
+columns and the script trims to `DATA`. Measured with the 350-station AA4 layout
+(61,425 baselines including autocorrelations), 4 MS:
+
+| layout | steps | channels/MS | rows/MS | `DATA`/MS after trim | 4 MS |
+| --- | --- | --- | --- | --- | --- |
+| `--nMS 4 --dT 80 --dt 8` | 10 | 625 | 614,250 | 13 GB | **52 GB** |
+| `--nMS 4 --dT 800 --dt 8` | 100 | 625 | 6,142,500 | 129 GB | 518 GB |
+| `--nMS 400` (report), 6 h | 2,700 | ~6 | 165,847,500 | ~33 GB | 13 TB for 400 MS |
+
+A functional test is the first row. The report's 400-MS / 6 h set is ~20 TB on disk and
+does not fit the 35 TB quota with columns.
+
+1. **Empty MSs** (1 node; relaunch if it runs out of time, it resumes):
    `generate_ms_set_simms.py --nMS 400 --f0 100e6 --f1 350e6 --df 100000
    --num-time-steps 2700 --dT 21600 --telescope LoTSS_example_field/ska1_low_aa4_telescope.tm
    --n-stations 350 --ra-deg 170 --dec-deg -10 --date UTC,2025/3/31 --start-utc 12:00:00
    --outdir ms_output --ms-list ms_list.txt`. `--keep-every 8` keeps 50 MSs across the
-   band (the 50-node set).
+   band (the 50-node set); `--task-id`/`--num-tasks` default to `$SLURM_PROCID`/`$SLURM_NTASKS`,
+   so several tasks create MSs in parallel.
 2. **Predict the sky into `DATA`** with DDF in `--Output-Mode Predict`, using
    `--Predict-InitDicoModel`, `--DDESolutions-DDSols ...smoothed.zarr`,
    `--Misc-AlignSolsDomainsToMS 1`, `--Predict-InjectNoise='Diam:39m'` and a fixed
