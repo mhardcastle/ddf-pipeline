@@ -66,6 +66,7 @@ global SetMS,Register
 Register=None
 
 KMS_LUCKY_WEIGHTS_NAME="IMAGING_WEIGHT.zarr"
+KMS_CLIP_TH=10.   # killMS --ClipTh: residual clipping of the weights, in sigma
 
 import time
 import copy # deepcopy
@@ -353,7 +354,18 @@ def ddf_image(imagename,mslist,cleanmask=None,cleanmode='HMP',
     # saveimages lists _additional_ images to save
     if saveimages is None:
         saveimages=''
-    saveimages+='onNeds'
+    if options is None:
+        options=o # attempt to get global if it exists
+    # light_io: intermediate images (not image_full_*) only save what the pipeline reads afterwards
+    # (dirty, dirty.corr, app/int restored, + the images asked for by the caller), and their caches stay
+    # in /dev/shm (--Cache-Remnant) instead of being written to disk
+    light_io=options.get('light_io',False) and not imagename.startswith('image_full_')
+    if light_io:
+        saveimages='dDiI'+saveimages
+    else:
+        saveimages+='onNeds'
+    if options.get('mask_from_mfs',False) and 'f' not in saveimages:
+        saveimages+='f'
     if options is None:
         options=o # attempt to get global if it exists
 
@@ -399,6 +411,9 @@ def ddf_image(imagename,mslist,cleanmask=None,cleanmode='HMP',
         runcommand += " --HMP-OuterSpaceTh %f"%OuterSpaceTh
     if options['use_splitisland']:
        runcommand += " --SSDClean-MaxIslandSize %s"%options['splitisland_size']
+    # SSD3: GA only on islands within this size range (pixels across); the others keep their initial model
+    if options['ga_island_size'] not in (None,"","None") and 'SSD3-GAIslSize' in keywords:
+       runcommand += " --SSD3-GAIslSize=%s"%str(options['ga_island_size']).replace(" ","")
 
     if options['AutoFlagNyquist']:
        runcommand += " --Selection-AutoFlagNyquist 1"
@@ -425,6 +440,22 @@ def ddf_image(imagename,mslist,cleanmask=None,cleanmode='HMP',
 
     if 'Beam-At' in keywords:
         runcommand+=' --Beam-At=%s'%options['beam_at']
+
+    # several I/O workers load the data chunks ahead in parallel (beam, DI correction, BDA are computed there):
+    # with one, the main process waited 50-80% of the first pass of each image for the data
+    if 'Parallel-NIOWorkers' in keywords:
+        runcommand+=' --Parallel-NIOWorkers=4'
+    if light_io:
+        # only these images (Output-Also gets the same list, it cannot be empty)
+        runcommand+=' --Output-Images=%s'%saveimages
+        # PSF, dirty and last residual (and their keys) stay in /dev/shm for the next run on this MS list,
+        # nothing is written in the disk cache (DDFacet-0013)
+        runcommand+=' --Cache-Remnant=1'
+        # no per-cycle diagnostic masks of SSD3
+        if 'SSD3-CompactSplit' in keywords:
+            runcommand+=' --SSD3-CompactSplit=Save=0'
+        if 'SSD3-NegSpectralMask' in keywords:
+            runcommand+=' --SSD3-NegSpectralMask=Save=0'
 
     if PredictSettings is None:
         runcommand += " --Output-Mode=Clean"
@@ -523,15 +554,36 @@ def ddf_image(imagename,mslist,cleanmask=None,cleanmode='HMP',
     mpi_rank_str=""
     if mpiManager is not None and mpiManager.UseMPI:
         mpi_rank_str=".rank_0"
+    def cache_exists(name):
+        p=cache_dir+'/'+mslist+mpi_rank_str+'.ddfcache/'+name
+        if os.path.exists(p):
+            return True
+        if not light_io:
+            return False
+        # --Cache-Remnant: nothing on disk, the images and their key are in /dev/shm (lost if the job was
+        # restarted on other nodes: then DDF recomputes them instead of failing on a forced read). The dirty and
+        # the residual share one dict, <dict>.what says which one it holds (DDFacet CacheManager.remnantContent)
+        import glob, getpass, re
+        dico='AllImages_FMPSF' if name=='PSF' else 'AllImages_FM'
+        # DDFacet: one remnant directory per MPI rank, <MS list>.rank_<i>_<tag> (<MS list>_<tag> without MPI); the
+        # pipeline checks rank 0's
+        base=re.sub(r"[^A-Za-z0-9_.-]", "_", os.path.basename(mslist.rstrip('/')))+mpi_rank_str
+        for d in glob.glob('/dev/shm/Remnant_%s/%s_*/%s'%(getpass.getuser(),base,dico)):
+            try:
+                if os.path.isdir(d) and open(d+'.what').read().strip()==name:
+                    return True
+            except IOError:
+                pass
+        return False
     if dirty_from_resid:
         # possible that crashes could destroy the cache, so need to check
-        if os.path.exists(cache_dir+'/'+mslist+mpi_rank_str+'.ddfcache/LastResidual'):
+        if cache_exists('LastResidual'):
             runcommand += ' --Cache-Dirty forceresidual'
     if reuse_dirty:
-        if os.path.exists(cache_dir+'/'+mslist+mpi_rank_str+'.ddfcache/Dirty'):
+        if cache_exists('Dirty'):
             runcommand += ' --Cache-Dirty forcedirty'
     if reuse_psf:
-        if os.path.exists(cache_dir+'/'+mslist+mpi_rank_str+'.ddfcache/PSF'):
+        if cache_exists('PSF'):
             runcommand += ' --Cache-PSF force'
 
     if HMPsize is not None:
@@ -583,7 +635,7 @@ def ddf_image(imagename,mslist,cleanmask=None,cleanmode='HMP',
 
         # runcommand+=" --GAClean-NSourceKin=20 "
         
-        runcommand += ' --Beam-Model=None'
+        # runcommand += ' --Beam-Model=None'
 
         try:
             Register.register("[DDFacet] %s"%imagename,"Imaging")
@@ -673,8 +725,8 @@ def clusterGA(imagename="image_dirin_SSD_m.app.restored.fits",OutClusterCat=None
         return
 
     Register.register("[clusterGA]","Cluster")
-    if not ".app.restored.fits" in imagename:
-        raise RuntimeError('Input image should be an apparent restored image')
+    if not (imagename.endswith(".app.restored.fits") or imagename.endswith(".app.restored_mfs.fits")):
+        raise RuntimeError('Input image should be an apparent restored image (.app.restored.fits or .app.restored_mfs.fits)')
 
     if options is None:
         options=o # attempt to get global if it exists
@@ -689,10 +741,11 @@ def clusterGA(imagename="image_dirin_SSD_m.app.restored.fits",OutClusterCat=None
     run(runcommand,dryrun=options['dryrun'],log=logfilename('MakeCatalog-'+imagename+'.log',options=options),quiet=options['quiet'])
 
 
-    Name=imagename.split(".app.restored.fits")[0]
+    # MakeCatalog.py names its catalogues <RestoredIm without .fits>.pybdsm/pybdsf.srl.fits
+    CatBase=imagename[:-len(".fits")]
 
     #runcommand="ClusterCat.py --SourceCat %s.app.restored.pybdsm.srl.fits --AvoidPolygons MaskDiffuse.pickle --NGen 100 --FluxMin 0.1"%Name
-    filenames=[Name+'.app.restored.pybdsm.srl.fits',Name+'.app.restored.pybdsf.srl.fits']
+    filenames=[CatBase+'.pybdsm.srl.fits',CatBase+'.pybdsf.srl.fits']
     for filename in filenames:
         if os.path.isfile(filename):
             break
@@ -744,6 +797,29 @@ def make_mask(imagename,thresh,verbose=False,options=None,external_mask=None,cat
 
     return fname
 
+
+def restored_for_mask(imagename,options=None):
+    """Apparent restored image to build masks and clustering catalogues from.
+
+    With mask_from_mfs, use <imagename>.app.restored_mfs.fits (DDF [f]: residual + per-band apparent model
+    S(nu_b)*sqrt(JonesNorm_b), averaged over bands with the same weights as the residual). The default
+    .app.restored.fits restores Model(RefFreq)*sqrt(mean_b JonesNorm_b), which loses flux where the beam
+    differs strongly between bands (e.g. the edge of an SKA-LOW field imaged at 100 and 350 MHz).
+    Falls back to .app.restored.fits if the MFS image is missing (e.g. DDF step skipped on restart).
+    Decided on rank 0 and broadcast so that all MPI ranks use the same file names."""
+    if options is None:
+        options=o
+    fname=imagename+'.app.restored.fits'
+    if options.get('mask_from_mfs',False):
+        mfs=imagename+'.app.restored_mfs.fits'
+        use_mfs=options['dryrun'] or os.path.isfile(mfs)
+        if USE_MPI:
+            use_mfs=MPI.COMM_WORLD.bcast(use_mfs, root=0)
+        if use_mfs:
+            fname=mfs
+        else:
+            warn('%s not found, using %s for masking'%(mfs,fname))
+    return fname
 
 def killms_data(imagename,mslist,outsols,clusterfile=None,colname='CORRECTED_DATA',niterkf=6,dicomodel=None,
                 uvrange=None,wtuv=None,robust=None,catcher=None,dt=None,options=None,
@@ -851,7 +927,11 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
             warn('Solutions file '+checkname+' already exists, not running killMS step')
 
         else:
-            runcommand = "env MAIN_PROCESS_RANKS=%s kMS.py --MSName %s --SolverType %s --PolMode %s --BaseImageName %s --NIterKF %i --CovQ %f --LambdaKF=%f --NCPU %i --OutSolsName %s --InCol %s --wmax %f"%(MAIN_PROCESS_RANKS,f,SolverType,PolMode,imagename,niterkf, CovQ, options['LambdaKF'], options['NCPU_killms'], outsols,colname,options['wmax'])
+            if DISettings is not None:
+                # DI solve: solver and polarisation mode from DISettings, as in pipeline.py
+                # (CohJones, o['di_cal_mode']); the KAFCA/Scalar defaults are for the DD solves
+                SolverType,PolMode=DISettings[0],DISettings[1]
+            runcommand = ("env KMS_SERIAL_CHUNK_LOAD=1 " if options.get('kms_serial_chunk_load',False) else "")+"env MAIN_PROCESS_RANKS=%s kMS.py --MSName %s --SolverType %s --PolMode %s --BaseImageName %s --NIterKF %i --CovQ %f --LambdaKF=%f --NCPU %i --OutSolsName %s --InCol %s --wmax %f"%(MAIN_PROCESS_RANKS,f,SolverType,PolMode,imagename,niterkf, CovQ, options['LambdaKF'], options['NCPU_killms'], outsols,colname,options['wmax'])
 
             # check for option to stop pdb call and use it if present
 
@@ -869,8 +949,8 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
                 runcommand+=' --Weighting Natural'
             else:
                 runcommand+=' --Weighting Briggs --Robust=%f' % robust
-            if UpdateWeights is not None:
-                runcommand+=' --UpdateWeights=%f' %UpdateWeights
+            # (UpdateWeights: killMS option removed, the weights are written whenever LuckyWeights/ClipTh compute them;
+            #  the keyword is kept in the killms_data signatures and ignored)
             if uvrange is not None:
                 if wtuv is not None:
                     runcommand+=' --WTUV=%f --WeightUVMinMax=%f,%f' % (wtuv, uvrange[0], uvrange[1])
@@ -881,7 +961,7 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
 
             runcommand+=' --SolsDir=%s'%options["SolsDir"]
             if not options['do_decorr']:
-                runcommand+=' --Decorrelation=NO'
+                runcommand+=" --Decorrelation=''"
 
             if PreApplySols:
                 if isinstance(PreApplySols,str):
@@ -913,6 +993,10 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
 
             if clusterfile is not None:
                 runcommand+=' --NodesFile '+clusterfile
+                # DD solve: do not solve directions whose apparent model flux (flux x beam power, for this MS)
+                # is below ThSolve x the brightest direction (J=1, masked in the solutions for MergeSols/SmoothSols)
+                if DISettings is None and options.get('ThSolve',0):
+                    runcommand+=' --ThSolve %f'%options['ThSolve']
             if dicomodel is not None:
                 runcommand+=' --DicoModel '+dicomodel
             if EvolutionSolFile is not None:
@@ -958,23 +1042,10 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
                 Register.register("[killMS ms%i] %s"%(iFile,outsols),"Calibration")
             except:
                 pass
+            # residual clipping inside killMS (replaces the ClipCal step that followed each killMS run): zero weight
+            # for the visibilities whose residual, from killMS' free predict, is above KMS_CLIP_TH sigma
+            runcommand+=" --ClipTh %f"%KMS_CLIP_TH
             run(runcommand,dryrun=options['dryrun'],log=logfilename('KillMS-'+f_+'_'+rootfilename+'.log',options=options),quiet=options['quiet'])
-
-
-            # Clip anyway - on IMAGING_WEIGHT by default
-            # if DISettings is not None:
-            #     ClipCol="%s-%s"%(DISettings[-1],DISettings[-2])
-            # else:
-            #     ClipCol=colname
-            
-            ClipCol=colname
-            runcommand="ClipCal.py --MSName %s --ColName %s "%(f,ClipCol)
-            if DISettings is not None:
-                runcommand+="  --ApplyJonesCorr %s --SolsDir %s"%(outsols,SolsDir)
-            runcommand+=" --WeightCol %s"%KMS_LUCKY_WEIGHTS_NAME
-            runcommand += " --ChunkHours %f"%options['chunk_hours']
-            
-            run(runcommand,dryrun=options['dryrun'],log=logfilename('ClipCal-'+f_+'_'+rootfilename+'.log',options=options),quiet=options['quiet'])
 
             try:
                 Register.register("[killMS ms%i] %s"%(iFile,outsols),"Stop")
@@ -1146,11 +1217,20 @@ def smooth_solutions(mslist,ddsols,catcher=None,dryrun=False,InterpToMSListFreqs
         checkname='%s_%.2f_smoothed.npz'%(ddsols,start_time)
         if options['restart'] and os.path.isfile(checkname):
             warn('Solutions file '+checkname+' already exists, not running SmoothSols step')
+            if SkipSmooth:
+                smoothoutname='%s_%.2f_merged.npz'%(ddsols,start_time)
+                smoothoutname_zarr='%s_%.2f_merged.zarr'%(ddsols,start_time)
+            else:
+                smoothoutname='%s_%.2f_smoothed.npz'%(ddsols,start_time)
+                smoothoutname_zarr='%s_%.2f_smoothed.zarr'%(ddsols,start_time)
         elif SkipSmooth:
             warn('Skipping smoothing Solutions file')
+            smoothoutname='%s_%.2f_merged.npz'%(ddsols,start_time)
+            smoothoutname_zarr='%s_%.2f_merged.zarr'%(ddsols,start_time)
         else:
             run('SmoothSols.py --SolsFileIn=%s_%.2f_merged.npz --SolsFileOut=%s --InterpMode=%s --NCPU=%s'%(ddsols,start_time,checkname,options['smoothingtype'],options['NCPU_killms']),dryrun=dryrun)
-        smoothoutname='%s_%.2f_smoothed.npz'%(ddsols,start_time)
+            smoothoutname='%s_%.2f_smoothed.npz'%(ddsols,start_time)
+            smoothoutname_zarr='%s_%.2f_smoothed.zarr'%(ddsols,start_time)
 
 
 
@@ -1165,7 +1245,6 @@ def smooth_solutions(mslist,ddsols,catcher=None,dryrun=False,InterpToMSListFreqs
                 run(command,dryrun=dryrun)
 
 
-        smoothoutname_zarr='%s_%.2f_smoothed.zarr'%(ddsols,start_time)
         checkname=smoothoutname_zarr
         if options['restart'] and os.path.isfile(checkname):
             warn('Solutions file '+checkname+' already exists, not running InterpSols step')
@@ -1687,6 +1766,15 @@ def main(o):
     
 
     ################################
+    ################################
+    # directory of the monitoring CSV files (DDFacet.Other.MonitorDir): home by default, [control] monitor_dir if set
+    # ('.' = the running directory). Exported, so that the monitors, the register and the DDF/kMS processes use it
+    if o['monitor_dir'] not in (None,"","None"):
+        MonitorDir=os.path.abspath(os.path.expanduser(o['monitor_dir']))
+        os.makedirs(MonitorDir,exist_ok=True)
+        os.environ["DDF_MONITOR_DIR"]=MonitorDir
+    mpi_manager.Print("Monitoring CSV files in %s"%(os.environ.get("DDF_MONITOR_DIR") or os.path.expanduser("~")))
+
     separator('Run MemMonitor')
     mpi_manager.Print("kill MemMobitor")
     def PKILL(exe="MemMonitor.py"):
@@ -1874,6 +1962,7 @@ def main(o):
         # Deep SSD clean with this external mask and automasking
         separator("DI Deconv (externally defined sources)")
         CurrentBaseDicoModelName=ddf_image('image_dirin_SSD',o['mslist'],cleanmask=external_mask,cleanmode=DeconvMode,
+                                           saveimages='e', # residual01.fits, for the diffuse emission mask
                                            majorcycles=1,robust=o['image_robust'],reuse_psf=True,reuse_dirty=True,
                                            peakfactor=0.01,rms_factor=3,
                                            colname=colname,
@@ -1902,7 +1991,7 @@ def main(o):
         
         # make a mask from the final image
         separator("Make mask for next iteration")
-        CurrentMaskName=make_mask('image_dirin_SSD.app.restored.fits',
+        CurrentMaskName=make_mask(restored_for_mask('image_dirin_SSD'),
                               o['thresholds'][0],
                               external_mask=external_mask,
                               catcher=catcher)
@@ -1938,11 +2027,11 @@ def main(o):
             separator("Cluster the sky model")
             ClusterFile='image_dirin_SSD_m.npy.ClusterCat.npy'
             if o['use_maskdiffuse']:
-                clusterGA(imagename="image_dirin_SSD_m.app.restored.fits",
+                clusterGA(imagename=restored_for_mask("image_dirin_SSD_m"),
                       OutClusterCat=ClusterFile,
                       use_makemask_products=True)
             else:
-                clusterGA(imagename="image_dirin_SSD_m.app.restored.fits",
+                clusterGA(imagename=restored_for_mask("image_dirin_SSD_m"),
                       OutClusterCat=ClusterFile,
                       use_makemask_products=False)
         else:
@@ -2041,7 +2130,7 @@ def main(o):
                         )
 
             separator("Make mask for next iteration")
-            CurrentMaskName=make_mask('image_dirin_SSD_m_c_di.app.restored.fits',
+            CurrentMaskName=make_mask(restored_for_mask('image_dirin_SSD_m_c_di'),
                                     o['thresholds'][0],
                                     external_mask=external_mask,
                                     catcher=catcher)
@@ -2072,7 +2161,7 @@ def main(o):
 
             # make a mask from the full-res image
             separator("Make mask for next iteration")
-            CurrentMaskName=make_mask('image_dirin_SSD_m_c_di_m.app.restored.fits',
+            CurrentMaskName=make_mask(restored_for_mask('image_dirin_SSD_m_c_di_m'),
                                     o['thresholds'][1],
                                     external_mask=external_mask,
                                     catcher=catcher)
@@ -2081,7 +2170,6 @@ def main(o):
             if o['exitafter'] == 'dirin_di':
                 warn('User specified exit after image_dirin with DI calibration.')
                 stop(2)
-
 
 
 
@@ -2140,41 +2228,63 @@ def main(o):
                                            )
         ###
 
+
         if o['exitafter'] == 'phase':
             warn('User specified exit after phase-only deconvolution.')
             stop(2)
 
         separator("Mask for deeper deconv")
-        CurrentMaskName=make_mask('image_phase1.app.restored.fits',o['thresholds'][1],external_mask=external_mask,catcher=catcher)
+        CurrentMaskName=make_mask(restored_for_mask('image_phase1'),o['thresholds'][1],external_mask=external_mask,catcher=catcher)
         MPI_Manager.scpScatter(CurrentMaskName)
         CurrentBaseDicoModelName=mask_dicomodel('image_phase1.DicoModel',CurrentMaskName,'image_phase1_masked.DicoModel',catcher=catcher)
         MPI_Manager.scpScatter("%s.DicoModel"%CurrentBaseDicoModelName)
 
         separator("DD calibration")
-        CurrentDDkMSSolName_Phase=CurrentDDkMSSolName
-        CurrentDDkMSSolName=killms_data('image_phase1',o['mslist'],'DDS1',colname=colname,
-                                        dicomodel='%s.DicoModel'%CurrentBaseDicoModelName,
-                                        CovQ=0.02,
-                                        clusterfile=ClusterFile,
-                                        niterkf=o['NIterKF'][2],uvrange=killms_uvrange,wtuv=o['wtuv'],robust=o['solutions_robust'],
-                                        dt=o['dt_slow'],
-                                        catcher=catcher,NChanSols=o['NChanSols'],
-                                        # ####################
-                                        #EvolutionSolFile=CurrentDDkMSSolName,
-                                        PreApplySols=[[CurrentDDkMSSolName,"P"]],
-                                        # ####################
-                                        options=o, # required to get the global variable o
-                                        MergeSmooth=o['smoothing'], mpiManager=MPI_Manager, mslist_str='mslist',
-                                        ApplyJonesCorr=CurrentDIkMSSolName,
-                                        )
+
+        # Fast + Slow as pipeline.py's full-bandwidth DDS3_full + DDS3_full_slow: same CovQ and NIterKF as DDS3_full
+        CurrentDDkMSSolName_Fast=killms_data('image_phase1',o['mslist'],'DDS1_Fast',colname=colname,
+                                             dicomodel='%s.DicoModel'%CurrentBaseDicoModelName,
+                                             CovQ=0.1,
+                                             clusterfile=ClusterFile,
+                                             niterkf=o['NIterKF'][6],uvrange=killms_uvrange,wtuv=o['wtuv'],robust=o['solutions_robust'],
+                                             dt=o['dt_fast'],
+                                             catcher=catcher,NChanSols=o['NChanSols'],
+                                             # ####################
+                                             #EvolutionSolFile=CurrentDDkMSSolName,
+                                             #PreApplySols=[[CurrentDDkMSSolName,"P"]],
+                                             # ####################
+                                             options=o, # required to get the global variable o
+                                             MergeSmooth=o['smoothing'], mpiManager=MPI_Manager, mslist_str='mslist',
+                                             ApplyJonesCorr=CurrentDIkMSSolName,
+                                             SigmaFilterOutliers=o['sigma_clip'],
+                                             )
+
+        # as DDS3_full_slow: killms_data defaults for CovQ (0.1) and NIterKF (6)
+        CurrentDDkMSSolName_Slow=killms_data('image_phase1',o['mslist'],'DDS1_Slow',colname=colname,
+                                             dicomodel='%s.DicoModel'%CurrentBaseDicoModelName,
+                                             clusterfile=ClusterFile,
+                                             niterkf=6,uvrange=[o['uvmin_very_slow'],1000.],wtuv=o['wtuv'],robust=o['solutions_robust'],
+                                             dt=o['dt_very_slow'],
+                                             catcher=catcher,NChanSols=o['NChanSols'],
+                                             # ####################
+                                             PreApplySols=[[CurrentDDkMSSolName_Fast,"AP"]],
+                                             # ####################
+                                             options=o, # required to get the global variable o
+                                             SkipSmooth=True,MergeSmooth=True,
+                                             mpiManager=MPI_Manager, mslist_str='mslist',
+                                             ApplyJonesCorr=CurrentDIkMSSolName,
+                                             SigmaFilterOutliers=o['sigma_clip'],
+                                             )
+
+        
         ##############################################
 
         separator("AmpPhase deconv")
         CurrentBaseDicoModelName=ddf_image('image_ampphase1',o['mslist'],
                                            cleanmask=CurrentMaskName,cleanmode=DeconvMode,
                                            #ddsols=CurrentDDkMSSolName,applysols=o['apply_sols'][1],
-                                           DDSols=[[CurrentDDkMSSolName_Phase,"P"],
-                                                   [CurrentDDkMSSolName,"AP"]],
+                                           DDSols=[[CurrentDDkMSSolName_Fast,"AP"],
+                                                   [CurrentDDkMSSolName_Slow,"AP"]],
                                            majorcycles=1,robust=o['image_robust'],
                                            colname=colname,peakfactor=0.001,automask=True,
                                            automask_threshold=o['thresholds'][1],
@@ -2195,10 +2305,12 @@ def main(o):
             warn('User specified exit after amp-phase deconvolution.')
             stop(2)
 
+        # Not yet adapted beyond this point (second DI calibration and full mslist): stop cleanly
         MPI.COMM_WORLD.Barrier()
-        stopppp
+        warn('Stopping after image_ampphase1: the steps after it are not adapted to this pipeline version yet.')
+        stop(2)
         separator("Make Mask")
-        CurrentMaskName=make_mask('image_ampphase1.app.restored.fits',o['thresholds'][1],external_mask=external_mask,catcher=catcher)
+        CurrentMaskName=make_mask(restored_for_mask('image_ampphase1'),o['thresholds'][1],external_mask=external_mask,catcher=catcher)
         MPI_Manager.scpScatter(CurrentMaskName)
         CurrentBaseDicoModelName=mask_dicomodel('image_ampphase1.DicoModel',CurrentMaskName,'image_ampphase1m_masked.DicoModel',catcher=catcher)
         MPI_Manager.scpScatter("%s.DicoModel"%CurrentBaseDicoModelName)
@@ -2237,7 +2349,6 @@ def main(o):
                         catcher=catcher,
                         dt=o['dt_di'],
                         DISettings=("CohJones",o['di_cal_mode'],"DD_PREDICT","DATA_DI_CORRECTED"),
-                        UpdateWeights=1,
                         mpiManager=MPI_Manager, mslist_str='mslist'
                         )
 
@@ -2310,7 +2421,7 @@ def main(o):
 
         if not o['skip_di']:
             separator("Make Mask")
-            CurrentMaskName=make_mask('image_ampphase1_di.app.restored.fits',o['thresholds'][1],external_mask=external_mask,catcher=catcher)
+            CurrentMaskName=make_mask(restored_for_mask('image_ampphase1_di'),o['thresholds'][1],external_mask=external_mask,catcher=catcher)
             MPI_Manager.scpScatter(CurrentMaskName)
             CurrentBaseDicoModelName=mask_dicomodel('image_ampphase1_di.DicoModel',CurrentMaskName,'image_ampphase1_di_masked.DicoModel',catcher=catcher)
             MPI_Manager.scpScatter("%s.DicoModel"%CurrentBaseDicoModelName)
@@ -2397,7 +2508,7 @@ def main(o):
                     niterkf=o['NIterKF'][5],uvrange=killms_uvrange,wtuv=o['wtuv'],robust=o['solutions_robust'],
                     catcher=catcher,
                     dt=o['dt_di'],
-                    DISettings=("CohJones",o['di_cal_mode'],"DD_PREDICT","DATA_DI_CORRECTED"),UpdateWeights=1,
+                    DISettings=("CohJones",o['di_cal_mode'],"DD_PREDICT","DATA_DI_CORRECTED"),
                     mpiManager=MPI_Manager, mslist_str='full_mslist'
                     )
         colname="DATA_DI_CORRECTED"
@@ -2441,7 +2552,7 @@ def main(o):
         stop(2)
 
     separator("MakeMask")
-    CurrentMaskName=make_mask(ImageName+'.app.restored.fits',10,external_mask=external_mask,catcher=catcher)
+    CurrentMaskName=make_mask(restored_for_mask(ImageName),10,external_mask=external_mask,catcher=catcher)
     MPI_Manager.scpScatter(CurrentMaskName)
 
     separator("Finish Deconvolution AP (full mslist)")
@@ -2467,7 +2578,7 @@ def main(o):
                                        MaxMinorIterInitHMP=10000,smooth=True,**ddf_kw, mpiManager=MPI_Manager)
 
     separator("MakeMask")
-    CurrentMaskName=make_mask(ImageName+'.app.restored.fits',o['thresholds'][2],external_mask=external_mask,catcher=catcher)
+    CurrentMaskName=make_mask(restored_for_mask(ImageName),o['thresholds'][2],external_mask=external_mask,catcher=catcher)
     CurrentBaseDicoModelName=mask_dicomodel(ImageName+'.DicoModel',CurrentMaskName,ImageName+'_masked.DicoModel',catcher=catcher)
     MPI_Manager.scpScatter("%s.DicoModel"%CurrentBaseDicoModelName)
     MPI_Manager.scpScatter(CurrentMaskName)
@@ -2485,6 +2596,7 @@ def main(o):
                                     wtuv=o['wtuv'],
                                     robust=o['solutions_robust'],
                                     MergeSmooth=o['smoothing'],
+                                    SigmaFilterOutliers=o['sigma_clip'],
                                     dt=o['dt_fast'],catcher=catcher,
                                     mpiManager=MPI_Manager, mslist_str='full_mslist'
                                     )#,EvolutionSolFile=CurrentDDkMSSolName)

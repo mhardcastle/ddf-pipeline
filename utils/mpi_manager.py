@@ -1,4 +1,3 @@
-import numpy as np
 MPI_SIZE = 0
 RANK=0
 LOCAL_RANK = 0 # local process ID on the node
@@ -120,22 +119,23 @@ class MSSet():
             L_node_ms=[]
             mslist=nodes2ms[None]
             ListNodes=sorted(list(set([node.split("@")[0] for node in self.ListNodesBeingUsed])))
-            DicoNodesToLSites={}
+            DicoNodesToAllSites={}
             for site in self.ListNodesBeingUsed:
                 node,local_rank=site.split("@")
-                L=DicoNodesToLSites.get(node,[])
+                L=DicoNodesToAllSites.get(node,[])
                 L.append(site)
-                DicoNodesToLSites[node]=L
+                DicoNodesToAllSites[node]=L
+            DicoNodesToLSites={node:list(L) for node,L in DicoNodesToAllSites.items()}
             iNode=0
-            Current_iSite=np.zeros((len(ListNodes),))
-            for iMS,ThisMS in enumerate(mslist):
+            for ThisMS in mslist:
                 node=ListNodes[iNode]
-                nsites=len(DicoNodesToLSites[node])
-                iSite=Current_iSite[iNode]
-                site=DicoNodesToLSites[node][int(iSite)]
+                # more MSs than MPI ranks: once every rank of the node has an MS, start again from its first rank
+                # (several MSs per rank) instead of failing with an IndexError
+                if len(DicoNodesToLSites[node])==0:
+                    DicoNodesToLSites[node]=list(DicoNodesToAllSites[node])
+                site=DicoNodesToLSites[node][0]
+                DicoNodesToLSites[node].remove(site)
                 L_node_ms.append((site,ThisMS))
-                Current_iSite[iNode]+=1
-                if Current_iSite[iNode]==nsites: Current_iSite[iNode]=0
                 iNode+=1
                 if iNode==len(ListNodes): iNode=0
             
