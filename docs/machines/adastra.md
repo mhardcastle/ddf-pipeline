@@ -108,6 +108,24 @@ Adastra pass the real figure:
 scripts/perf_report.py -j <jobid> --cpus-per-node 192
 ```
 
+## Validation
+
+Two runs at each size on the simulated dataset (12 MS in both lists,
+`NCPU_DDF = NCPU_killms = 192`), one MPI rank per node. All `COMPLETED 0:0`, no
+`Traceback`, final image present.
+
+| nodes | elapsed | MaxRSS/rank | smoke |
+| --- | --- | --- | --- |
+| 3 | 00:33:12 | 4.7 GB | PASS |
+| 6 | 00:24:00 and 00:29:08 | 3.9 and 3.7 GB | PASS |
+| 12 | 00:25:07 | 3.6 GB | PASS |
+
+Run-to-run spread over the three pairs: mean 2.3 / 0.4 / 3.1 %, std 0.7 / 1.0 / 0.7 %,
+max 1.6 / 1.9 / 2.0 % (3 / 6 / 12 nodes). Pixel difference stays at `rms_ratio`
+0.24–0.37 and the facet partition moves by 3.6–7.2°: the pipeline is statistically
+reproducible, not pixel- or solution-reproducible. The smoke statistics are checked
+against `tests/data/smoke_reference_adastra.json`.
+
 ## Tests
 
 ```bash
