@@ -35,10 +35,11 @@ module load cray-mpich/9.0.1
 module load gsl/2.7.1
 set -u
 
-# sources: same branch as this repository. An existing sibling is fetched and
+# sources: the June26 lineage for DDFacet and killMS (the CI branch of
+# ddf-pipeline has no counterpart there). An existing sibling is fetched and
 # switched; without this, "git clone ... || true" would silently keep whatever
 # branch it was already on.
-DDF_BRANCH="${DDF_BRANCH:-$(git -C "$REPO_DIR" symbolic-ref --short -q HEAD || echo HackathonRennes_June26_Adastra_mpiSmooth)}"
+DDF_BRANCH="${DDF_BRANCH:-HackathonRennes_June26_Adastra}"
 for repo in DDFacet killMS; do
     if [ -d "../$repo/.git" ]; then
         git -C "../$repo" fetch --quiet --all
