@@ -97,4 +97,14 @@ tar -xvf Sim.tgz --directory "$SIM_DIR"
 fetch_pinned "$CFG_URL" Simul-Hackaton.cfg "$CFG_SHA256"
 mv Simul-Hackaton.cfg examples/
 
+# One monitoring CSV set per run directory. Without this, the CSVs go to $HOME and
+# two runs that reuse a node overwrite each other's DDF_monitor.*.csv.
+if ! grep -q '^[[:space:]]*monitor_dir' examples/Simul-Hackaton.cfg; then
+    if grep -q '^\[control\]' examples/Simul-Hackaton.cfg; then
+        sed -i '/^\[control\]/a monitor_dir = .' examples/Simul-Hackaton.cfg
+    else
+        printf '\n[control]\nmonitor_dir = .\n' >> examples/Simul-Hackaton.cfg
+    fi
+fi
+
 echo "smoke inputs ready: CATALOGS/, examples/Simul-Hackaton.cfg, $SIM_DIR"

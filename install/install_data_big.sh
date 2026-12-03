@@ -70,6 +70,15 @@ require_pinned lotss-big.zip "$BIG_SHA256"
 fetch_pinned "$MSLIST_URL" mslist.txt "$MSLIST_SHA256"
 fetch_pinned "$BIGMSLIST_URL" big-mslist.txt "$BIGMSLIST_SHA256"
 fetch_pinned "$LOTSS_CFG_URL" examples/lotss_mpi.cfg "$LOTSS_CFG_SHA256"
+
+# One monitoring CSV set per run directory (see docs/machines/adastra.md).
+if ! grep -q '^[[:space:]]*monitor_dir' examples/lotss_mpi.cfg; then
+    if grep -q '^\[control\]' examples/lotss_mpi.cfg; then
+        sed -i '/^\[control\]/a monitor_dir = .' examples/lotss_mpi.cfg
+    else
+        printf '\n[control]\nmonitor_dir = .\n' >> examples/lotss_mpi.cfg
+    fi
+fi
 fetch_pinned "$CATALOGS_URL" CATALOGS.zip "$CATALOGS_SHA256"
 unzip -o -q CATALOGS.zip
 

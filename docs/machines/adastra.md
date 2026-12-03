@@ -108,6 +108,34 @@ Adastra pass the real figure:
 scripts/perf_report.py -j <jobid> --cpus-per-node 192
 ```
 
+## Monitoring
+
+The pipeline starts `MemMonitor.py` and `IOMonitor.py` itself; no extra job step. Where
+the CSVs go is decided by `[control] monitor_dir`:
+
+- unset (the old default) → `$HOME`, and two runs that reuse a node **overwrite each
+  other's** `DDF_monitor.<host>_<rank>_<node>.csv` — the profile of the first run is lost;
+- `monitor_dir = .` → the run directory, one set per run.
+
+The data installers now add `monitor_dir = .` to the configurations they install. For an
+existing run directory, add the line by hand before submitting:
+
+```bash
+sed -i '/^\[control\]/a monitor_dir = .' <run-dir>/run.cfg
+```
+
+Plot one run:
+
+```bash
+cd <run-dir>
+DOSHOW=0 DDF_MONITOR_DIR=$PWD MemMonitor.py --Mode PlotOnce:3 --SaveDir=$PWD/plots
+```
+
+`--SaveDir` is what writes `Monitor00000.png` (and it deletes the directory first: use a
+fresh name). `:3` is the many-node layout: rank-0 CPU against the median and 10–90 %
+range of the others, CPU and memory per node, aggregate disk I/O, with DDFacet steps in
+red and killMS solves in blue.
+
 ## Validation
 
 Two runs at each size on the simulated dataset (12 MS in both lists,
