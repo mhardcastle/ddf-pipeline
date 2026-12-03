@@ -160,8 +160,8 @@ def flagms_startend(ms, tecsolsfile, tecsolint):
     H5.close()
     
     cmd = taql + " ' select from " + ms + " where TIME in (select distinct TIME from " + ms 
-    cmd+= " offset " + str(goodstartid*np.int(tecsolint)) 
-    cmd+= " limit " + str((goodendid-goodstartid)*np.int(tecsolint)) +") giving " 
+    cmd+= " offset " + str(goodstartid*int(tecsolint)) 
+    cmd+= " limit " + str((goodendid-goodstartid)*int(tecsolint)) +") giving " 
     cmd+= msout + " as plain'"
     
     print(cmd)
@@ -315,7 +315,7 @@ def reweight(mslist, pixsize, imsize, channelsout, niter, robust, multiscale=Fal
 
    for ms in mslist:
           imageout =  'rmsimage' + ms.split('.ms')[0] 
-          makeimage([ms], imageout, pixsize, imsize, channelsout, np.int(old_div(niter,(len(mslist)**(1./3.)))), robust, multiscale=multiscale, predict=False,fitsmask=fitsmask)
+          makeimage([ms], imageout, pixsize, imsize, channelsout, int(old_div(niter,(len(mslist)**(1./3.)))), robust, multiscale=multiscale, predict=False,fitsmask=fitsmask)
           
           hdulist = fits.open(imageout + '-MFS-image.fits')
           imagenoise = findrms(np.ndarray.flatten(hdulist[0].data))
@@ -357,7 +357,7 @@ def determinesolints(mslist, pixsize, imsize, channelsout, niter, robust, TEC, m
 
       for ms in mslist:
           imageout =  'solintimage' + ms.split('.ms')[0] 
-          makeimage([ms], imageout, pixsize, imsize, channelsout, np.int(old_div(niter,2)), robust, multiscale=multiscale, predict=False, ncpu=ncpu)
+          makeimage([ms], imageout, pixsize, imsize, channelsout, int(old_div(niter,2)), robust, multiscale=multiscale, predict=False, ncpu=ncpu)
           csf = determine_compactsource_flux(imageout + '-MFS-image.fits') 
         
           nchan_phase, solint_phase, solint_ap = calculate_solintnchan(old_div(csf,declf) )
@@ -700,7 +700,7 @@ def getimsize(boxfile, cellsize=1.5):
    imsize = np.ceil(xs) # // Round up decimals to an integer
    if(imsize % 2 == 1): 
        imsize = imsize + 1
-   return np.int(imsize)
+   return int(imsize)
 
 
 def smoothsols(parmdb, ms):
@@ -822,7 +822,7 @@ def change_refant(parmdb, soltab):
     #print idx0
 
     refant = ' '    
-    if ((old_div(np.float(len(idx0)),np.float(np.size(weights[:,:,0,:,:])))) > 0.5) or ((old_div(np.float(len(idxnan)),np.float(np.size(weights[:,:,0,:,:])))) > 0.5):
+    if ((old_div(float(len(idx0)),float(np.size(weights[:,:,0,:,:])))) > 0.5) or ((old_div(float(len(idxnan)),float(np.size(weights[:,:,0,:,:])))) > 0.5):
       logging.info('Trying to changing reference anntena')
     
 
@@ -832,9 +832,9 @@ def change_refant(parmdb, soltab):
 
             idxnan  = np.where((~np.isfinite(phases[:,:,antennaid+1,:,:])))[0]
             
-            print(idx0, idxnan, ((old_div(np.float(len(idx0)),np.float(np.size(weights[:,:,antennaid+1,:,:]))))))
+            print(idx0, idxnan, ((old_div(float(len(idx0)),float(np.size(weights[:,:,antennaid+1,:,:]))))))
             
-            if  ((old_div(np.float(len(idx0)),np.float(np.size(weights[:,:,antennaid+1,:,:])))) < 0.5) and ((old_div(np.float(len(idxnan)),np.float(np.size(weights[:,:,antennaid+1,:,:])))) < 0.5):
+            if  ((old_div(float(len(idx0)),float(np.size(weights[:,:,antennaid+1,:,:])))) < 0.5) and ((old_div(float(len(idxnan)),float(np.size(weights[:,:,antennaid+1,:,:])))) < 0.5):
               logging.info('Found new reference anntena,' + str(antenna))
               refant = antenna
               break
@@ -881,7 +881,7 @@ def calculate_solintnchan(compactflux):
         nchan= 15.
         solint_ap = 180.
  
-    return np.int(nchan), np.int(solint_phase), np.int(solint_ap)
+    return int(nchan), int(solint_phase), int(solint_ap)
 
 
 
@@ -893,8 +893,8 @@ def determine_compactsource_flux(fitsimage):
     bmin = hdul[0].header['BMIN']
     avgbeam = 3600.*0.5*(bmaj + bmin)
     pixsize = 3600.*(hdul[0].header['CDELT2'])
-    rmsbox1 = np.int(7.*avgbeam/pixsize)
-    rmsbox2 = np.int((rmsbox1/10.) + 1.)
+    rmsbox1 = int(7.*avgbeam/pixsize)
+    rmsbox2 = int((rmsbox1/10.) + 1.)
     
     img = bdsf.process_image(fitsimage,mean_map='zero', rms_map=True, rms_box = (rmsbox1,rmsbox2))
     hdul.close()
@@ -1162,9 +1162,9 @@ def makeimage(mslist, imageout, pixsize, imsize, channelsout, niter, robust, uvt
       imcol = 'DATA' 
     t.close()
     
-    #baselineav = str (old_div(2.5e3*60000.*2.*np.pi *np.float(pixsize),(24.*60.*60*np.float(imsize))) )
-    baselineav = str (old_div(1.87e3*60000.*2.*np.pi *np.float(1.5),(24.*60.*60*np.float(imsize))) )
-    #baselineav = str (5e4*60000.*2.*np.pi *np.float(pixsize)/(24.*60.*60*np.float(imsize)) ) # this would mean 4sec for 20000 px image
+    #baselineav = str (old_div(2.5e3*60000.*2.*np.pi *float(pixsize),(24.*60.*60*float(imsize))) )
+    baselineav = str (old_div(1.87e3*60000.*2.*np.pi *float(1.5),(24.*60.*60*float(imsize))) )
+    #baselineav = str (5e4*60000.*2.*np.pi *float(pixsize)/(24.*60.*60*float(imsize)) ) # this would mean 4sec for 20000 px image
     #imcol = 'DATA' 
     
     
@@ -1180,7 +1180,7 @@ def makeimage(mslist, imageout, pixsize, imsize, channelsout, niter, robust, uvt
     cmd += '-weight briggs ' + robust + ' -weighting-rank-filter 3 -clean-border 1 '
     cmd += '-mgain 0.8 -fit-beam -data-column ' + imcol +' -join-channels -channels-out '
     cmd += channelsout + ' -padding 1.4 -auto-mask 2.5 -auto-threshold 1.0 '
-    #cmd += '-parallel-deconvolution ' + str(np.int(imsize)/2) + ' ' 
+    #cmd += '-parallel-deconvolution ' + str(int(imsize)/2) + ' ' 
     if multiscale:
        cmd += '-multiscale '+' -multiscale-scales 0,4,8,16,32,64 '
     if fitsmask != None:
@@ -1560,7 +1560,7 @@ def driver():
    # GET SOLUTION TIMSCALES
    nchan_phase,solint_phase,solint_ap,nchan_ap = determinesolints(mslist, \
                                                  pixsize, imsize, channelsout, \
-                                                 np.int(niter), robust, TEC)
+                                                 int(niter), robust, TEC)
 
    # ----- START SELFCAL LOOP -----
    for i in range(args['start'],args['stop']):
@@ -1586,7 +1586,7 @@ def driver():
 
 
      # IMAGE
-     makeimage(mslist, imageout + str(i), pixsize, imsize, channelsout, np.int(niter), robust, uvtaper=False, multiscale=multiscale, idg=idg, fitsmask=fitsmask, deepmultiscale=deepmultiscale, ncpu=ncpu)
+     makeimage(mslist, imageout + str(i), pixsize, imsize, channelsout, int(niter), robust, uvtaper=False, multiscale=multiscale, idg=idg, fitsmask=fitsmask, deepmultiscale=deepmultiscale, ncpu=ncpu)
 
      # MAKE FIGURE WITH APLPY
      if idg:
@@ -1600,12 +1600,12 @@ def driver():
      # SOLVE
      for msnumber, ms in enumerate(mslist):
        if i < switchtogaincycle:
-         runDP3(ms, np.int(solint_ap[msnumber]), np.int(solint_phase[msnumber]), \
-                  np.int(nchan_phase[msnumber]), np.int(nchan_ap[msnumber]), \
+         runDP3(ms, int(solint_ap[msnumber]), int(solint_phase[msnumber]), \
+                  int(nchan_phase[msnumber]), int(nchan_ap[msnumber]), \
                   ms + parmdb + str(i) + '.h5' ,'scalarphase', False, uvmin=uvmin, TEC=TEC, FOVedge=False, ncpu=ncpu)
        else:
-         runDP3(ms, np.int(solint_ap[msnumber]), np.int(solint_phase[msnumber]), \
-                  np.int(nchan_phase[msnumber]), np.int(nchan_ap[msnumber]), \
+         runDP3(ms, int(solint_ap[msnumber]), int(solint_phase[msnumber]), \
+                  int(nchan_phase[msnumber]), int(nchan_ap[msnumber]), \
                   ms + parmdb + str(i) + '.h5'  ,'complexgain', True, uvmin=uvmin, TEC=TEC, FOVedge=False, smoothcal=args['no_smoothcal'], ncpu=ncpu)
 
      # NORMALIZE GLOBAL GAIN (done in log-space)
@@ -1637,7 +1637,7 @@ def driver():
      if (i == 0) or (i == switchtogaincycle) or (i == switchtogaincycle + 1) or (i == switchtogaincycle + 2) \
        or (i == switchtogaincycle + 3) or (i == switchtogaincycle + 4):
         for msnumber, ms in enumerate(mslist):  
-          flagms_startend(ms, 'phaseonly' + ms + parmdb + str(i) + '.h5', np.int(solint_phase[msnumber]))
+          flagms_startend(ms, 'phaseonly' + ms + parmdb + str(i) + '.h5', int(solint_phase[msnumber]))
 
 
 
