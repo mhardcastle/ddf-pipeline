@@ -64,7 +64,9 @@ def compare(a, b):
     print(f"changed   : {len(changed)}")
     print(f"only in A : {len(only_left)}")
     print(f"only in B : {len(only_right)}")
-    for label, items in (("CHANGED", changed), ("ONLY_A", only_left), ("ONLY_B", only_right)):
+    # The only-in lists are short and decide whether a pair is comparable; the
+    # changed list runs to a thousand lines. Print the short ones first.
+    for label, items in (("ONLY_A", only_left), ("ONLY_B", only_right), ("CHANGED", changed)):
         if items:
             print(f"\n{label}:")
             for p in sorted(items):
@@ -96,4 +98,12 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    try:
+        sys.exit(main(sys.argv))
+    except BrokenPipeError:
+        # The output was piped into head/less, which closed it early.
+        try:
+            sys.stdout.close()
+        except Exception:
+            pass
+        os._exit(0)

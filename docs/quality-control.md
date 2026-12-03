@@ -89,6 +89,11 @@ Most of these are already implemented in `scripts/quality_pipeline.py` and its h
    RMS over antennas: an 80 % error on one of 350 antennas moves it by only ~4 %, so the
    verdict can pass while one station is wrong. Read the `worst antenna` line it prints,
    which is expressed in units of the slot gain scale.
+10. **A pair can differ by a science intermediate.** Auto-masking and island labelling are
+   derived from a noisy image: one run can write an `image_*.labelIslands01.fits` and the
+   other not, with the final image unchanged. `compare_runs.py compare` now prints the
+   `ONLY_A` / `ONLY_B` lists before the thousand-line `CHANGED` list; check the logs before
+   treating such a file as a product difference.
 
 ## Recommended minimal set (smoke)
 
