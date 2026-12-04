@@ -1,12 +1,12 @@
 {
-  "note": "June26 configuration: simulated dataset, mslist = full_mslist = big-mslist.txt (12 MS), NCPU_DDF = NCPU_killms = 192 on Adastra and 40 on Jean Zay. Mean of four Adastra runs (3 and 6 nodes; jobs 6142363, 6143941, 6146199 and the second 3-node run). The 3-node Jean Zay run agrees to 0.3-1.0 % on every statistic, so the reference is set by the configuration, not by the machine. Observed run-to-run spread: mean 2.3%, std 1.0%, p1 0.5%, p99 0.8%, max 1.9%.",
+  "note": "June26 configuration: simulated dataset, mslist = full_mslist = big-mslist.txt (12 MS), NCPU_DDF = NCPU_killms = 192 on Adastra and 40 on Jean Zay. Mean of four Adastra runs (3 and 6 nodes). The reference is set by the configuration, not by the machine: the 3-node Jean Zay run agrees to 0.3-1.0 % on every statistic. The mean tolerance is 10 % because two identical 6-node Jean Zay runs differ by 5.8 % on it: the final masks were identical and the model peaks agreed to 0.3 %, but the clean split the flux differently (model 10 % RMS apart), and mean is a flux-scale statistic. std, p1, p99 and max hold to 1 %. Observed run-to-run spread: mean 5.8% worst case, std 1.0%, p1 0.6%, p99 0.8%, max 1.9%.",
   "artifacts": [
     "image_full_ampphase_di_m.NS.app.restored.fits",
     "image_full_ampphase_di_m.NS.int.restored.fits"
   ],
   "image": "image_full_ampphase_di_m.NS.app.restored.fits",
   "tolerance": {
-    "mean": 0.05,
+    "mean": 0.1,
     "std": 0.05,
     "p1": 0.2,
     "p99": 0.2,
