@@ -37,25 +37,33 @@ The smoke reference is per machine **and per configuration**:
 `tests/data/smoke_reference_june26.json` was pinned from the four 3/6-node runs and
 passes all five statistics at 12 nodes (worst 2.3 % against a 5 % tolerance).
 
-**Jean Zay (cpu_p1)** — first pair at 3 nodes on the same dataset and configuration
-(`NCPU_DDF = NCPU_killms = 40`; first run job `1162858`):
+**Jean Zay (cpu_p1)** — two pairs, 3 and 6 nodes, same dataset and configuration
+(`NCPU_DDF = NCPU_killms = 40`; jobs `1162858`, `1168712` and `1171985`):
 
-| | run A | run B | spread |
-| --- | --- | --- | --- |
-| mean | 0.001686 | 0.001684 | 0.12 % |
-| std | 0.1095 | 0.1091 | 0.37 % |
-| p1 | −0.1643 | −0.1642 | 0.06 % |
-| p99 | 0.1655 | 0.1659 | 0.24 % |
-| max | 10.29 | 10.26 | 0.29 % |
+| | 3 nodes | 6 nodes |
+| --- | --- | --- |
+| mean spread | 0.12 % | **5.76 %** |
+| std | 0.37 % | 1.0 % |
+| p1 | 0.06 % | 0.6 % |
+| p99 | 0.24 % | 0.8 % |
+| max | 0.29 % | 1.0 % |
+| facet positions | 9.3e-06 rad | 7.1e-06 rad |
+| gains p50 / max | 3.3 / 8.8 % | 3.2 / 9.5 % |
 
-Pixel difference `rms_ratio` 0.24 / 0.24 / 0.34. The facet partition is **identical**
-between the two runs (`9.3e-06 rad`), unlike Adastra (3.6–7.2°): with the facets aligned
-the gains are comparable, and the degeneracy-projected residual is p50 3.3 %, p99 6.6 %,
-max 8.8 %, with one antenna at 80 % of the slot gain scale in the worst slot. This is
-recorded as an observation for this pair, not yet as a property of the machine.
+Pixel difference `rms_ratio` 0.24–0.34 in both pairs. The facet partition is **identical**
+at both sizes, unlike Adastra (3.6–7.2°): on this machine the clustering converges to the
+same facets, so the gains are comparable — degeneracy-projected residual p50 ~3 %, max
+~9 %, with one antenna at ~80 % of the slot gain scale in the worst slot.
 
-The first run is marked `FAILED` only because it used the astra reference; its statistics
-match the June26 file to 0.3–1.0 %. The second run uses that file.
+The 6-node `mean` spread is explained: the final masks are identical (49,134 against
+49,125 pixels, 5.17 % each), the model peaks agree to 0.3 % (13.22 / 13.26 Jy), but the
+model differs by 10 % RMS. The deconvolution splits the flux differently between model and
+residual, which moves `mean` (a flux-scale statistic) while `std`, `p1`, `p99` and `max`
+agree to 1 %. The two 6-node jobs ran on the same nodes (`r2i7n8`–`r2i7n13`), which also
+explains 10:52 against 28:32 through a warm Lustre cache.
+
+The smoke statistics are checked against `tests/data/smoke_reference_june26.json`, shared
+with Adastra: the 3-node runs agree to 0.3–1.0 %, the 6-node runs to 2.5–3.1 %.
 
 ## Checks
 
