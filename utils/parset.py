@@ -112,6 +112,9 @@ option_list = (
     ( 'image',      'wscms_use_local_rms',    bool,  True,      "Feed the local artifact-noise map into WSCMS2 for peak selection"),
     ( 'image',      'wscms_local_rms_sig',    list,  [5,3,1,0], "WSCMS2 local-RMS mask threshold X per STEP (mask pixels below X sigma; 0 = no mask)"),
     ( 'image',      'wscms_local_rms_strength', float, 0.8,     "WSCMS2 local-RMS weight exponent (0 = off)"),
+    ( 'image',      'noise_source_aware',     bool,  False,        "Suppress catalog cores in the local-RMS map (needs wscms_use_local_rms)"),
+    ( 'image',      'noise_catalog',          str,   None,         "Catalog path for the noise mask"),
+    ( 'image',      'noise_catalog_min_flux', list,  [10.0, 20.0], "Catalog Peak_flux cuts for the noise mask (mJy), [S, M/C]-type components"),
     ( 'image',      'wscms_signed_log_basis',   bool,  False,   "WSCMS2 signed-log (arcsinh) spectral basis: True = fit flux/alpha in log-log, False = linear polyfit (default: False)"),
 
     ( 'masking',    'wscms_automask_rms_factor', list,  [10, 7, 5, 3], 'WSCMS2 automask freeze sigma per (self)cal step'),

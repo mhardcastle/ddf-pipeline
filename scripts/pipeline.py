@@ -460,6 +460,11 @@ def ddf_image(
     wscms_allow_refreeze=False,
     wscms_refreeze_depth=None,
 
+    # Noise-mask settings
+    noise_source_aware=None,
+    noise_catalog=None,
+    noise_catalog_min_flux=None,
+
     # GAClean
     HMPsize=None,
     RMSFactorInitHMP=1.0,
@@ -526,6 +531,11 @@ def ddf_image(
     if wscms_local_rms_strength  is None: wscms_local_rms_strength  = options['wscms_local_rms_strength']
     if wscms_local_rms_sig       is None: wscms_local_rms_sig       = options['wscms_local_rms_sig'][STEP]
     if wscms_signed_log_basis    is None: wscms_signed_log_basis    = options['wscms_signed_log_basis']
+
+    # pull default source-aware noise-mask settings from options if not specified
+    if noise_source_aware       is None: noise_source_aware       = options['noise_source_aware']
+    if noise_catalog            is None: noise_catalog            = options['noise_catalog']
+    if noise_catalog_min_flux   is None: noise_catalog_min_flux   = options['noise_catalog_min_flux']
 
     import DDFacet.Parset
     parset_file="%s/DefaultParset.cfg" % os.path.dirname(DDFacet.Parset.__file__)
@@ -737,6 +747,17 @@ def ddf_image(
         if wscms_local_rms_strength is not None: runcommand += f' --WSCMS-LocalRMSStrength={float(wscms_local_rms_strength)}'
         if wscms_local_rms_sig is not None:      runcommand += f' --WSCMS-LocalRMSSig={float(wscms_local_rms_sig)}'
         
+        # Noise-mask flags (needs the local-RMS map on).
+        if wscms_use_local_rms:
+            if noise_source_aware:
+                if not noise_catalog: raise RuntimeError("source aware noise needs a catalog")
+
+                runcommand += ' --Noise-SuppressCores=True --Noise-CatalogCores=True'
+                runcommand += f" --Noise-CatalogPath='{noise_catalog}'"
+                runcommand += f" --Noise-CatalogMinFlux='[{float(noise_catalog_min_flux[0])},{float(noise_catalog_min_flux[1])}]'"
+            else:
+                runcommand += ' --Noise-SuppressCores=False'
+
         # frequency-axis behaviour
         runcommand += ' --WSCMS-NumFreqBasisFuncs=2'
         if cleanmode == 'WSCMS2' and wscms_signed_log_basis:
