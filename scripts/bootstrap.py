@@ -73,7 +73,7 @@ def run_bootstrap(o):
         os.mkdir(o['logging'])
 
     # check the data supplied
-    if o['frequencies'] is None or o['catalogues'] is None:
+    if o['bootstrap_method']=='classic' and (o['frequencies'] is None or o['catalogues'] is None):
         die('Frequencies and catalogues options must be specified')
 
     if "DDF_PIPELINE_CATALOGS" not in list(os.environ.keys()):
@@ -84,23 +84,26 @@ def run_bootstrap(o):
         die('TGSS catalogue path must be specified (tgss option)')
 
     o["tgss"]=o["tgss"].replace("$$",os.environ["DDF_PIPELINE_CATALOGS"])
-    o["catalogues"]=[l.replace("$$",os.environ["DDF_PIPELINE_CATALOGS"]) for l in o["catalogues"]]
-    lCat=o["catalogues"]+[o["tgss"]]
+    lCat=[o["tgss"]]
+    if o['bootstrap_method']=='classic':
+        o["catalogues"]=[l.replace("$$",os.environ["DDF_PIPELINE_CATALOGS"]) for l in o["catalogues"]]
+        lCat+=o["catalogues"]
     for fCat in lCat:
         if not os.path.isfile(fCat):
             warn("Catalog %s does not exist"%fCat)
             sys.exit(2)
 
-    cl=len(o['catalogues'])
-    if o['names'] is None:
-        o['names']=[os.path.basename(x).replace('.fits','') for x in o['catalogues']]
-    if o['radii'] is None:
-        o['radii']=[10]*cl
-    if o['groups'] is None:
-        o['groups']=list(range(cl))
-    if (len(o['frequencies'])!=cl or len(o['radii'])!=cl or
-        len(o['names'])!=cl or len(o['groups'])!=cl):
-        die('Names, groups, radii and frequencies entries must be the same length as the catalogue list')
+    if o['bootstrap_method']=='classic':
+        cl=len(o['catalogues'])
+        if o['names'] is None:
+            o['names']=[os.path.basename(x).replace('.fits','') for x in o['catalogues']]
+        if o['radii'] is None:
+            o['radii']=[10]*cl
+        if o['groups'] is None:
+            o['groups']=list(range(cl))
+        if (len(o['frequencies'])!=cl or len(o['radii'])!=cl or
+            len(o['names'])!=cl or len(o['groups'])!=cl):
+            die('Names, groups, radii and frequencies entries must be the same length as the catalogue list')
 
 
     # If dedicated bootstrap keys are given, use those.
