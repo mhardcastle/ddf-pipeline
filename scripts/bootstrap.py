@@ -2,10 +2,6 @@
 
 # Code to bootstrap the flux density scale using killMS/DDF
 # Should run standalone or as part of the pipeline
-
-from __future__ import print_function
-from __future__ import absolute_import
-from __future__ import division
 from builtins import zip
 from builtins import range
 from past.utils import old_div

@@ -18,11 +18,6 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 """
 
-
-from __future__ import print_function
-from __future__ import absolute_import
-from __future__ import division
-
 import os
 import gc
 try:
@@ -47,10 +42,8 @@ print(socket.gethostname(),RANK,USE_MPI)
         
 from future import standard_library
 standard_library.install_aliases()
-from builtins import zip
-from builtins import str
-from builtins import range
-import sys,os
+
+import sys
 if "PYTHONPATH_FIRST" in list(os.environ.keys()) and int(os.environ["PYTHONPATH_FIRST"]):
     sys.path = os.environ["PYTHONPATH"].split(":") + sys.path
 
