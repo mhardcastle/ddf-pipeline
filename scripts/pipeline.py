@@ -695,17 +695,16 @@ def ddf_image(
 
         # SSD3 specific parameters
         if cleanmode == 'SSD3':
-             runcommand += ' --SSD3-InitType ["HMP_0-100","MultiSlice:Orieux"]'
+             runcommand += ' --SSD3-InitType ["WSCMS2","MultiSlice:Orieux"]'
              runcommand += ' --SSD3-NLookBackModels 0'
-             runcommand += ' --SSD3-NLastCyclesDeconvAll 2'
+             runcommand += ' --SSD3-NLastCyclesDeconvAll 0'
              runcommand += ' --SSD3-AllowFacetOverlap 0'
              runcommand += ' --SSD3-RunSimpleClean 0'
-             runcommand += ' --SSD3-PropagatePrevGen 0'
+             runcommand += ' --SSD3-PropagatePrevGen 1'
              runcommand += ' --SSD3-AlphaScaleModel 1'
              runcommand += ' --SSDClean-SSDCostFunc ["Chi2"]'
              runcommand += ' --GAClean-NMaxGen 30'
              runcommand += ' --GAClean-NSourceKin 30'
-             runcommand += ' --Mask-ThFilterRFI 3'
              runcommand += ' --MultiSliceDeconv-HyperSmooth 3.5'
              # GA only on islands within this size range (pixels across); the others keep their initial model
              if options['ga_island_size'] not in (None, "", "None") and 'SSD3-GAIslSize' in keywords:
@@ -772,6 +771,7 @@ def ddf_image(
 
     # Mask
     if cleanmask is not None: runcommand += f' --Mask-External={cleanmask}'
+    runcommand += ' --Mask-ThFilterRFI 7'
 
     # Parallel
     runcommand += f" --Parallel-NCPU={options['NCPU_DDF']}"
