@@ -38,9 +38,22 @@ after=$(find "$work" -name table.lock | wc -l)
 # One entry is expected at the archive root (e.g. Sim/, or a bare MS dir).
 top="$(find "$work" -mindepth 1 -maxdepth 1 -print -quit)"
 echo "re-tar $DST (from $(basename "$top"))"
-tar --format=posix --pax-option=delete=atime,delete=ctime \
-    --sort=name --numeric-owner --owner=0 --group=0 --mtime='@0' \
-    -cf - -C "$work" "$(basename "$top")" | gzip -n > "$DST"
+
+# Deterministic re-tar. The flags below are GNU tar specific: macOS ships
+# bsdtar, which rejects --pax-option/--sort/--mtime. Without them the archive
+# still has no stale locks; it is just not byte-identical across platforms.
+if tar --version 2>/dev/null | grep -q 'GNU tar'; then
+    tar --format=posix --pax-option=delete=atime,delete=ctime \
+        --sort=name --numeric-owner --owner=0 --group=0 --mtime='@0' \
+        -cf - -C "$work" "$(basename "$top")" | gzip -n > "$DST"
+else
+    tar -cf - -C "$work" "$(basename "$top")" | gzip -n > "$DST"
+fi
 
 echo "removed=$before remaining=$after"
-echo "sha256 $(sha256sum "$DST")"
+if command -v sha256sum >/dev/null 2>&1; then
+    sha="$(sha256sum "$DST" | awk '{print $1}')"
+else
+    sha="$(shasum -a 256 "$DST" | awk '{print $1}')"
+fi
+echo "sha256 $sha"
