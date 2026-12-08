@@ -122,6 +122,7 @@ option_list = (
     ( 'masking',    'wscms_rescue_rms_factor',   float, None, 'WSCMS2 rescue threshold at the automask freeze (default: same as automask_rms_factor)'),
     ( 'masking',    'use_external_mask',         list,  [True, True, True, True], 'Use the external/step mask as cleanmask and calibration-model clip, per pipeline step (default: True)'),
     ( 'masking',    'thresholds',                list,  [15, 10, 10, 5], 'sigmas to use in (auto)masking for initial clean and 3 self-cals'),
+    ( 'masking',    'residual_thresholds',       list,  [20, 15, 10, 5], 'SSD automask: also mask residual pixels above this many sigma, per pipeline step (DDFacet --Mask-ResidualSigTh; catches extended emission the brutal HMP model misses). 0 = off'),
     ( 'masking',    'low_threshold',             float, 3.0,   'Mask sigma for low-res masking' ),
     ( 'masking',    'clustering_threshold',      float, 10.0,  'MakeCatalog.py threshold' ),
     ( 'masking',    'wide_threshold',            float, 3.0,   'Mask sigma for wide-field masking' ),
