@@ -200,10 +200,14 @@ def run_bootstrap(o):
                   conditional_clearcache=True,
                   STEP=0)
 
-        external_mask='bootstrap_external_mask.fits'
-        make_external_mask(external_mask,'image_bootstrap_'+obsid+'_init.dirty.fits',use_tgss=True,clobber=False,cellsize='bootstrap_cell' if o['bootstrap_psf_arcsec'] is not None else 'low_cell',options=o)
+        # Don't force Catalog external mask for deconvolution modes that cannot internally expand beyond the external mask.
+        if boot_cleanmode in ('WSCMS', 'WSCMS2', 'HMP'):
+            external_mask=None
+        else:
+            external_mask='bootstrap_external_mask.fits'
+            make_external_mask(external_mask,'image_bootstrap_'+obsid+'_init.dirty.fits',use_tgss=True,clobber=False,cellsize='bootstrap_cell' if o['bootstrap_psf_arcsec'] is not None else 'low_cell',options=o)
 
-        # Deep clean with this external mask and automasking
+        # Deep clean with the external mask (if any) and automasking
         ddf_image('image_bootstrap_'+obsid,'temp_mslist.txt',
                   cleanmask=external_mask,
                   reuse_psf=True,
@@ -227,6 +231,7 @@ def run_bootstrap(o):
                   cubemode=True,
                   wscms_peakfactor=0.01,
                   wscms_rescue_rms_factor=5.0,
+                  wscms_max_scale=128,
                   conditional_clearcache=False,
                   STEP=0)
 
