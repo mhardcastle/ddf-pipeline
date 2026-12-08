@@ -29,10 +29,10 @@ trap 'rm -rf "$work"' EXIT
 echo "extract $SRC"
 tar -xzf "$SRC" -C "$work"
 
-before=$(find "$work" -name table.lock | wc -l)
+before=$(find "$work" -name table.lock | wc -l | tr -d '[:space:]')
 echo "stale table.lock files: $before"
 find "$work" -name table.lock -delete
-after=$(find "$work" -name table.lock | wc -l)
+after=$(find "$work" -name table.lock | wc -l | tr -d '[:space:]')
 [ "$after" -eq 0 ] || die "could not remove all table.lock files"
 
 # One entry is expected at the archive root (e.g. Sim/, or a bare MS dir).
