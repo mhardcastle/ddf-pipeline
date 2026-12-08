@@ -230,16 +230,18 @@ def run_bootstrap(o):
                   conditional_clearcache=False,
                   STEP=0)
 
-        if (os.path.isfile('image_bootstrap_'+obsid+'.cube.int.restored.pybdsm.srl') or
-            os.path.isfile('image_bootstrap_'+obsid+'.cube.int.restored.pybdsf.srl')):
+        # the cube catalogue is only used by the classic crossmatch; RFS works per plane
+        if o['bootstrap_method']=='classic':
+            if (os.path.isfile('image_bootstrap_'+obsid+'.cube.int.restored.pybdsm.srl') or
+                os.path.isfile('image_bootstrap_'+obsid+'.cube.int.restored.pybdsf.srl')):
 
-            warn('Source list exists, skipping source extraction')
-        else:
-            warn('Running PyBDSM, please wait...')
-            img=bdsm.process_image('image_bootstrap_'+obsid+'.cube.int.restored.fits',thresh_pix=5,rms_map=True,atrous_do=True,atrous_jmax=2,group_by_isl=True,rms_box=(80,20), adaptive_rms_box=True, adaptive_thresh=80, rms_box_bright=(35,7),mean_map='zero',spectralindex_do=True,specind_maxchan=1,debug=True,kappa_clip=3,flagchan_rms=False,flagchan_snr=False,incl_chan=True,spline_rank=1)
-            # Write out in ASCII to work round bug in pybdsm
-            img.write_catalog(catalog_type='srl',format='ascii',incl_chan='true')
-            img.export_image(img_type='rms',img_format='fits')
+                warn('Source list exists, skipping source extraction')
+            else:
+                warn('Running PyBDSM, please wait...')
+                img=bdsm.process_image('image_bootstrap_'+obsid+'.cube.int.restored.fits',thresh_pix=5,rms_map=True,atrous_do=True,atrous_jmax=2,group_by_isl=True,rms_box=(80,20), adaptive_rms_box=True, adaptive_thresh=80, rms_box_bright=(35,7),mean_map='zero',spectralindex_do=True,specind_maxchan=1,debug=True,kappa_clip=3,flagchan_rms=False,flagchan_snr=False,incl_chan=True,spline_rank=1)
+                # Write out in ASCII to work round bug in pybdsm
+                img.write_catalog(catalog_type='srl',format='ascii',incl_chan='true')
+                img.export_image(img_type='rms',img_format='fits')
 
         resfile = obsid+'crossmatch-results-2.npy'
         if o['bootstrap_method']=='rfs':
@@ -310,17 +312,17 @@ def run_bootstrap(o):
                     warn(f'{band} exists but is not valid, refitting')
 
                 warn(f'Running RFS for {band} ({freq/1e6:.6g} MHz)')
-                cmd = (f'{sys.executable} -m flux_calibrator_cli {planefile} '
+                cmd = (f'"{sys.executable}" -m flux_calibrator_cli "{planefile}" '
                      f'--freq {float(freq)!r} --freq-unit Hz '
                      f'--catalogs {o["rfs_preset"]} '
-                     f'--anchor-name {band} --output-dir {outdir} '
+                     f'--anchor-name {band} --output-dir "{outdir}" '
                      f'--save-correction-factors --save-csv --output-name {band} '
                      f'--seed 0 --minimum-position-error 1.5 '
                      f'--minimum-frequency-spacing {2e6:.1f} '
                      f'--unit-fallback --spatial-filter')
 
                 if o['rfs_catalog_dir'] is not None:
-                    cmd += f' --reference-catalog-dir {os.path.abspath(o["rfs_catalog_dir"])}'
+                    cmd += f' --reference-catalog-dir "{os.path.abspath(o["rfs_catalog_dir"])}"'
 
                 if not o['dryrun']:
                     os.makedirs(outdir, exist_ok=True)
