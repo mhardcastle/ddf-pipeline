@@ -201,7 +201,7 @@ def run_bootstrap(o):
                   STEP=0)
 
         external_mask='bootstrap_external_mask.fits'
-        make_external_mask(external_mask,'image_bootstrap_'+obsid+'_init.dirty.fits',use_tgss=True,clobber=False,cellsize='low_cell',options=o)
+        make_external_mask(external_mask,'image_bootstrap_'+obsid+'_init.dirty.fits',use_tgss=True,clobber=False,cellsize='bootstrap_cell' if o['bootstrap_psf_arcsec'] is not None else 'low_cell',options=o)
 
         # Deep clean with this external mask and automasking
         ddf_image('image_bootstrap_'+obsid,'temp_mslist.txt',
