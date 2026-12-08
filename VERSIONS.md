@@ -9,9 +9,24 @@ commit when a run has to be reproduced.
 
 | Repository | Reference | Notes |
 | --- | --- | --- |
-| `mhardcastle/ddf-pipeline` | `HackathonRennes_June26_Adastra_CI` | pipeline + CI/CD |
-| `cyriltasse/DDFacet` | `HackathonRennes_June26_Adastra` (`8413e4d5`) | imaging |
-| `cyriltasse/killMS` | `HackathonRennes_June26_Adastra` (`7fc09327`) | calibration |
+| `mhardcastle/ddf-pipeline` | `HackathonRennes_June26_Adastra_CI` (`9387c5d`) | pipeline + CI/CD |
+| `cyriltasse/DDFacet` | `HackathonRennes_June26_Adastra` (`9342496d` = `97b61e46` + atomic writes) | imaging |
+| `cyriltasse/killMS` | `HackathonRennes_June26_Adastra` (`eb27de4`) | calibration |
+
+The cluster runs recorded below used the previous heads (`8413e4d5`, `7fc09327`). Both
+Adastra branches have since been **rewritten** by the main developer: those commits now
+live only on `HackathonRennes_June26_Adastra_mpiSmooth`, and the new heads change
+`JonesZarrIO` (DDFacet) and the solver (`killMS`, `UpdateWeights` removed).
+
+Two fixes sit on top of the new heads:
+
+- ddf-pipeline `9387c5d`: the per-node mslist fix (`utils/pernode.py`,
+  `node_mslist_dict`, `per_node_config`). It only bites above 12 nodes now that
+  `mslist = big-mslist` (12 MS), but it removes the `KeyError` and the silently skipped MS.
+- DDFacet `9342496d`: the atomic writes (`ModAtomicSave`, 9 unit tests).
+
+Neither has been re-run on the cluster yet: the next 12-node pair with the new heads is the
+check.
 
 ## Status
 

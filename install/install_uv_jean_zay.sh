@@ -5,7 +5,7 @@
 # and killMS are cloned as siblings of this repository, on the same branch.
 #
 # Commits this branch was last validated with:
-#   DDFacet 8413e4d5    killMS 7fc09327
+#   DDFacet 9342496d    killMS eb27de4
 # They are not enforced: a clone follows the branch head. Export DDFACET_REF /
 # KILLMS_REF to pin a specific commit for a reproducible run.
 set -eo pipefail
