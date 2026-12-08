@@ -765,15 +765,6 @@ def ddf_image(
         runcommand += f" --Noise-CatalogMinFlux='[{float(noise_catalog_min_flux[0])},{float(noise_catalog_min_flux[1])}]'"
         if noise_background_subtract: runcommand += ' --Noise-BackgroundSubtract=True'
 
-    ###############
-    #### DDMSC ####
-    ###############
-    # elif cleanmode in ('DDMSC'):
-    #     import DDSMC... and do the magic things that need to make it work
-    #
-    #     die("not supported yet")
-    #
-
     # Mask
     if cleanmask is not None: runcommand += f' --Mask-External={cleanmask}'
     runcommand += ' --Mask-ThFilterRFI 7'
@@ -1718,7 +1709,6 @@ def subtractOuterSquare(o, mpiManager=None):
             use_dicomodel=False,
             normalization=o['normalize'][2],
             uvrange=wide_uvrange,
-            wscms_use_local_rms=False,
             apply_weights=False,
             use_weightspectrum=o['use_weightspectrum'],
             AllowNegativeInitHMP=True,
@@ -1752,7 +1742,6 @@ def subtractOuterSquare(o, mpiManager=None):
             dirty_from_resid=True,
             normalization=o['normalize'][2],
             uvrange=wide_uvrange,
-            wscms_use_local_rms=False,
             apply_weights=False,
             use_weightspectrum=o['use_weightspectrum'],
             AllowNegativeInitHMP=True,
@@ -1792,7 +1781,6 @@ def subtractOuterSquare(o, mpiManager=None):
                   dicomodel_base='image_full_wide_im',
                   #normalization=o['normalize'][0],
                   #uvrange=wide_uvrange,
-                  wscms_use_local_rms=False,
                   apply_weights=False,
                   use_weightspectrum=o['use_weightspectrum'],
                   catcher=catcher,
@@ -1834,7 +1822,6 @@ def subtractOuterSquare(o, mpiManager=None):
               reuse_psf=True,
               normalization=o['normalize'][2],
               uvrange=wide_uvrange,
-              wscms_use_local_rms=False,
               apply_weights=False,
               use_weightspectrum=o['use_weightspectrum'],
               AllowNegativeInitHMP=True,
