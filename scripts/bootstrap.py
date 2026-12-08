@@ -113,8 +113,8 @@ def run_bootstrap(o):
 
         # temp bootstrap debug cleanmode option. Allows for different cleanmode than main process,
         # since it is separate and doesn't share any DicoModel data with the rest.
-        if o['boot_cleanmode_override'] != 'None':
-            boot_cleanmode = o['boot_cleanmode_override']
+        if o['bootstrap_cleanmode'] is not None:
+            boot_cleanmode = o['bootstrap_cleanmode']
         else:
             boot_cleanmode = o['cleanmode']
         

@@ -2890,17 +2890,9 @@ def main(o):
         else:
             low_imsize=o['imsize']*o['cellsize']/o['low_cell']
         
-        # if mask-low exists then use it
+        # no external mask on the first low pass: bootstrap-mask-low 
+        # doesn't have to be on the same grid as image_low 
         extmask=None
-        if os.path.isfile('bootstrap-mask-low.fits'):
-            extmask='bootstrap-mask-low.fits'
-            # can be empty, in which case recent versions of DDF throw
-            # an error, so check and drop it if it is
-            hdu=fits.open(extmask)
-            if not np.any(hdu[0].data>0):
-                warn('Bootstrap external mask is blank, using only internal masking')
-                extmask=None
-            hdu.close()
 
         ddf_image('image_full_low', o['full_mslist'],
                 cleanmode=o['cleanmode'],
