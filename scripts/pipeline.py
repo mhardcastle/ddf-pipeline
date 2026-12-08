@@ -457,6 +457,7 @@ def ddf_image(
     noise_source_aware=None,
     noise_catalog=None,
     noise_catalog_min_flux=None,
+    noise_background_subtract=None,
 
     # GAClean
     HMPsize=None,
@@ -525,10 +526,11 @@ def ddf_image(
     if wscms_local_rms_sig       is None: wscms_local_rms_sig       = options['wscms_local_rms_sig'][STEP]
     if wscms_signed_log_basis    is None: wscms_signed_log_basis    = options['wscms_signed_log_basis']
 
-    # pull default source-aware noise-mask settings from options if not specified
-    if noise_source_aware       is None: noise_source_aware       = options['noise_source_aware']
-    if noise_catalog            is None: noise_catalog            = options['noise_catalog']
-    if noise_catalog_min_flux   is None: noise_catalog_min_flux   = options['noise_catalog_min_flux']
+    # pull default noise-map settings from options if not specified
+    if noise_source_aware        is None: noise_source_aware        = options['source_aware']
+    if noise_catalog             is None: noise_catalog             = options['catalog']
+    if noise_catalog_min_flux    is None: noise_catalog_min_flux    = options['catalog_min_flux']
+    if noise_background_subtract is None: noise_background_subtract = options['background_subtract']
 
     import DDFacet.Parset
     parset_file="%s/DefaultParset.cfg" % os.path.dirname(DDFacet.Parset.__file__)
@@ -711,6 +713,9 @@ def ddf_image(
              # GA only on islands within this size range (pixels across); the others keep their initial model
              if options['ga_island_size'] not in (None, "", "None") and 'SSD3-GAIslSize' in keywords:
                  runcommand += f' --SSD3-GAIslSize={str(options["ga_island_size"]).replace(" ", "")}'
+             # noise map for the WSCMS2 init (feeds its asinh normalization)
+             # islands are bounded by SSD3's automask threshold, so LocalRMSSig is left out
+             runcommand += f' --WSCMS-LocalRMS=1 --WSCMS-LocalRMSStrength={float(wscms_local_rms_strength)}'
              
     ########################
     #### WSCMS / WSCMS2 ####
@@ -740,17 +745,6 @@ def ddf_image(
         # optional local-RMS weight exponent and mask threshold (0 = no mask).
         if wscms_local_rms_strength is not None: runcommand += f' --WSCMS-LocalRMSStrength={float(wscms_local_rms_strength)}'
         if wscms_local_rms_sig is not None:      runcommand += f' --WSCMS-LocalRMSSig={float(wscms_local_rms_sig)}'
-        
-        # Noise-mask flags (needs the local-RMS map on).
-        if wscms_use_local_rms:
-            if noise_source_aware:
-                if not noise_catalog: raise RuntimeError("source aware noise needs a catalog")
-
-                runcommand += ' --Noise-SuppressCores=True --Noise-CatalogCores=True'
-                runcommand += f" --Noise-CatalogPath='{noise_catalog}'"
-                runcommand += f" --Noise-CatalogMinFlux='[{float(noise_catalog_min_flux[0])},{float(noise_catalog_min_flux[1])}]'"
-            else:
-                runcommand += ' --Noise-SuppressCores=False'
 
         # frequency-axis behaviour
         runcommand += ' --WSCMS-NumFreqBasisFuncs=2'
@@ -761,6 +755,15 @@ def ddf_image(
         if wscms_allow_refreeze:
             runcommand += ' --WSCMS-AllowRefreeze=True'
         if wscms_refreeze_depth is not None: runcommand += f' --WSCMS-RefreezeDepth={wscms_refreeze_depth}'
+
+    # Source-aware noise map, shared by SSD3 (automask + WSCMS2 init) and WSCMS2 (local RMS)
+    if noise_source_aware:
+        if not noise_catalog: raise RuntimeError("source aware noise needs a catalog")
+
+        runcommand +=  ' --Noise-SuppressCores=True --Noise-CatalogCores=True'
+        runcommand += f" --Noise-CatalogPath='{noise_catalog}'"
+        runcommand += f" --Noise-CatalogMinFlux='[{float(noise_catalog_min_flux[0])},{float(noise_catalog_min_flux[1])}]'"
+        if noise_background_subtract: runcommand += ' --Noise-BackgroundSubtract=True'
 
     ###############
     #### DDMSC ####
