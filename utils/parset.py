@@ -119,7 +119,7 @@ option_list = (
     ( 'image',      'ddmsc_max_scale',              list,  [256, 256, 256, 256], 'DDMSC max scale in pixels per pipeline step (autoscales with cellsize)'),
     ( 'image',      'ddmsc_nsubminoriter',          int,   250,    'DDMSC max sub-minor iterations per scale'),
     ( 'image',      'ddmsc_subminorpeakfact',       float, 0.85,   'DDMSC sub-minor peak factor'),
-    ( 'image',      'ddmsc_minorstallthreshold',    float, 1e-7,   'DDMSC relative peak-decline stall threshold'),
+    ( 'image',      'ddmsc_minorstallthreshold',    float, 1e-3,   'DDMSC relative peak-decline stall threshold'),
     ( 'image',      'ddmsc_minordivergencefactor',  float, 1.3,    'DDMSC divergence factor (peak increase fraction -> major cycle)'),
     ( 'image',      'ddmsc_automask',               bool,  True,   'DDMSC auto-mask'),
     ( 'image',      'ddmsc_automask_threshold',     float, None,   'DDMSC auto-mask threshold (None = derived from RMS factor)'),
