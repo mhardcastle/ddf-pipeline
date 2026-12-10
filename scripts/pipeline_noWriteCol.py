@@ -1181,8 +1181,18 @@ def _smooth_zarr(InZarr,OutZarr,options,comm):
     """SmoothSols of the zarr store InZarr into OutZarr, in-process; called by every MPI rank of comm together,
     each smoothing a range of directions with NCPU_killms processes"""
     from killMS import SmoothSols
-    SmoothSols.SmoothSolsZarr(InZarr,OutZarr,InterpMode=options['smoothingtype'],comm=comm,
-                              NCPU=options['NCPU_killms'],DoPBar=not options['nobar'])
+    try:
+        SmoothSols.SmoothSolsZarr(InZarr,OutZarr,InterpMode=options['smoothingtype'],comm=comm,
+                                  NCPU=options['NCPU_killms'],DoPBar=not options['nobar'])
+    except Exception:
+        # all the ranks get here together (SmoothSolsZarr raises on all of them); end the whole job now rather than
+        # leaving it to the exit of every rank (a stuck process would otherwise hold the job until its time limit)
+        import traceback
+        traceback.print_exc()
+        sys.stdout.flush(); sys.stderr.flush()
+        if comm is not None and comm.Get_size()>1:
+            comm.Abort(1)
+        raise
 
 def smooth_solutions(mslist,ddsols,catcher=None,dryrun=False,InterpToMSListFreqs=None,SkipSmooth=False,SigmaFilterOutliers=None,
                      options=None,mpiManager=None):
