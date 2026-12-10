@@ -699,9 +699,9 @@ def ddf_image(
 
         # SSD3 specific parameters
         if cleanmode == 'SSD3':
-             runcommand += ' --SSD3-InitType ["WSCMS2","MultiSlice:Orieux"]'
+             runcommand += f" --SSD3-InitType {options['ssd3_init_type'].replace(' ', '')}"
              runcommand += ' --SSD3-NLookBackModels 0'
-             runcommand += ' --SSD3-NLastCyclesDeconvAll 0'
+             runcommand += ' --SSD3-NLastCyclesDeconvAll 1'
              runcommand += ' --SSD3-AllowFacetOverlap 0'
              runcommand += ' --SSD3-RunSimpleClean 0'
              runcommand += ' --SSD3-PropagatePrevGen 1'

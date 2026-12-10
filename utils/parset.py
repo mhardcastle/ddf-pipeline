@@ -84,6 +84,7 @@ option_list = (
     ( 'image',      'centralfreqs',           list,  [128.0, 143.7, 160.2],'Central frequencies to use for channel images (MHz)'),
     ( 'image',      'use_splitisland',        bool,  False,  'Use the SSDClean-MaxIslandSize option in DDFacet'),
     ( 'image',      'splitisland_size',       float, 100,    'Size to use for SSDClean-MaxIslandSize option in DDFacet'),
+    ( 'image',      'ssd3_init_type',         str,   '["WSCMS2","MultiSlice:Orieux"]', 'SSD3: init machines for the GA (DDFacet --SSD3-InitType), e.g. ["NNLS_0-80","WSCMS2","MultiSlice:Orieux"]'),
     ( 'image',      'ga_island_size',         str,   None,   'SSD3: run the GA only on islands of this size range in pixels across, e.g. [0,50] (DDFacet --SSD3-GAIslSize); larger islands keep their initial model. Empty: DDFacet default (GA on all islands)'),
     ( 'image',      'BeamModel',              str,   "LOFAR", 'Beam model' ),
     ( 'image',      'AutoFlagNyquist',        bool,  False,  'AutoFlagNyquist' ),
