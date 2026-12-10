@@ -18,11 +18,6 @@ with this program; if not, write to the Free Software Foundation, Inc.,
 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 """
 
-
-from __future__ import print_function
-from __future__ import absolute_import
-from __future__ import division
-
 import os
 import gc
 try:
@@ -47,10 +42,8 @@ print(socket.gethostname(),RANK,USE_MPI)
         
 from future import standard_library
 standard_library.install_aliases()
-from builtins import zip
-from builtins import str
-from builtins import range
-import sys,os
+
+import sys
 if "PYTHONPATH_FIRST" in list(os.environ.keys()) and int(os.environ["PYTHONPATH_FIRST"]):
     sys.path = os.environ["PYTHONPATH"].split(":") + sys.path
 
@@ -477,6 +470,11 @@ def ddf_image(
     ddmsc_gain=None,
     ddmsc_allow_negative=None,
     ddmsc_device=0,
+    # Noise-mask settings
+    noise_source_aware=None,
+    noise_catalog=None,
+    noise_catalog_min_flux=None,
+    noise_background_subtract=None,
 
     # GAClean
     HMPsize=None,
@@ -510,7 +508,7 @@ def ddf_image(
     if options is None:
         options = o # attempt to get global if it exists
 
-    for key in ('wscms_rms_factor', 'wscms_peakfactor', 'wscms_automask_rms_factor', 'wscms_neg_model_mode', 'wscms_max_scale', 'wscms_flux_threshold', 'wscms_local_rms_sig', 'ddmsc_max_scale', 'ddmsc_automask_rms_factor', 'thresholds', 'use_external_mask'):
+    for key in ('wscms_rms_factor', 'wscms_peakfactor', 'wscms_automask_rms_factor', 'wscms_neg_model_mode', 'wscms_max_scale', 'wscms_flux_threshold', 'wscms_local_rms_sig', 'ddmsc_max_scale', 'ddmsc_automask_rms_factor', 'thresholds', 'residual_thresholds', 'use_external_mask'):
         if STEP > len(options[key]) - 1:
             raise ValueError(f"STEP={STEP} out of range for {key} (length {len(options[key])})")
 
@@ -558,6 +556,11 @@ def ddf_image(
     if ddmsc_padding               is None: ddmsc_padding               = options['ddmsc_padding']
     if ddmsc_gain                  is None: ddmsc_gain                  = options['ddmsc_gain']
     if ddmsc_allow_negative        is None: ddmsc_allow_negative        = options['ddmsc_allow_negative']
+    # pull default noise-map settings from options if not specified
+    if noise_source_aware        is None: noise_source_aware        = options['source_aware']
+    if noise_catalog             is None: noise_catalog             = options['catalog']
+    if noise_catalog_min_flux    is None: noise_catalog_min_flux    = options['catalog_min_flux']
+    if noise_background_subtract is None: noise_background_subtract = options['background_subtract']
 
     import DDFacet.Parset
     parset_file="%s/DefaultParset.cfg" % os.path.dirname(DDFacet.Parset.__file__)
@@ -716,6 +719,8 @@ def ddf_image(
         # parameters shared between SSD versions
         runcommand += ' --SSDClean-SSDSolvePars [S,Alpha] --SSDClean-BICFactor 0 --SSDClean-NEnlargeData 0  --SSDClean-ConvFFTSwitch 10000'
         if automask:                   runcommand += f' --Mask-Auto=1 --Mask-SigTh={automask_threshold:.2f}'
+        if automask and options['residual_thresholds'][STEP]:
+            runcommand += f" --Mask-ResidualSigTh={float(options['residual_thresholds'][STEP]):.2f}"
         if options['use_splitisland']: runcommand += f' --SSDClean-MaxIslandSize={options["splitisland_size"]}'
 
         # SSD2 specific parameters
@@ -724,21 +729,23 @@ def ddf_image(
 
         # SSD3 specific parameters
         if cleanmode == 'SSD3':
-             runcommand += ' --SSD3-InitType ["HMP_0-100","MultiSlice:Orieux"]'
+             runcommand += ' --SSD3-InitType ["WSCMS2","MultiSlice:Orieux"]'
              runcommand += ' --SSD3-NLookBackModels 0'
-             runcommand += ' --SSD3-NLastCyclesDeconvAll 2'
+             runcommand += ' --SSD3-NLastCyclesDeconvAll 0'
              runcommand += ' --SSD3-AllowFacetOverlap 0'
              runcommand += ' --SSD3-RunSimpleClean 0'
-             runcommand += ' --SSD3-PropagatePrevGen 0'
+             runcommand += ' --SSD3-PropagatePrevGen 1'
              runcommand += ' --SSD3-AlphaScaleModel 1'
              runcommand += ' --SSDClean-SSDCostFunc ["Chi2"]'
              runcommand += ' --GAClean-NMaxGen 30'
              runcommand += ' --GAClean-NSourceKin 30'
-             runcommand += ' --Mask-ThFilterRFI 3'
              runcommand += ' --MultiSliceDeconv-HyperSmooth 3.5'
              # GA only on islands within this size range (pixels across); the others keep their initial model
              if options['ga_island_size'] not in (None, "", "None") and 'SSD3-GAIslSize' in keywords:
                  runcommand += f' --SSD3-GAIslSize={str(options["ga_island_size"]).replace(" ", "")}'
+             # noise map for the WSCMS2 init (feeds its asinh normalization)
+             # islands are bounded by SSD3's automask threshold, so LocalRMSSig is left out
+             runcommand += f' --WSCMS-LocalRMS=1 --WSCMS-LocalRMSStrength={float(wscms_local_rms_strength)}'
              
     ########################
     #### WSCMS / WSCMS2 ####
@@ -768,7 +775,7 @@ def ddf_image(
         # optional local-RMS weight exponent and mask threshold (0 = no mask).
         if wscms_local_rms_strength is not None: runcommand += f' --WSCMS-LocalRMSStrength={float(wscms_local_rms_strength)}'
         if wscms_local_rms_sig is not None:      runcommand += f' --WSCMS-LocalRMSSig={float(wscms_local_rms_sig)}'
-        
+
         # frequency-axis behaviour
         runcommand += ' --WSCMS-NumFreqBasisFuncs=2'
         if cleanmode == 'WSCMS2' and wscms_signed_log_basis:
@@ -809,8 +816,18 @@ def ddf_image(
         # ddmsc_device is a pipeline-side stub for now: 0 = CPU/host backend.
         # GPU execution will be wired here (and in DDF) once supported.
 
+    # Source-aware noise map, shared by SSD3 (automask + WSCMS2 init) and WSCMS2 (local RMS)
+    if noise_source_aware:
+        if not noise_catalog: raise RuntimeError("source aware noise needs a catalog")
+
+        runcommand +=  ' --Noise-SuppressCores=True --Noise-CatalogCores=True'
+        runcommand += f" --Noise-CatalogPath='{noise_catalog}'"
+        runcommand += f" --Noise-CatalogMinFlux='[{float(noise_catalog_min_flux[0])},{float(noise_catalog_min_flux[1])}]'"
+        if noise_background_subtract: runcommand += ' --Noise-BackgroundSubtract=True'
+
     # Mask
     if cleanmask is not None: runcommand += f' --Mask-External={cleanmask}'
+    runcommand += ' --Mask-ThFilterRFI 7'
 
     # Parallel
     runcommand += f" --Parallel-NCPU={options['NCPU_DDF']}"
@@ -1752,7 +1769,6 @@ def subtractOuterSquare(o, mpiManager=None):
             use_dicomodel=False,
             normalization=o['normalize'][2],
             uvrange=wide_uvrange,
-            wscms_use_local_rms=False,
             apply_weights=False,
             use_weightspectrum=o['use_weightspectrum'],
             AllowNegativeInitHMP=True,
@@ -1786,7 +1802,6 @@ def subtractOuterSquare(o, mpiManager=None):
             dirty_from_resid=True,
             normalization=o['normalize'][2],
             uvrange=wide_uvrange,
-            wscms_use_local_rms=False,
             apply_weights=False,
             use_weightspectrum=o['use_weightspectrum'],
             AllowNegativeInitHMP=True,
@@ -1826,7 +1841,6 @@ def subtractOuterSquare(o, mpiManager=None):
                   dicomodel_base='image_full_wide_im',
                   #normalization=o['normalize'][0],
                   #uvrange=wide_uvrange,
-                  wscms_use_local_rms=False,
                   apply_weights=False,
                   use_weightspectrum=o['use_weightspectrum'],
                   catcher=catcher,
@@ -1868,7 +1882,6 @@ def subtractOuterSquare(o, mpiManager=None):
               reuse_psf=True,
               normalization=o['normalize'][2],
               uvrange=wide_uvrange,
-              wscms_use_local_rms=False,
               apply_weights=False,
               use_weightspectrum=o['use_weightspectrum'],
               AllowNegativeInitHMP=True,
@@ -2937,17 +2950,9 @@ def main(o):
         else:
             low_imsize=o['imsize']*o['cellsize']/o['low_cell']
         
-        # if mask-low exists then use it
+        # no external mask on the first low pass: bootstrap-mask-low 
+        # doesn't have to be on the same grid as image_low 
         extmask=None
-        if os.path.isfile('bootstrap-mask-low.fits'):
-            extmask='bootstrap-mask-low.fits'
-            # can be empty, in which case recent versions of DDF throw
-            # an error, so check and drop it if it is
-            hdu=fits.open(extmask)
-            if not np.any(hdu[0].data>0):
-                warn('Bootstrap external mask is blank, using only internal masking')
-                extmask=None
-            hdu.close()
 
         ddf_image('image_full_low', o['full_mslist'],
                 cleanmode=o['cleanmode'],

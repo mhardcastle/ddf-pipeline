@@ -2,10 +2,6 @@
 
 # Code to bootstrap the flux density scale using killMS/DDF
 # Should run standalone or as part of the pipeline
-
-from __future__ import print_function
-from __future__ import absolute_import
-from __future__ import division
 from builtins import zip
 from builtins import range
 from past.utils import old_div
@@ -73,7 +69,7 @@ def run_bootstrap(o):
         os.mkdir(o['logging'])
 
     # check the data supplied
-    if o['frequencies'] is None or o['catalogues'] is None:
+    if o['bootstrap_method']=='classic' and (o['frequencies'] is None or o['catalogues'] is None):
         die('Frequencies and catalogues options must be specified')
 
     if "DDF_PIPELINE_CATALOGS" not in list(os.environ.keys()):
@@ -84,23 +80,26 @@ def run_bootstrap(o):
         die('TGSS catalogue path must be specified (tgss option)')
 
     o["tgss"]=o["tgss"].replace("$$",os.environ["DDF_PIPELINE_CATALOGS"])
-    o["catalogues"]=[l.replace("$$",os.environ["DDF_PIPELINE_CATALOGS"]) for l in o["catalogues"]]
-    lCat=o["catalogues"]+[o["tgss"]]
+    lCat=[o["tgss"]]
+    if o['bootstrap_method']=='classic':
+        o["catalogues"]=[l.replace("$$",os.environ["DDF_PIPELINE_CATALOGS"]) for l in o["catalogues"]]
+        lCat+=o["catalogues"]
     for fCat in lCat:
         if not os.path.isfile(fCat):
             warn("Catalog %s does not exist"%fCat)
             sys.exit(2)
 
-    cl=len(o['catalogues'])
-    if o['names'] is None:
-        o['names']=[os.path.basename(x).replace('.fits','') for x in o['catalogues']]
-    if o['radii'] is None:
-        o['radii']=[10]*cl
-    if o['groups'] is None:
-        o['groups']=list(range(cl))
-    if (len(o['frequencies'])!=cl or len(o['radii'])!=cl or
-        len(o['names'])!=cl or len(o['groups'])!=cl):
-        die('Names, groups, radii and frequencies entries must be the same length as the catalogue list')
+    if o['bootstrap_method']=='classic':
+        cl=len(o['catalogues'])
+        if o['names'] is None:
+            o['names']=[os.path.basename(x).replace('.fits','') for x in o['catalogues']]
+        if o['radii'] is None:
+            o['radii']=[10]*cl
+        if o['groups'] is None:
+            o['groups']=list(range(cl))
+        if (len(o['frequencies'])!=cl or len(o['radii'])!=cl or
+            len(o['names'])!=cl or len(o['groups'])!=cl):
+            die('Names, groups, radii and frequencies entries must be the same length as the catalogue list')
 
 
     # If dedicated bootstrap keys are given, use those.
@@ -114,8 +113,8 @@ def run_bootstrap(o):
 
         # temp bootstrap debug cleanmode option. Allows for different cleanmode than main process,
         # since it is separate and doesn't share any DicoModel data with the rest.
-        if o['boot_cleanmode_override'] != 'None':
-            boot_cleanmode = o['boot_cleanmode_override']
+        if o['bootstrap_cleanmode'] is not None:
+            boot_cleanmode = o['bootstrap_cleanmode']
         else:
             boot_cleanmode = o['cleanmode']
         
@@ -201,10 +200,14 @@ def run_bootstrap(o):
                   conditional_clearcache=True,
                   STEP=0)
 
-        external_mask='bootstrap_external_mask.fits'
-        make_external_mask(external_mask,'image_bootstrap_'+obsid+'_init.dirty.fits',use_tgss=True,clobber=False,cellsize='low_cell',options=o)
+        # Don't force Catalog external mask for deconvolution modes that cannot internally expand beyond the external mask.
+        if boot_cleanmode in ('WSCMS', 'WSCMS2', 'HMP'):
+            external_mask=None
+        else:
+            external_mask='bootstrap_external_mask.fits'
+            make_external_mask(external_mask,'image_bootstrap_'+obsid+'_init.dirty.fits',use_tgss=True,clobber=False,cellsize='bootstrap_cell' if o['bootstrap_psf_arcsec'] is not None else 'low_cell',options=o)
 
-        # Deep clean with this external mask and automasking
+        # Deep clean with the external mask (if any) and automasking
         ddf_image('image_bootstrap_'+obsid,'temp_mslist.txt',
                   cleanmask=external_mask,
                   reuse_psf=True,
@@ -228,19 +231,22 @@ def run_bootstrap(o):
                   cubemode=True,
                   wscms_peakfactor=0.01,
                   wscms_rescue_rms_factor=5.0,
+                  wscms_max_scale=128,
                   conditional_clearcache=False,
                   STEP=0)
 
-        if (os.path.isfile('image_bootstrap_'+obsid+'.cube.int.restored.pybdsm.srl') or
-            os.path.isfile('image_bootstrap_'+obsid+'.cube.int.restored.pybdsf.srl')):
+        # the cube catalogue is only used by the classic crossmatch; RFS works per plane
+        if o['bootstrap_method']=='classic':
+            if (os.path.isfile('image_bootstrap_'+obsid+'.cube.int.restored.pybdsm.srl') or
+                os.path.isfile('image_bootstrap_'+obsid+'.cube.int.restored.pybdsf.srl')):
 
-            warn('Source list exists, skipping source extraction')
-        else:
-            warn('Running PyBDSM, please wait...')
-            img=bdsm.process_image('image_bootstrap_'+obsid+'.cube.int.restored.fits',thresh_pix=5,rms_map=True,atrous_do=True,atrous_jmax=2,group_by_isl=True,rms_box=(80,20), adaptive_rms_box=True, adaptive_thresh=80, rms_box_bright=(35,7),mean_map='zero',spectralindex_do=True,specind_maxchan=1,debug=True,kappa_clip=3,flagchan_rms=False,flagchan_snr=False,incl_chan=True,spline_rank=1)
-            # Write out in ASCII to work round bug in pybdsm
-            img.write_catalog(catalog_type='srl',format='ascii',incl_chan='true')
-            img.export_image(img_type='rms',img_format='fits')
+                warn('Source list exists, skipping source extraction')
+            else:
+                warn('Running PyBDSM, please wait...')
+                img=bdsm.process_image('image_bootstrap_'+obsid+'.cube.int.restored.fits',thresh_pix=5,rms_map=True,atrous_do=True,atrous_jmax=2,group_by_isl=True,rms_box=(80,20), adaptive_rms_box=True, adaptive_thresh=80, rms_box_bright=(35,7),mean_map='zero',spectralindex_do=True,specind_maxchan=1,debug=True,kappa_clip=3,flagchan_rms=False,flagchan_snr=False,incl_chan=True,spline_rank=1)
+                # Write out in ASCII to work round bug in pybdsm
+                img.write_catalog(catalog_type='srl',format='ascii',incl_chan='true')
+                img.export_image(img_type='rms',img_format='fits')
 
         resfile = obsid+'crossmatch-results-2.npy'
         if o['bootstrap_method']=='rfs':
@@ -311,17 +317,17 @@ def run_bootstrap(o):
                     warn(f'{band} exists but is not valid, refitting')
 
                 warn(f'Running RFS for {band} ({freq/1e6:.6g} MHz)')
-                cmd = (f'{sys.executable} -m flux_calibrator_cli {planefile} '
+                cmd = (f'"{sys.executable}" -m flux_calibrator_cli "{planefile}" '
                      f'--freq {float(freq)!r} --freq-unit Hz '
                      f'--catalogs {o["rfs_preset"]} '
-                     f'--anchor-name {band} --output-dir {outdir} '
+                     f'--anchor-name {band} --output-dir "{outdir}" '
                      f'--save-correction-factors --save-csv --output-name {band} '
                      f'--seed 0 --minimum-position-error 1.5 '
                      f'--minimum-frequency-spacing {2e6:.1f} '
                      f'--unit-fallback --spatial-filter')
 
                 if o['rfs_catalog_dir'] is not None:
-                    cmd += f' --reference-catalog-dir {os.path.abspath(o["rfs_catalog_dir"])}'
+                    cmd += f' --reference-catalog-dir "{os.path.abspath(o["rfs_catalog_dir"])}"'
 
                 if not o['dryrun']:
                     os.makedirs(outdir, exist_ok=True)
