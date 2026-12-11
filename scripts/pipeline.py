@@ -467,6 +467,9 @@ def ddf_image(
     ddmsc_automask_threshold=None,
     ddmsc_automask_rms_factor=None,
     ddmsc_padding=None,
+    ddmsc_localrms=None,
+    ddmsc_localrmsstrength=None,
+    ddmsc_localrmssig=None,
     ddmsc_gain=None,
     ddmsc_allow_negative=None,
     ddmsc_device=0,
@@ -554,6 +557,9 @@ def ddf_image(
     if ddmsc_automask_threshold    is None: ddmsc_automask_threshold    = options['ddmsc_automask_threshold']
     if ddmsc_automask_rms_factor   is None: ddmsc_automask_rms_factor   = options['ddmsc_automask_rms_factor'][STEP]
     if ddmsc_padding               is None: ddmsc_padding               = options['ddmsc_padding']
+    if ddmsc_localrms              is None: ddmsc_localrms              = options['ddmsc_localrms']
+    if ddmsc_localrmsstrength      is None: ddmsc_localrmsstrength      = options['ddmsc_localrmsstrength']
+    if ddmsc_localrmssig           is None: ddmsc_localrmssig           = options['ddmsc_localrmssig']
     if ddmsc_gain                  is None: ddmsc_gain                  = options['ddmsc_gain']
     if ddmsc_allow_negative        is None: ddmsc_allow_negative        = options['ddmsc_allow_negative']
     # pull default noise-map settings from options if not specified
@@ -807,6 +813,7 @@ def ddf_image(
             if ddmsc_automask_threshold is not None: runcommand += f' --DDMSC-AutoMaskThreshold={ddmsc_automask_threshold}'
             runcommand += f' --DDMSC-AutoMaskRMSFactor={ddmsc_automask_rms_factor}'
         runcommand += f' --DDMSC-Padding={ddmsc_padding}'
+        runcommand += f' --DDMSC-LocalRMS={ddmsc_localrms} --DDMSC-LocalRMSStrength={ddmsc_localrmsstrength} --DDMSC-LocalRMSSig={ddmsc_localrmssig}'
 
         # Deconv-section knobs the hook reads that the base command doesn't emit.
         # Peak/RMS overrides use the WSCMS STEP lists (fast early-stop defaults).
