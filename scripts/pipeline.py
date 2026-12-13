@@ -687,7 +687,7 @@ def ddf_image(
     ###########################
     if cleanmode in ('SSD', 'SSD2', 'SSD3'):
         # parameters shared between SSD versions
-        runcommand += ' --SSDClean-SSDSolvePars [S,Alpha] --SSDClean-BICFactor 0 --SSDClean-NEnlargeData 0  --SSDClean-ConvFFTSwitch 10000'
+        runcommand += ' --SSDClean-SSDSolvePars [S,Alpha] --SSDClean-BICFactor 0 --SSDClean-NEnlargeData 0  --SSDClean-ConvFFTSwitch 2500'
         if automask:                   runcommand += f' --Mask-Auto=1 --Mask-SigTh={automask_threshold:.2f}'
         if automask and options['residual_thresholds'][STEP]:
             runcommand += f" --Mask-ResidualSigTh={float(options['residual_thresholds'][STEP]):.2f}"
