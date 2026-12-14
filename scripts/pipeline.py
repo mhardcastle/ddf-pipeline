@@ -444,7 +444,6 @@ def ddf_image(
     wscms_neg_model_mode=None,
     wscms_flux_threshold=None,
     wscms_neg_max_scale=None,
-    wscms_compact_margin=None,
     wscms_rescue_rms_factor=None,
     wscms_use_local_rms=None,
     wscms_local_rms_strength=None,
@@ -519,7 +518,6 @@ def ddf_image(
     if wscms_neg_model_mode      is None: wscms_neg_model_mode      = options['wscms_neg_model_mode'][STEP]
     if wscms_flux_threshold      is None: wscms_flux_threshold      = options['wscms_flux_threshold'][STEP]
     if wscms_neg_max_scale       is None: wscms_neg_max_scale       = options['wscms_neg_max_scale']
-    if wscms_compact_margin      is None: wscms_compact_margin      = options['wscms_compact_margin']
     if wscms_rescue_rms_factor   is None: wscms_rescue_rms_factor   = options['wscms_rescue_rms_factor']
     if wscms_use_local_rms       is None: wscms_use_local_rms       = options['wscms_use_local_rms']
     if wscms_local_rms_strength  is None: wscms_local_rms_strength  = options['wscms_local_rms_strength']
@@ -736,7 +734,6 @@ def ddf_image(
             # if majorcycles is 0 or 1, disable forcelast, since that would fire freeze instantly.
             if majorcycles <= 1:
                 runcommand += ' --WSCMS-AutoMaskForceLast=False'
-        if wscms_compact_margin is not None:    runcommand += f' --WSCMS-CompactMargin={float(wscms_compact_margin)}'
         if wscms_rescue_rms_factor is not None: runcommand += f' --WSCMS-RescueRMSFactor={float(wscms_rescue_rms_factor)}'
 
         runcommand += f' --WSCMS-NegModelMode={int(wscms_neg_model_mode)}'
