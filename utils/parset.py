@@ -174,7 +174,7 @@ option_list = (
     ( 'bootstrap',  'bootstrap_imsize',      int,   None,      'Bootstrap image size' ),
     ( 'bootstrap',  'bootstrap_uvmin',       float, 0.3,       'Bootstrap UV minimum in km' ),
     ( 'bootstrap',  'bootstrap_robust',      float, -0.4,      'Bootstrap image robustness' ),
-    ( 'bootstrap',  'bootstrap_inner_taper', list,  [.1,.3],   'Bootstrap inner taper' ),
+    ( 'bootstrap',  'bootstrap_inner_taper', list,  [.3,.5],   'Bootstrap inner taper' ),
     ( 'bootstrap',  'bootstrap_outer_taper', list,  None,      'Bootstrap outer taper' ),
     ( 'bootstrap',  'bootstrap_cleanmode',   str,   None,      'Cleanmode override for the bootstrap images, DEBUG ONLY. None uses [image] cleanmode' ),
 
