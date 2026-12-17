@@ -288,7 +288,7 @@ def run_bootstrap(o):
                     result = np.load(path)
                 except Exception:
                     return None
-                if result.shape == (1,2) and np.all(np.isfinite(result)) and result[0,0] > 0:
+                if result.shape == (1,2) and np.isfinite(result[0,0]) and result[0,0] > 0:
                     return result
                 return None
 
@@ -351,7 +351,7 @@ def run_bootstrap(o):
                 if not reassemble:
                     saved = np.load(resfile)
                     reassemble = (saved.shape != (len(freqs), 2)
-                                or not np.all(np.isfinite(saved))
+                                or not np.all(np.isfinite(saved[:, 0]))
                                 or not np.all(saved[:, 0] > 0))
                 if reassemble:
                     np.save(resfile, np.vstack(corrections))
