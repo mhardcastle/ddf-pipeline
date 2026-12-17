@@ -19,7 +19,6 @@ One MPI rank per node, 40 threads inside it. `scripts/perf_report.py` defaults t
 ## Modules
 
 ```
-python/3.10.4
 gcc/11.4.1
 openmpi/4.1.6
 cmake/3.21.3
@@ -28,20 +27,32 @@ gsl/2.7.1
 
 ## Install
 
-`install/install_uv_jean_zay.sh` reproduces the validated Jean Zay set. It pins
-Python 3.10 and the astra-lineage DDFacet and killMS commits, so it applies to a
-ddf-pipeline checkout on `HackathonRennes_no_futures`, **not** to this branch
-(which requires Python >= 3.11). It is kept here for reference.
+The Jean Zay install scripts live in the shared checkout
+`/lustre/fswork/projects/rech/doz/commun/astra/continuum/ddf-pipeline/install/`.
+`install_uv_jean_zay.sh` creates a Python 3.12 virtual environment with
+`uv venv -p 3.12`, clones the June26 DDFacet and killMS branches and installs
+the `mpi-support` extra plus the cp312 LOFARBeam wheel. It does not enforce
+commit pins: export `DDFACET_REF` / `KILLMS_REF` to pin a run. The version set
+this branch was last validated with is recorded in `VERSIONS.md`.
 
 ## Run
 
 ```bash
-sbatch slurm/jean-zay.slurm        # simulated dataset
-sbatch slurm/jean-zay-big.slurm    # LoTSS "big"
+sbatch --account=<project> slurm/jean-zay.slurm        # simulated dataset
+sbatch --account=<project> slurm/jean-zay-big.slurm    # LoTSS "big"
 ```
 
-Both launchers carry `--account=doz@cpu`. Override it if you run under another
-project: `sbatch --account=<project> slurm/jean-zay.slurm`.
+`slurm/jean-zay-big.slurm` carries no project account; submit it with
+`--account=<project>`. `slurm/jean-zay.slurm` still carries
+`--account=doz@cpu`, overridable with `--account=<project>` under another
+project.
+
+The LoTSS "big" allocation times are tabulated in the header of
+`slurm/jean-zay-big.slurm`: reference elapsed times come from Certenais et
+al. 2026 (1, 6, 12, 24 nodes), rounded up to the next hour with a 2 h margin;
+untabulated sizes use the next slower tabulated size (1–4 nodes 71 h, 6–8
+nodes 17 h, 12–16 nodes 13 h, 24 nodes 11 h). The default is 12 nodes and
+`13:00:00`; override `--nodes` and `--time` at every submission.
 
 ## Data
 

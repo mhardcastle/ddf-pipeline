@@ -97,6 +97,15 @@ Most of these are already implemented in `scripts/quality_pipeline.py` and its h
    in one). `compare_runs.py compare` now prints the `ONLY_A` / `ONLY_B` lists before the
    thousand-line `CHANGED` list; check the logs before treating such a file as a product
    difference.
+11. **Run-to-run differences have algorithmic causes beyond rounding.** Three sources
+   were flagged by the developers (C. Tasse): the direction clustering uses a genetic
+   algorithm that introduces large variations — start from the same clustering file so
+   that the clustering step is skipped; the deconvolver also uses a genetic algorithm
+   whose seed can be fixed to stabilise its result; finally, parallelism itself moves
+   floating-point rounding. On the simulated dataset the spread across node counts may
+   therefore come from clustering or deconvolution depth rather than MPI alone, which is
+   why fixing the clustering input and the deconvolution seed is a separate change from
+   the scaling campaign.
 
 ## Recommended minimal set (smoke)
 
