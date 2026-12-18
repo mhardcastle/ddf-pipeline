@@ -9,7 +9,7 @@ commit when a run has to be reproduced.
 
 | Repository | Reference | Notes |
 | --- | --- | --- |
-| `mhardcastle/ddf-pipeline` | `HackathonRennes_June26_Adastra_CI` (`9387c5d`) | pipeline + CI/CD |
+| `mhardcastle/ddf-pipeline` | `HackathonRennes_June26_Adastra_CI` (`e2c37cc`) | pipeline + CI/CD |
 | `cyriltasse/DDFacet` | `HackathonRennes_June26_Adastra` (`9342496d` = `97b61e46` + atomic writes) | imaging |
 | `cyriltasse/killMS` | `HackathonRennes_June26_Adastra` (`eb27de4`) | calibration |
 
@@ -25,8 +25,11 @@ Two fixes sit on top of the new heads:
   `mslist = big-mslist` (12 MS), but it removes the `KeyError` and the silently skipped MS.
 - DDFacet `9342496d`: the atomic writes (`ModAtomicSave`, 9 unit tests).
 
-Neither has been re-run on the cluster yet: the next 12-node pair with the new heads is the
-check.
+The new heads were first re-run on the cluster for the 1-node simulated smoke on Adastra
+(job `6299249`, 2026-12-18, `e2c37cc` / DDFacet `9342496d` / killMS `eb27de4`):
+`COMPLETED 0:0`, elapsed `00:35:21`, MaxRSS/rank 3.0 GB, smoke `PASS` against
+`tests/data/smoke_reference_june26.json` (mean 3.17 %, std 0.40 %, p1 0.70 %, p99
+1.08 %, max 1.63 %). The 12-node pair with the new heads is still the pending check.
 
 ## Status
 
@@ -36,12 +39,15 @@ dataset with 12 MS in both lists (`mslist = full_mslist = big-mslist.txt`) and
 
 | nodes | runs | elapsed | MaxRSS/rank | smoke |
 | --- | --- | --- | --- | --- |
+| 1 | 1 | 00:35:21 | 3.0 GB | PASS |
 | 3 | 2 | 00:33:12 (first) | 4.7 GB | PASS |
 | 6 | 2 | 00:24:00 and 00:29:08 | 3.9 and 3.7 GB | PASS |
 | 12 | 2 | 00:25:07 (first) | 3.6 GB | PASS |
 
 All runs `COMPLETED 0:0`, one MPI rank per node, no `Traceback`, final image present.
-Twelve ranks at 12 nodes, six at 6, three at 3.
+The 1-node run (job `6299249`) used the new heads (`e2c37cc`, DDFacet `9342496d`,
+killMS `eb27de4`); the 3/6/12-node runs used the previous heads. Twelve ranks at 12
+nodes, six at 6, three at 3, one at 1.
 
 Run-to-run spread over the three pairs: mean **2.3 / 0.4 / 3.1 %**, std **0.7 / 1.0 /
 0.7 %**, max **1.6 / 1.9 / 2.0 %** (3 / 6 / 12 nodes). Pixel-level difference stays at

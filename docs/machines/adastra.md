@@ -144,9 +144,16 @@ Two runs at each size on the simulated dataset (12 MS in both lists,
 
 | nodes | elapsed | MaxRSS/rank | smoke |
 | --- | --- | --- | --- |
+| 1 | 00:35:21 | 3.0 GB | PASS |
 | 3 | 00:33:12 | 4.7 GB | PASS |
 | 6 | 00:24:00 and 00:29:08 | 3.9 and 3.7 GB | PASS |
 | 12 | 00:25:07 | 3.6 GB | PASS |
+
+The 1-node run (job `6299249`, 2026-12-18) is the first on the new heads (`e2c37cc`,
+DDFacet `9342496d`, killMS `eb27de4`); the 3/6/12-node rows used the previous heads
+(`8413e4d5`, `7fc09327`). At 1 node the smoke check agrees with
+`tests/data/smoke_reference_june26.json` to 0.40–3.17 % (mean 3.17 %, std 0.40 %, p1
+0.70 %, p99 1.08 %, max 1.63 %).
 
 Run-to-run spread over the three pairs: mean 2.3 / 0.4 / 3.1 %, std 0.7 / 1.0 / 0.7 %,
 max 1.6 / 1.9 / 2.0 % (3 / 6 / 12 nodes). Pixel difference stays at `rms_ratio`
