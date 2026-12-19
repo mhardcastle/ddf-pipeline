@@ -94,6 +94,7 @@ if not LOCAL_DEV:
     import mpi_manager
     from getcpus import getcpus
     from pernode import per_node_config, node_mslist_dict
+    from startup_checks import check_mslist_ranks, mslist_config_message
 
 
 else:
@@ -101,6 +102,7 @@ else:
     from utils.getcpus import getcpus
     from utils.auxcodes import report,run,warn,die,Catcher,dotdict,separator,MSList,run_serial
     from utils.pernode import per_node_config, node_mslist_dict
+    from utils.startup_checks import check_mslist_ranks, mslist_config_message
     from utils.parset import option_list
     from utils.options import options,print_options
     from shutil import copyfile,rmtree,move
@@ -1419,6 +1421,16 @@ def checkColName(o):
 def main(o):
     if o is None and MyPickle is not None:
         o=MyPickle.Load("ddf-pipeline.last")
+
+    startup_errors = check_mslist_ranks(o['mslist'], o['full_mslist'], MPI_SIZE)
+    if startup_errors:
+        message = mslist_config_message(startup_errors)
+        if RANK == 0:
+            print(message, file=sys.stderr)
+        if USE_MPI:
+            MPI.COMM_WORLD.Abort(2)
+        sys.exit(2)
+
     print(f"{o}")
 
 
@@ -1461,12 +1473,6 @@ def main(o):
 
 
 
-    # Dirty check that mslist has no empty row
-    if RANK==0:
-        for mslist in [o['mslist'],o['full_mslist']]:
-            filenames=[l.strip().split(":")[-1] for l in open(mslist,'r').readlines()]
-            for fname in filenames:
-                if fname=="": die('MS list must have no blank lines')
     if USE_MPI:
         MPI.COMM_WORLD.Barrier()
 
