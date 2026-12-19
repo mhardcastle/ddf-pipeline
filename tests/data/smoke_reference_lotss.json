@@ -1,0 +1,27 @@
+{
+  "note": "LoTSS L234026 big dataset (24 MS), examples/lotss_mpi-no_low.cfg, Adastra GENOA job 6300245: 6 nodes, 1 MPI rank/node x 192 threads, 2026-12-18. Pinned from that first 6-node LoTSS run. mean, p1 and p99 are close to zero, so tolerance_abs sets a floor of 1% of std_ref (1.3136e-05) where a pure relative tolerance would be meaningless; std and max keep the relative tolerances 5% and 10%. The 12-node LoTSS run is validated against this reference.",
+  "artifacts": [
+    "image_full_ampphase_di_m.NS.app.restored.fits",
+    "image_full_ampphase_di_m.NS.int.restored.fits"
+  ],
+  "image": "image_full_ampphase_di_m.NS.app.restored.fits",
+  "tolerance": {
+    "mean": 0.1,
+    "std": 0.05,
+    "p1": 0.2,
+    "p99": 0.2,
+    "max": 0.1
+  },
+  "tolerance_abs": {
+    "mean": 1.3136441972217314e-05,
+    "p1": 1.3136441972217314e-05,
+    "p99": 1.3136441972217314e-05
+  },
+  "stats": {
+    "mean": 6.295072268405897e-06,
+    "std": 0.0013136441972217314,
+    "p1": -0.0002607584907673299,
+    "p99": 0.00028446298558264986,
+    "max": 4.459073543548584
+  }
+}

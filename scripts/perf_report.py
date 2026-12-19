@@ -5,16 +5,26 @@ Reads the pipeline step (``<jobid>.0``) from ``sacct`` and prints one line per j
 
     job  nodes  elapsed_s  cpu_s  cpu_eff  maxRSS  avgRSS  maxVMSize  avgVMSize  energy_J
 
+With ``--json`` it prints the sanitised report row used by ``docs/runs.md`` instead
+(no account, user, hostnames, working directory or raw sacct JSON).
+
 Usage:
   perf_report.py -j 839738,841042
+  perf_report.py -j 6300245 --cpus-per-node 192 --machine Adastra \
+      --dataset "LoTSS big" --config examples/lotss_mpi-no_low.cfg \
+      --launcher slurm/adastra.slurm --json
   perf_report.py --from-csv "$SCRATCH/ddf-sim-dataset/scaling/scaling.csv"
 """
 import argparse
+import json
 import subprocess
 import sys
 
-FIELDS = ["JobID", "State", "Elapsed", "TotalCPU", "AveCPU", "AllocCPUS", "NNodes",
-          "MaxRSS", "AveRSS", "MaxVMSize", "AveVMSize", "ConsumedEnergyRaw"]
+BASE_FIELDS = ["JobID", "State", "Elapsed", "TotalCPU", "AveCPU", "AllocCPUS",
+               "NNodes", "MaxRSS", "AveRSS", "MaxVMSize", "AveVMSize",
+               "ConsumedEnergyRaw"]
+EXTRA_FIELDS = ["ExitCode", "Partition", "Timelimit", "NTasks", "Exclusive", "Start"]
+FIELDS = BASE_FIELDS + EXTRA_FIELDS
 
 
 def hms_to_s(value):
@@ -55,7 +65,7 @@ def sacct_rows(jobids):
 
 def metrics(row, cpus_per_node=40):
     (jid, state, elapsed, totalcpu, avecpu, cpus, nodes,
-     maxrss, avgrss, maxvm, avgvm, energy) = row
+     maxrss, avgrss, maxvm, avgvm, energy) = row[:len(BASE_FIELDS)]
     elapsed_s = hms_to_s(elapsed)
     cpu_s = hms_to_s(totalcpu)
     alloc = int(cpus) if cpus.strip().isdigit() else 0
@@ -72,6 +82,65 @@ def metrics(row, cpus_per_node=40):
         "maxvmsize_GiB": size_to_bytes(maxvm) / 1024 ** 3,
         "avgvmsize_GiB": size_to_bytes(avgvm) / 1024 ** 3,
         "energy_J": int(energy) if energy.strip().isdigit() else 0,
+    }
+
+
+def _extra(row):
+    values = list(row[len(BASE_FIELDS):])
+    values += [""] * (len(EXTRA_FIELDS) - len(values))
+    return dict(zip(EXTRA_FIELDS, values[:len(EXTRA_FIELDS)]))
+
+
+def build_report(job_row, step_row, cpus_per_node=40, threads_per_core=1,
+                 machine="", dataset="", config="", launcher=""):
+    """Return one sanitised report row from the job row and the pipeline step row.
+
+    The job row supplies elapsed/state/exit code/partition/time limit/energy; the
+    pipeline step ``.0`` supplies TotalCPU, MaxRSS/AveRSS and the task count.
+    """
+    jm = metrics(job_row, cpus_per_node)
+    sm = metrics(step_row, cpus_per_node)
+    je = _extra(job_row)
+    se = _extra(step_row)
+    nodes = jm["nodes"]
+    ntasks = int(se["NTasks"]) if se.get("NTasks", "").strip().isdigit() else nodes
+    ntasks_per_node = ntasks // nodes if nodes and ntasks % nodes == 0 else (ntasks / nodes if nodes else 0)
+    cpus_per_task = (cpus_per_node // ntasks_per_node
+                     if ntasks_per_node and cpus_per_node % ntasks_per_node == 0
+                     else (cpus_per_node / ntasks_per_node if ntasks_per_node else 0))
+    elapsed_s = jm["elapsed_s"]
+    cpu_s = sm["cpu_s"]
+    capacity = nodes * cpus_per_node
+    cores_avg = cpu_s / elapsed_s if elapsed_s else 0.0
+    eff = cores_avg / capacity if capacity else 0.0
+    exclusive_raw = je.get("Exclusive", "").strip().upper()
+    start = je.get("Start", "") or se.get("Start", "")
+    jobid = job_row[0].split(".")[0]
+    return {
+        "dataset": dataset,
+        "config": config,
+        "machine": machine,
+        "partition": je.get("Partition", "") or se.get("Partition", ""),
+        "date": start[:10],
+        "jobid": jobid,
+        "launcher": launcher,
+        "nodes": nodes,
+        "ntasks_per_node": ntasks_per_node,
+        "cpus_per_task": cpus_per_task,
+        "threads_per_core": threads_per_core,
+        "exclusive": bool(exclusive_raw and exclusive_raw != "NO"),
+        "time_limit": je.get("Timelimit", "") or se.get("Timelimit", ""),
+        "state": jm["state"],
+        "exit_code": je.get("ExitCode", "") or se.get("ExitCode", ""),
+        "elapsed": job_row[2],
+        "elapsed_s": elapsed_s,
+        "maxrss_gib": sm["maxrss_GiB"],
+        "averss_gib": sm["avgrss_GiB"],
+        "total_cpu_s": cpu_s,
+        "cpu_capacity_threads": capacity,
+        "cpu_cores_avg": cores_avg,
+        "cpu_efficiency_pct": 100.0 * eff,
+        "energy_j": jm["energy_J"],
     }
 
 
@@ -92,7 +161,15 @@ def main(argv=None):
     p.add_argument("-j", "--jobs", default=None, help="comma-separated job IDs")
     p.add_argument("--from-csv", default=None, help="read job IDs (column 3) from a scaling.csv")
     p.add_argument("--cpus-per-node", type=int, default=40,
-                   help="physical CPUs per node (Jean Zay cpu_p1: 40; sacct prints 80)")
+                   help="physical CPUs per node (Jean Zay cpu_p1: 40; Adastra GENOA: 192)")
+    p.add_argument("--threads-per-core", type=int, default=1,
+                   help="threads per core for the report row (default 1)")
+    p.add_argument("--machine", default="", help="machine label for --json")
+    p.add_argument("--dataset", default="", help="dataset label for --json")
+    p.add_argument("--config", default="", help="config label for --json")
+    p.add_argument("--launcher", default="", help="launcher label for --json")
+    p.add_argument("--json", action="store_true",
+                   help="print sanitised JSON report rows instead of the table")
     args = p.parse_args(argv)
 
     ids = args.jobs
@@ -102,6 +179,25 @@ def main(argv=None):
         p.error("give -j or --from-csv")
 
     rows = sacct_rows(ids)
+    if args.json:
+        job_rows = {}
+        for row in rows:
+            jid = row[0]
+            if "." not in jid:
+                job_rows[jid] = row
+        out = []
+        for row in rows:
+            if not row[0].endswith(".0"):
+                continue
+            base = row[0][:-2]
+            out.append(build_report(job_rows.get(base, row), row,
+                                    cpus_per_node=args.cpus_per_node,
+                                    threads_per_core=args.threads_per_core,
+                                    machine=args.machine, dataset=args.dataset,
+                                    config=args.config, launcher=args.launcher))
+        print(json.dumps(out, indent=2))
+        return 0
+
     print("%-12s %-10s %5s %6s %9s %9s %9s %7s %9s %9s %10s %10s %10s"
           % ("job", "state", "nodes", "cpus", "elapsed_s", "cpu_s", "ave_cpu_s", "cpu_eff",
              "maxRSS", "avgRSS", "maxVMSize", "avgVMSize", "energy_J"))
