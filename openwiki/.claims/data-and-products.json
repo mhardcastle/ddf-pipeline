@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:33fd50bc5d8ff20b81e1b3dd523a594b378cc574e1eb301fbbb9fe8173eded2d",
+  "claims": [
+    {
+      "id": "claim_42738f3fba1344ff95b7b3053583b343",
+      "statement": "A pipeline run uses one working directory with contiguous Measurement Sets and two lists, mslist (early small-list stages) and full_mslist (full-bandwidth stages); every mslist entry must also be in full_mslist, and input data can be fetched/unpacked with scripts/download.py and scripts/unpack.py or installed from CNRS sdrive archives.",
+      "evidence": [
+        {
+          "resource": "repo://docs/data.md#L3-L88",
+          "version": "repo-lines-v1:sha256:4a66504330cf3381f233c85cf0ff002afe8c09abc2ffc2b132498510906cf58b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MTlhNmU1Zjk4NDE5ZThiZWJjZmViOWUyNGUzZDI5Y2YzODgyNGQwY2ZiM2UwYzQwZWEwNjdmNDA1NWEzZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNjk5YmIzMzZkODllZjI3ODVlYjMxYzQ4MTVhOTkxMWEwMGU4YmNhZGIzMDM2OGRhYTg4ZGIzNTkwYzQ1NGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlZWQ1OTZjMTBiNzM3OTU3ZWEwYmI3Njk4YmNmMjg2MzFkMDFmZGI1NzQzNTA0ZmM4ODAyZjc1OWFlOTMyMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmNjk5Y2MwZDRkMjk0OGEwZjE1ODYwMWM3OWY4NzE3MDQ4ZjkxNjkxMTFlYTQ4NmM4ZjU1ODEwNmNlNDM4MzQifQ"
+        },
+        {
+          "resource": "repo://docs/how-to/prepare-data.md#L5-L115",
+          "version": "repo-lines-v1:sha256:ee0a4ef011189d7eb7369ec59e778a82b4f71f60262dc822912a03b225e183b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTExLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1MzEwODEwYTJiYjg1YmI3MTQwM2FkM2Q4MWUxYmZkZGQ3YWQ4ZTBlZDI2ZDVhN2E3MmQ4NWJlZGZmMGY3M2ZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1ZjNjM2EwNzAwYWRiNWFjNmNjMGE2ODU5Yjg5ZjUxNGZkMDM4NDFmMjk4ZTg0ZWYwZGY2YmIxMGY4MzJkYWU5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhZjQ1ZWIyZTJiNzZjODE2NzA5NWM4MThlMDZhOWM2ZjQyN2Y4Nzg3MWZjMzM2MmVkZDZkNmEzYzViYmE5ZDhmIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_792a6e1a6bb043989366b44ae705737c",
+      "statement": "scripts/make_mslists.py keeps only *.ms files with flagged fraction below 0.8 and channel count matching the first kept MS, groups by observation start time, writes all kept MSs to big-mslist.txt and every fourth MS from index 2 to mslist.txt, and returns without writing when fewer than 18 MSs are usable unless passed force.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/make_mslists.py#L17-L62",
+          "version": "repo-lines-v1:sha256:7726aee72484581bf824ffb84dac920bf245fb6e68270cc6e62d969d23e18b9d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMTc1MmVhMmY4MjUzZGY1MjRlNDIzZjU1YWU3MDBlZGI4MWJkM2JjNmQxYzI2NjdlZDkwMDAyMDczZjdkZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZTJhNDY1MDA5NWZhOTVkMGUyYmI0MWIyZGIyOTA5NGQzNDA0ZDI4Y2UxMjMzOWVjODhiYjRiNWM1YmU4ZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzZjFiYThiMzdiOGZhNmMwMWIxZDk1YmZkOTQ0MGUwYzU0ZmE2NzdkOWVlNmE4ZDA5NTFmMmU0YjAwNzQ1ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1N2FjZjExMWQxMTkzNjlkNjcyMTA2MWUxNjIwZjk1MWY0ZWU2MTA1ZWUxMDJmZjU5MjA4ZDM5Y2UzNTVmOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b6cf56ef56f94a628d0d756e3bdcac14",
+      "statement": "Archived datasets can contain stale table.lock files that should be removed before processing on Lustre (only table.lock, not table.f0* data files), and scripts/repackage_dataset.sh re-archives datasets without those locks.",
+      "evidence": [
+        {
+          "resource": "repo://docs/data.md#L75-L88",
+          "version": "repo-lines-v1:sha256:3a9ca599d251b571b990216e095edfe71a5e9b4ab11dd9a20a6d71f6a4cbcc18:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlN2RjZTc1ZDkyNDA1YTBjNTA4MjBlN2Q3NzI5MDRkMWI3Zjg0YzhhYTRjMzRmMjkzOTAxNWU3YzlmYzBmNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNjk5YmIzMzZkODllZjI3ODVlYjMxYzQ4MTVhOTkxMWEwMGU4YmNhZGIzMDM2OGRhYTg4ZGIzNTkwYzQ1NGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMTJhMmU2ODA5YTUyNmY5NzlkZDYwNGE1NTgzNGQ3Nzc4NmYxZmQ1ZjYwNDNiZjUwNmI2YzM3NTllODUyMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmNjk5Y2MwZDRkMjk0OGEwZjE1ODYwMWM3OWY4NzE3MDQ4ZjkxNjkxMTFlYTQ4NmM4ZjU1ODEwNmNlNDM4MzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ae06ba7719c4bab86d8d20ab563a8f6",
+      "statement": "Final science outputs are image_full_ampphase_di_m.NS.app.restored.fits and .int.restored.fits with masks, DicoModel sky models, facet tessellation regions and clustering catalogues; calibration products include SOLSDIR/<MS>/killMS.<set>.sols.npz and merged/smoothed solution files, and MS columns such as IMAGING_WEIGHT, DD_PREDICT and DATA_DI_CORRECTED.",
+      "evidence": [
+        {
+          "resource": "repo://docs/reference/output-products.md#L107-L135",
+          "version": "repo-lines-v1:sha256:66b1926a48ef2f1083e4bad9eb0cde1c6448f15ed45a7a58f7fd193d3a1c86ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzMzdjNDNmOTRkMjNjNzVkNGNjMDQ0ZWIzZWU0NjZmMTc3MzhkODZhMzUxZmRjZDM4YjE0YzFlOWNhNWZkZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzZDQ3YjZiZmM1NTkwZjQzYzczY2ZlYzI4OTgzMzM1YzMwNTQzNjBiMzExOTBkZmNlNzc2NzgzNDM1MmI5YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmMjkzZmYwMWFkYjZjOTA5Yjc3ZGQzYzcwZDJhMjJmOGJkMDAwNGUzNzg0YTYxZTk4ZTFhYTMzNWJhMjFhYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlMThhYzgxZTc2ZGQxZDU5YzgyMzM3Y2ZjMGNiMDkxY2VkY2Y4YmY3ZTdmYTgxNjVmZDYwN2Y0NjYwOWQ4ZGQifQ"
+        },
+        {
+          "resource": "repo://docs/reference/output-products.md#L5-L105",
+          "version": "repo-lines-v1:sha256:006a7853653bcacb35555f36456414cbacec75e7bf37dfbdcca91eafcf5bdffb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMzFkN2M3MDliNjhjZjc5ZDE5ZGI0ZjI5M2Q3OWNmNjlmYzlkMjRjMzM5Y2JjNTA3NmZiZWNlZTkxZmEwZDc3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5NmMyZjlkZGQyYjRiNTdmNWZjYzRhYTUyMzRlOWVjZmNjMDM2NzliMDNmZjEzMzhlN2UxNTI3M2QyNTBlNmM1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3ZTU5MGMxNDZiM2NlNzQ4N2M2ZWZjZWZjOGNiYmJjYzFjODAzNjJjMjVhNGY2NTNkMjM5OTFjZTYxODYwMzU4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiOTY3YWQwNjg0NWQ2ZjY1ZjQ5MDAzMDNlODhmMzAzNWFiN2NmZTYwNWE3MThiNjQ5YmE5YjRhNjUxMGI3OTI2In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6cce6faa96746d885d812fbde33c626",
+      "statement": "A normal run on this branch does not write summary.txt, does not run the end-of-run cache clear, and does not produce products of unreachable stages; full-list *.ddfcache directories remain and must be deleted manually when not needed.",
+      "evidence": [
+        {
+          "resource": "repo://docs/reference/output-products.md#L137-L150",
+          "version": "repo-lines-v1:sha256:f7880d5e4b7e3fc82c9a6928ee53997c7b5af242bd1d5b354dd0f30d9d8e8a50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwMDYxMzliOGUxN2UxZjEzZWY5MTk0MjI1NDY5ZjUzMGIyMDM0OGM3NzkxMGFjOThiNjZiZTNiYmI4YjU4NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkMWY3YzFjMTFjZTFlOWQzMDBkOGYxZjg2ZWFiZTYzMGM4OWJjMGIyYTQzYjliMmZhZDAxNDlkODU2ODI4OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNWQ4MTI4NWY2YWQzYTk3YTliMTljNWI0NjRlN2RhMzMyNzRhNTIwODFmZDdhYTUzMjJjZThjNjg3ZjAzYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1N2ZiMTM1MWVhNjdhZTRmMzNjMTc1YmJhYmNmOGFhYWY0NDY1ZWMxYTc1YTQyYzkxZjU1MzU5MDcwZDY0MTkifQ"
+        },
+        {
+          "resource": "repo://docs/reference/output-products.md#L17-L21",
+          "version": "repo-lines-v1:sha256:8d89ccaacabd62f1bd6e5a3cc1d3b6a56e686aa61ac322e24918a0df12a89b8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NkNzNkMWU0ZDZjZDgzYTdiNGQ2ZWRmMTNiYmNjZDE4YjY2Y2E4MDA4M2Y2YmM2YjVlNTljZDllMzgwOWZjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E0YjkzNjVkNzg3ODlmM2EzM2NjNzhhNmZkZDc1MTgwZmNmZGYzNDM1ZGM4NmEzYmZjNGFmMzEyMzBiMTBmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIzY2U4YzA5ZDc5MGVmODUyMTQ0ZThiZTQyZGVmNWNhYTAyZmRkMzE5ZGQ0ZjMzYWI3NmI5NmI5ZDgyM2IyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTE0NDFlOWQxMGM5ODgzYTRkMjgzYTJkZDE4Njg1YzQxNzFmNDZiOGI1MWY5ZmZlYzkzNTM4ZDE0ZjRiNTdiOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7df737d787b4ceb85424b05f53fe3ee",
+      "statement": "Program logs default to logs/ (controlled by [control] logging), with one DDF/KillMS/MakeMask log per program, DDFacet's own <image>.log, and monitor/register CSVs written to DDF_MONITOR_DIR or HOME; MPI mode does not create logs/DDF-<image>.log because DDFacet runs inside the ranks.",
+      "evidence": [
+        {
+          "resource": "repo://docs/reference/logs.md#L53-L93",
+          "version": "repo-lines-v1:sha256:46ec385ee12bbb42b68daa2158f74a7aedaac83f7d04905ad7c199020015d449:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNzZjYTRjNjY5NjVlNDJkY2FjNTFhNTE5ZDNlMWZkYWI3ZDRkZDBlNzQxZDRmYjAyYjQ4ZmJmODljNzY3NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxOWViNzgwOGI5NjNkZWM3YzI5MGVmYzI4MGRkNGVmYjk2ODlmNWU2YzJiZTgyNzE2NzE3YWRkNjZjYTlmOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3YjZjNDg2NmFiMmU5OGVmMjViNjFkNzY0YmJlNTQ3YjMzMmE5YzY0ZTA2MjM1N2JjNWViZDliYjVlZjJhMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5NGMwMTYzZWJjNWE0NzJmNDI3OWY2MjJiOGRkZmFlY2Q2ODZjZDBlOWFmYmYwMTVlNDVhNjY5MGY2NGE2ZTYifQ"
+        },
+        {
+          "resource": "repo://docs/reference/logs.md#L8-L41",
+          "version": "repo-lines-v1:sha256:c125d835289db767e64fb8d947c2baf74c6835cb1a0be294774028f3a6433a99:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMDEyMzNjNzAyYTM2N2VkZjAwMGZiMzdjYTllM2QwYTBiMjIxNGY2MDVjNjk4YTM5NTBkYWEwNmNiN2M4ZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5Y2QxYjRhOTcxMTVkY2M5NTM5YjEzNzNiNWY5NGRjZTQxNTg3OTk2ZTg5YzUyYjZlYzdkMjQ3ZmZmZGNmYmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMjA3MGM5MmViMTAzNjAzYmM3MWQzMmZlM2Y1NWE0MGZjYTVmOWFkNTViMjczOWY4MTE0N2IyZGU1ODcxZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxMThiNjBhM2UyMWEwYWQ0YTBkOGE0OGYzMWUwYTM3YmQ2OTRmOTZjMWFjM2JkYTQyMWM4MWU4Y2MxYTdiNzcifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L1519-L1526",
+          "version": "repo-lines-v1:sha256:ca6575102b8aed4e61057ba2788700f02f26d8867a0559b2a8703f3ffc9ec8c7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk4YjFhMjY2ODM2NTQzZTcwZmFhMjQwZjJjM2YzM2M5NmQwZGJlYTAxZWM2YTk5YmZjY2IwYTc0NGNmZmVlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNkNzVjMWJkZTVkMjE1ZDg5MjRmNTNiYzc2NjY3MmUwMzY3ZTQyYmE2OGEwMjZjNDhlOTBhYTg0N2FlNGE5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjcyYjVkZjcyZDFmMTBjODFjMWJjMTA0ZDBhMDhjYzFmOTI2MDMzZDcxY2JiZmE0N2Q0OWE3NmU0YWZhZDNiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjFkNzE3YTMyNjA1MDc1MGM1OTJhNGFhZTBkMjAwYWEyOGYxMTVjYWE5ZDdmZjc0NDkxNTMwNDUzODdiYjE4MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a1a3f63b09e84484acd6aadef2375d62",
+      "statement": "scripts/cleanup.sh is a destructive complete-restart helper that deletes images, caches, SOLSDIR, logs, derived products and monitor CSVs and calls remove_columns.py and CleanSHM.py; remove_columns.py removes pipeline-added columns while preserving MODEL_DATA, CORRECTED_DATA and UVWDT.",
+      "evidence": [
+        {
+          "resource": "repo://docs/reference/output-products.md#L132-L135",
+          "version": "repo-lines-v1:sha256:016384c191e217fc151ab37072d04d2c7b54f0ae0334b678fd678e9ddeb25418:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODMyYjk2ODMzNGQ4YWI1NzA5OGM0MmI2MDAzNzcyNzAyYmY1OTkwN2Q1YzgwYzA3NDc1NjM4MjdmMjY1YjczMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNkNDdiNmJmYzU1OTBmNDNjNzNjZmVjMjg5ODMzMzVjMzA1NDM2MGIzMTE5MGRmY2U3NzY3ODM0MzUyYjliZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDg4ZWMyYmNiYTQzYWEyOGQyMTczYmVhNTFiN2VmZjU1YzA4NjNkMWI5OWVjMzY5ZWY2ODcwZTNkNDc0MTFhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmUxOGFjODFlNzZkZDFkNTljODIzMzdjZmMwY2IwOTFjZWRjZjhiZjdlN2ZhODE2NWZkNjA3ZjQ2NjA5ZDhkZCJ9"
+        },
+        {
+          "resource": "repo://scripts/cleanup.sh#L7-L36",
+          "version": "repo-lines-v1:sha256:289fee1bc64ceb0d68dd236b663361ed54452f961241eee13e6abff7e4e7e0e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1NTE4Mzc1MWViZTEyYWYzNzk1NGViNjgxMmY5YmNmYjkyOGQ1ODNiMzEyN2JhYWMyN2Y2NGVmOGVmNTdlYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYjQyMzllY2YyZTk2YTI4NzczMTJkOWYzMzNiY2YzODI0MWY1Zjk5YTQxMmVhMjRmNDkxMGYwNGQ5OTk0MjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMTllNTZlOWRhN2EzNjFkNDdhMjQxMzQ1MDI2YzZhMTNiZGNjYzRjNmI1NzMzODUxMzQyNTVjOTk4NGFiMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/remove_columns.py#L6-L8",
+          "version": "repo-lines-v1:sha256:dbea1276ef795c4879084221898b31caa0ad15aa4eff143e2c89e6e28005dbfd:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ3MjdhMDg4ODRmZTliZDgwZDVlM2NhMWEyOGE3Mzg4ZGZkMjZlY2I4NWM4ZDkwYTBlNjczMGY0MTFkNDVhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjNhZDhlODUzNDlmZTExODE5ODg1OTc2ZWY5NmNiZTNmNmY2NWMyODhiMjkwNzEzYWNhZGJkZjlhOTI4MDM4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmNkYmFlOWRjN2EzNTYzNDJjNmQyYTNjNDMwNjUwOWVkYjJmMmNlZWRlOGQ1MGUyNmYwNGIwYjMwNjk1OTVlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQyMjQxMWFhMGZiZTg3ZTQ1NDYxYjk4ZWJiZmQxZjg3MmQxNDI0ODY3NjJiMDUzOTE4MzRlZjA2OTc0MTg0ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_88de90e5ced24d61bf8641d2cfb4975d",
+      "statement": "scripts/archivems.py uses DP3 with Dysco storage and WEIGHT_SPECTRUM to copy a chosen MS column (default DATA_DI_CORRECTED) into a new <ms>.archive; utils/fixsymlinks.py can make absolute SOLSDIR links relative for DDS3_full after moving a run.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/clean-up-and-archive.md#L127-L135",
+          "version": "repo-lines-v1:sha256:db97e874340c0050abe1652a7337babb929593c19665ae1e4c05235796304114:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA5YzNlZmM3ZTk1MjFmZjY0MmVjM2RhNThkMTFhZTY2OTc5NjcyZjk2MzQwNmVmMGRjZGIwYmMyY2YxMjViNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdiNTI1NjYzZTI0OWNjMjgzNWZlYmRmYWVlMmYyZDc1MWViMjk3NGYwMjE1ODQ4ZGI1MzU1NGYzOTkyYWU3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmUwZWNhZTM4NzQ4YzY1ZTQzYjk0MDJiODU2ZGRmNGQxNWI4NjYwNmM3YTA1NzRhNmVmNGRlYTkyNzVhNDY0ZSJ9"
+        },
+        {
+          "resource": "repo://scripts/archivems.py#L62-L99",
+          "version": "repo-lines-v1:sha256:7d61d418290e76c294d91834888e5d988b3f67daf23f535ee146d2a8bf1750ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZDZiM2I2ODc3NGE4OTM4MWUyMjg0ZDc2NTE5MDg4NWM4NjgzMmZjZDY1YjkxYWMxYTYwNzJhYjU4MzFhZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzZTg4NDM4ZjNjNjJlZmVmYWIzNjY2MjQ2NGEzZGNjY2JjZGY4YjdlY2E1M2EyNjA5MGQxMDFjM2I1NTk3ZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxMTdiMWQ2N2FlZGQzOTgzOTU3OGZlMDFmNzFiM2Y5MDI1NjZkZDEzMDliYWFjYzViOGUyNjUxOTY0NWUyZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwNjliZWNjNmViNzZhOGEzMTEzMjg0ZTA0OTUwMDQ1M2VhZTVkNTVhNDg1MGUwYjVlNGUyMmFkZTFkMDRhZWMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

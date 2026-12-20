@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:874eb7de6d4ca18ec1d9464459d3bb303ea93e2dc3feb9d06cf2d390694a1594",
+  "claims": [
+    {
+      "id": "claim_06cf87a748804222afb326967158cdad",
+      "statement": "Unit tests run with python -m pytest -q and set DDF_LOCAL_DEV=1 in tests/conftest.py; pytest is configured with testpaths tests and pythonpath '.', and the suite is designed to cover pure-Python helpers without importing DDFacet or killMS.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L20-L25",
+          "version": "repo-lines-v1:sha256:e6bb59d0715206ba0003dfd6cf9237a4188ae1fa6be854cf8f06a32656389585:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlMmY1MzI4ZWU2ZTgwNTBlOGFhZmQ4ZGM4NjlhMDY5Y2Q5NTg0ZWRhYWY1NGZlNTg5ZDczYzNiN2RjZDc5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWE1MTgxZDJkNjJmYWQ0MmJhMDBmYmFjMzg1Nzg3ODk3ODcyYWY5ZWNlZmJhY2QyNDUwYzYwMmM5ZjI3OGFhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMThjY2VlYzlkYjMzYTI1NGY4ZjIyMDg1MmI0OWM5ZmZlMjI1ZjFjYmMzMjI2YjFlMGMwNzI4ZmIyZDIwMzBkZCJ9"
+        },
+        {
+          "resource": "repo://docs/how-to/install.md#L34-L45",
+          "version": "repo-lines-v1:sha256:09641d10c03977b7d3db840b8a3917a4556383cfb70c086053891daea0362932:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0Yzk4ZjllNWIyNzc0ZjFhY2QzNGY4MDczOWIxY2MyNzA4NjZmMzQxZjk1NjJjNjA2MGE0NmVmOWI5MjA4YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNDRmZTdmZTQ1MzhkODMwM2MwODlmM2UwNDg5YzU5Y2I4ZjU5YjVhNTdmM2I4NGZkOTI0ZmMzM2Q2MDY0YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkNmJkODIyNmEyN2M5M2ZhMDE5ODgxYTBhYjFlMGFhOTM3NzAwOTYwYmNhYWM1ZGUzZTI0YTkwZjE4NDk2NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1OTE5YmNlNTM5OWMxMmIwZWEzZDA3NGE3NGEyNThhZTJmNDY0NjQ3Mjc1NjU0ZGJhOTMwNGUxZTViNjJkYTkifQ"
+        },
+        {
+          "resource": "repo://pyproject.toml#L103-L108",
+          "version": "repo-lines-v1:sha256:ff362b4efd3c78dcc34c543f9c752505dd90147aa2be354543131d39dc56b0b8:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJiNzQ5OWIxY2UxYzRmNGIyNTI3ZjNhMzI4NGNhYzZiNmExZTNiZjQ5ODhiNTY3OTgyYzNkYzhlOWExN2YyMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAzMWRjZTkzNzE1ODk2YTdhMmEzNGUxMDM1YWM3ZjFhMGY5NzBjNzhlN2NkYWI1ZTk4YTFmZWJjMjRjZmEyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWUxZGQyN2U4YmIwOTQ5NTk4NWIyZGU0NTk4NzczMTYzNjMxNThkODA0NTU4YmEwZWZiNGZmNTMwNjcwYmQ0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tests/conftest.py#L1-L5",
+          "version": "repo-lines-v1:sha256:38ce6c2878f6f801efa2c5485811dc077b6633b1e464b307c56ea847b9d8f618:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzcyN2FkZmY1MjRlMDYxNjAyMmVhZGQ4ZjRhZjIxYTA3NzhiMjlmYzRjNzdiZGZlZmQxYWZjZTJjYmY1ZTRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA3ZWVhMmEzN2IwY2IwNDYwNGQxZmI2ZDM4MzJmNjc4ZmYwOGQ5YjYyYTZlMDIyMTM5NzMwMDc3Y2IwYWRmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_17469052d1f341c7bd0d794555e699e3",
+      "statement": "The CI workflow runs on push, pull request and manual dispatch with two jobs: unit tests (installing pytest psutil future numpy and running pytest) and python -m compileall -q utils scripts; it is informative with no required status check and writes a failure summary.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L54",
+          "version": "repo-lines-v1:sha256:ab92c3b75a8b76a84a0b4e7837f22cfd4818ce7dacb621c2e3c89fd7a2001762:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1YmY2ZGQ2MmE1Yzc2NmJlNzlkYWQyMWQ4NDEwNjU5YzE0NzY1ZTVlY2JlYWNhMzc4ZDdjZDQ0Mjk0N2I2NDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9fb9476786da4dfe862e56c60ffc5c01",
+      "statement": "scripts/smoke_check.py verifies that listed final artifacts exist, scans logs/ for 'Traceback', and compares restored-image mean, std, p1, p99 and max against a JSON reference within relative tolerances and optional absolute floors, printing PASS or FAIL and exiting 0 or 1.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/smoke_check.py#L1-L110",
+          "version": "repo-lines-v1:sha256:4461c9a547c4aa1899f01637e9ac9e2e71172800a3454a88966b412d0dc954c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkNjgyY2JkYjRjOGIwNzUxOGJmNDg2YzU4OTkwZmMzOTE3ODNhYTIwYTkxNmJmYjI3YWQyMTFlYjFkNWMzNjQyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmZjViMjlkYTY2YjgxZDllM2I4MzMyMGVjNzQ4ODJiOTVhMzMyMzJkYjk1N2I2Y2Q5NDVmYjQ4ODUzYTNmZTRiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzZDQxMzQwY2MyMzlhMTU5Y2U5YjYwMjJlOWY2MzIyODMyZTJlYWQ3NmNhZTllNDc1NGQyMTBlYjhmYjZkNWU4In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_77e3eb94e1f64453baa6149dd40070fe",
+      "statement": "Smoke references are configuration-specific: smoke_reference_june26.json covers the 12-MS simulated June26 configuration with 10% mean, 5% std, 20% p1/p99 and 10% max tolerances; smoke_reference_lotss.json covers the 24-MS LoTSS big run and adds absolute floors of about 1.3136e-5 for mean, p1 and p99; smoke_reference.json is the historical astra 6-MS reference.",
+      "evidence": [
+        {
+          "resource": "repo://docs/machines/adastra.md#L195-L201",
+          "version": "repo-lines-v1:sha256:f5373e802cd6aa21b9092cdfeaf7e37691337e936f6ef243f937d832e1d1b7a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y1MWU4NTBlMzYyMjIxYWEyMWM2NjJjYTdjZThlNThjYzdlYTk3MDM5NzQ5NjYzMTYxYzQ3ZmJiNDBkMGRjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBkNjgxY2I1YmU0ZDNmYmZjYjNjNjk5NTgyMzZmMjM2N2M5ZmVmYTk1MGFkZTIwNjhhYzRjZjQ4YzFiZjg5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI4MWEzNmU2OTc1OTM0N2UxYmFjN2Y4Yjg5YmMzYzliNmEwMzliM2M2YjFkOThjM2U1MzQwNmFmZWZlMWU0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tests/data/smoke_reference.json#L1-L21",
+          "version": "repo-lines-v1:sha256:317c95a11f001a06cbc4e6beae31413bddf8ddc0b4ef3cdaabeeb23113ab2630:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/data/smoke_reference_june26.json#L1-L22",
+          "version": "repo-lines-v1:sha256:b1dd3d5156690b07ec0feceff5ffca69bb8a50efe53f27681ca8a4643709b510:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/data/smoke_reference_lotss.json#L1-L27",
+          "version": "repo-lines-v1:sha256:2ae8222cf9a20ca2059a054f4f361dc3730d2297c22b8f5db29eb3801ba85ece:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_88fc6c11d4824fa5874e7c06f64e1cf4",
+      "statement": "The operator quality-check procedure checks that every logs/* file ends with 'Process terminated with return value 0', compares stage-to-stage noise, inspects images for calibration artefacts, runs scripts/quality_pipeline.py for source/noise/catalogue checks, and uses make_facet_noise.py/find-bad-facets.py for bad facets.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/quality-checks.md#L29-L150",
+          "version": "repo-lines-v1:sha256:bd496faff2a5cd71341d2186cac600a01473f7f44d53e1d8e16d725cfb6f4f8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4OWRhNTE2MzFlMzg1MTA2NjA3NzkxYzliNzkxMDFhOTA1NTZhNWYwMjE3N2RmOGE0OTU5Zjg2OWQ4MzkxMGUwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4ZDg0MDQ3Y2M3NzA1ZDRkZTQzYmQ2MjVmOGZhZmYzOWQ4NDFkYWQ2Y2ZlMzU0NDQyZmUzYTFlOGY4YWUwOGQzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5NmNlNTJkNDQyZmRmMjQ2OTZhNGJmNzllZDQ3NzhhM2Q4YjU2MDMxOWNjZWE1OTQ0YjRjOTBhYTA4ZmM4NzQ3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0OTA1YjBkMWZmMzc3ZDliZjAwNDhlNDQzYWFjM2NiZmNkMzBhMWQwNGEzMTU2MGFjYTY4MTYwYzYyMzJmNTM1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_03a289fef7c5484ebc9eba2b42db4df2",
+      "statement": "docs/quality-control.md treats calibrated Measurement Sets and solutions as primary outputs and defines MS-level metrics (normalised residual RMS, solution amplitude/phase, closure, flag fraction, weight distribution, model-vs-data ratio, coverage) and image-level metrics, with caveats that self-calibrated residuals can over-fit, closure is gain-invariant, and weights are only proxies.",
+      "evidence": [
+        {
+          "resource": "repo://docs/quality-control.md#L3-L108",
+          "version": "repo-lines-v1:sha256:ca1811d29a00191c6d2c69183a918b618b1fd430eda787b49c77f657db3a1a94:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhNzBmM2U4MWIwMjk1MmYxOTVlMGYxMjYxMDI0Zjc5NDIwNzJkM2Y0NWQ0N2VlMzY0OTgyN2UwNmIxYThhYjYxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxN2FiNGQxYjE4OWVmZWM1ODBjN2JkZTkzZGFmZDY1NzAwOGI4OGY2OGFkZWNkNDY5MTM2NWJmNzZkZDA0Njg0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MiwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhMDAyZmYxMGJmZjI3NDg3NDg0NzdmYWY0NDFjY2RiNTY4MmNjNTk2MjIxOWVjYzA5M2I5YzI4OTIyNDVkNGQ5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4NzNkZTJhZjk5MTIyNDc1MTA0NjJhOTVhOWEyZmU2NDc5OGM4NmNmNzIwNjhmM2U2NTRhYjcyNTAzNTVmZjNjIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_29fb2fbb792b461ba63665618e62410d",
+      "statement": "scripts/ms_quality.py computes calibrated-MS metrics from an MS and killMS solution files, emits JSON, supports column/model/solution/tolerance options, and uses exit codes 0 (metrics computed/within tolerance), 1 (missing column or tolerance failure) and 2 (usage/IO error); scripts/quality_pipeline.py provides release-level PyBDSF/catalogue checks.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/ms_quality.py#L1-L28",
+          "version": "repo-lines-v1:sha256:b2a714cb55b5e4d9267ec24a6d593e0ba26043d6fe85a18734d07dff853d0e10:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZGM1MDhlZTc0NDQzNGVhNDIzMWMwZjA3N2NlNDc2OTE2N2UzYzhjZGVhMmQ1ODFjZmNiOGIzNjI4YzM4Y2EifQ"
+        },
+        {
+          "resource": "repo://scripts/quality_pipeline.py#L1-L24",
+          "version": "repo-lines-v1:sha256:b00c8ad4175760a9e95965faa1933e756ea8c83d55d1b2914e78618e71577062:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4OTIyZGRlMGQ1ZTA1ZmUxYjU1MDM0ZDQxZGUwOTA1ZTQwZDAzYmEzNDJjYWQxNmY2ZDYwYTI5N2ZlYmU2Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyZmNmYWY0MGQxM2ExZWFlODE0MWUwZjE1MzI2ZWI2ZGYxNmIzMjZhOTkzMmNlYzZmNjJiZmFmMzM4MGFkZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3YWNjZTdjYzkxYTY5M2FmNDNjYzk5YzI2ZDQ0YjNkNDY2NGIxMGYwNGFmYTFmZGNiNGFiOGVhYTE2MDU3ZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0604176cd98649a49056008dcf1de07d",
+      "statement": "Comparison tools include compare_products.py (array/FITS data comparison with volatile-header masking), compare_sols.py (killMS solution comparison up to per-slot complex degeneracy after ordering directions), compare_runs.py (SHA256 manifests and run-directory comparison), and analyse_logs.py (timing summary from logs).",
+      "evidence": [
+        {
+          "resource": "repo://docs/reference/logs.md#L109-L140",
+          "version": "repo-lines-v1:sha256:515ba8ddf52ccede641c1fdd98aa7a4fc0f19ea4ef6f207a574eb5b3980669d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNDZiZTczZmUzNDQ1MmU5OTY5ZGU5ZjQ5ZjI1YzEzOWUyNzM2ZjhjMjEwMWJkNjYwZDIxNTAwYzM4YWNhOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYjk1MDIwYWQ5ODUxMzM4NmFjN2YwN2Y1MDFiZWMxMDM5MzBhNjc3N2U3NDY0YjBjYjcyYmVhYmY0ZTAzYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwNWQyZWY4N2I1YWRjNWI5ZGUyOTlkNzY5ZDYzYzBmNDdjYmM3NTJjY2IwYTExZGQ0ZjZmYjUxMTZmZWE0YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0MmUwMTE5NDYwZWRlMzM1NGExNmI4ODg4YjQ3MDVjMGZkNzkxOWEwMTYxYzdlNGYzOGE3ZjBmOGFiNmM0MzEifQ"
+        },
+        {
+          "resource": "repo://scripts/compare_products.py#L1-L20",
+          "version": "repo-lines-v1:sha256:0f7f2621acf8eca347b863bc07943b9c7191595bf962051a8a153e16f7ebee4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MjVlNDBiODc1YTM4ZjM1OTc4NTI2MTI4NDNkMDUwYTZhZTc3ZDUxOGIzOTUzNmVmMjNkODdmYTJkMDAwMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZTExZjk2NGQyMGI0YmVjN2U0OGI0YzY2NWI1ZDYzNjRkMzQ1MTc3OTc3MjY3OTQwZTEwNTJjODlmMGRkNjkifQ"
+        },
+        {
+          "resource": "repo://scripts/compare_runs.py#L1-L10",
+          "version": "repo-lines-v1:sha256:130af65b87624e67939cbcf3e4610af105f5b329d02e7b14f6ccff625fb674cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYjU5YTY5ODRhZGEyZjYxYzYxZmUxMjdkY2FlNzgyYjcwNzNlMWIyNTYxMzVkNzA2M2Q3ZDg0NzQ4NzFlMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5N2RjYmRjYTlhZmJhOTUzNzI3NWRkNjM1ZGU5OGVmMDMwZjZiNmE2ZDc0YjBkMTE3ZjBkZjc5NDM1NWM2MzgifQ"
+        },
+        {
+          "resource": "repo://scripts/compare_sols.py#L1-L16",
+          "version": "repo-lines-v1:sha256:48c89a131877627b96d26b2dbdeeea068e186373135b51b5fe7926e3c0c07441:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1ODI1MzliN2FjMDg3ZDhkMDY3NGEzMzNjOWZkNGZkMDUzMjIyNWE3N2NiNjRkYTViZGUwYzZhMTkwZTg2ODIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ceaa59ca68a79c2d7a879ac806e3d56b6446465473aecf2ebf4ac4a26939b8cd",
+  "claims": [
+    {
+      "id": "claim_9b6baaf7a4064082895e54b329fa4efd",
+      "statement": "MPI mode is enabled when DDFacet.Other.MPIManager reports MPI_SIZE > 1; scripts/pipeline.py and utils/mpi_manager.py read MPI rank/local-rank/node information via mpi4py and fall back to rank 0 and size 0 when unavailable, with no option to toggle MPI.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline.py#L30-L45",
+          "version": "repo-lines-v1:sha256:d0b0ea772e26dc04ae0266358a5733dcc8873127af2205d959a2c5344d6b2681:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYzVhZWI1YmMwNjg0MDRhYTVmNGI1NTAxNzQ0YzMxYmUyMmQ4NWY2NTQ4ZGFmMGJiNzVlNjkxMDgzMjJjNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NTU4ZjRhN2FlM2EyYzQ1YTU0MzM5M2M5NjJkMWFiY2JmNTU0M2Y1NzVmNTc0NDY2MDZmYjg2ZmZjZTY1MGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZDE2NGExY2RlMDc1MmY2ZDIxODdjM2M3MGRlOTdhNmMyYWVkMjAyZjU4ZjIzNjBmMzZlZjQ0NzAxOGU5MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYmEwMmE4YjJhN2YzYzYzMmYyYTkzNTVhODkwNjM2ZjQ5Njk0NDMzOTg2ZWExODViZTdlZDE5ZWYyZDdiZWUifQ"
+        },
+        {
+          "resource": "repo://utils/mpi_manager.py#L1-L46",
+          "version": "repo-lines-v1:sha256:802df1f9d7a1606ae1cc8bb4333567dff2dea505c6b07faca1774bc3c86bcccc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ZGEzMDkxYjA1NzQ2YTJiMjJhNTU1NDY1NTU0MDVjNjM5ZjAzMTM5Yjg2ZmUzZTFjYzRjZmY1MTQ4MjIyMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYWZkMjFiNzUzZWU4NTdkNDFkN2EwMWY0OTNkNTNmNzQwYjg3N2YyZWY2YzQ3MjczMjU0ODQ0NmQ5MTBjZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0ZjE3ZGZhMmNjMDYwNmFjNDNhMDI0MjY3Y2Y4OGY0NzIwYWJkMGZkNGY3YTA0NDIzNWZjZWQ5MTZhNTFmNTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_822d8bb30e9a4d3bb5e07ff9be1437d4",
+      "statement": "check_mslist_ranks runs at the start of main() and rejects missing lists, blank entries, or lists with fewer MS entries than MPI ranks before any collective runs, causing rank 0 to print a Configuration error and the run to exit or abort with status 2.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline.py#L1421-L1432",
+          "version": "repo-lines-v1:sha256:34b9fffed75db5f44836783eea7d9d0f0ff4d1d41dd740e5b4ab774a2b783396:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMmVkMjk4YjEyNzA1MTk5YTE1MWNjMTFhNGNiYjYyMjM0MzYwZGQyZTdhNWFjZmFjYmViNGJhYzFlYWQyNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5YzhhYzE3NTYzYjVlMDc2MDk4MmY2NWI5NGJmMmI4OGUzNWEzOTVlNzMwNDE5NmE3NmU1MTY5MTQ5YmMzYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMTczZTFjMjNjYjQwMjI1MjgzMGI0Y2I0NDdhYmUxMmQ5OTAzNGRkODY0OThkNTA3MzJiZjdlMTFjNGRmYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiMTBmMDlkMzE2OWQ0ZjRkZDRjMmUyYzg3MDlkYTczYmFkYmUyZWJhNmI5ZjdhNTQwMWQxNzhjODI1MjAzMjgifQ"
+        },
+        {
+          "resource": "repo://utils/startup_checks.py#L8-L61",
+          "version": "repo-lines-v1:sha256:76f86d10a19e7de097f49389cbd4ce25a084f1c83ce8b820d1974d84eabfeaf1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMThhZDNhMjljMzNlODU1MTM1NGVkM2Q5MDA0ZmVhODNjZDRlN2Y5M2MyNjQ3ZTQ0ODMyNGM5MzFlMjM4ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4YWU2MGEwOWE3ODRiNDdlYTA4NTMxNmJmZjkyYzY4MDExZGQ2NzBkODlmMjhkYWY1ZGE5YmI2YWU0MWJjNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_057b270f7acd4376bcf09628a666a3a1",
+      "statement": "MSSet parses MS-list entries as host:path or host@N:path, distributes unprefixed entries round-robin across ranks (cycling when MSs exceed ranks), writes local_<site>_mslist.txt and local_<site>_fullmslist.txt, and mpi_manager raises MSs lists not consistent when a small-list MS is absent from the full list for the same site.",
+      "evidence": [
+        {
+          "resource": "repo://utils/mpi_manager.py#L246-L307",
+          "version": "repo-lines-v1:sha256:9db82ab251a96164258ed20ab3cc5c78cf0deed72d90de84781e8393147f12d8:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZTUwMGI0YjRlNmMxNWUwMzUzYTBmM2NmZmUzMmZlZTg2M2U1ZDI2ZTQwMGM0YWVmZGFhNDc5YTI0M2FiMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MDJhYjYxMDk5NWJiMGY1NTBkY2JmMzEzYTc4NDJlZGNmMWU4ZDc3YTkwYjQ5YTIyN2M0N2JiM2JjZmNhNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2MjM3YmNjYzQ5Zjg1N2I3NGJkOTA2ZjIwMzFlMGU0M2RiZTEzZDdjMGVhMzA2ZGYxNTg1ZWE0N2JmZjRjYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYTE5YTcwNTUzNzBlNGY4ZTJiOGJjYWQ1Y2ZhNzYwZDhjNTBhMGRmYzNiNDk1M2Q0MGQzNTY0YTU4NTIxNGMifQ"
+        },
+        {
+          "resource": "repo://utils/mpi_manager.py#L89-L151",
+          "version": "repo-lines-v1:sha256:909d5defc0f11abf8634a3e1ac9fd8a69aa5f9c0ba24b2ef9e085daa72d9863c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzZDcwZGVmNzc2ZDFhNGMyNjk0MjhlNWVjZTI2NzQ4NmRkNTY4ZTA5NGNlYWIwZDBmMWMzMTM4MGIwNjYzNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMzdjMGRmNjE5ZDNhMThjNGMyMjU2YTY1MmVlNzg1OTkxNTc4OGM3ZWYyMTdiNzE3Mzc0MDVhOTA0MTk4ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNzUwOTg2NzgyNDRjOTc1NjY4NDgzOWEwNTVmMjMwMTlmMmJkYThmMjIyMjBkZmI1YTE4NGE2YjA2ZTdlZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjYzIyMGVhM2M2MzNhMWIwYjExMGQ1ZjE5NjY4Y2QwOTY1ODM4NzUwYmVlNjVjOWYwODIyMDA5MDg1NjQyOTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a33ff864e134a49a4280fed52f3dc3d",
+      "statement": "Under MPI all ranks run main() and synchronize at collectives; rank-0-only stages are guarded, imaging runs DDFacet.DDF.driver inside every rank after rank 0 writes and distributes last_DDFacet.finalised.obj, and calibration uses callParallel so each rank runs serial kMS.py on local MSs before rank 0 gathers, merges/smooths and scatters solutions.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/mpi.md#L20-L88",
+          "version": "repo-lines-v1:sha256:9eb5dae233ffb71f4d674bcbf56a2bce683c187fed20c191f93e0bb2a2b167ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMDI2OWJmZGMxOGQwNzM0ZmE0ZTUzNjFkNmVlZjM1YWUzYWE1MGJmYTRlNmY2Y2RlN2VkZjczZTM0Y2Y4YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlMzEzOTcyOGIxNmVmMTllNTk0MzkzN2VhNTFhYzRmYWI2Yjc5NDg4ZDJlMmVjYjdkNzliODg1NzgwYTMwYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3MzBiZGJkNDJlNWM0NTUxNTA4N2EwYzZkNzRkY2EyZWMxOWJkNzMxNDAxMDBhYTQxZTIyYThlNWEyYmI0MWEifQ"
+        },
+        {
+          "resource": "repo://utils/mpi_manager.py#L345-L406",
+          "version": "repo-lines-v1:sha256:f91085a4f97ad44e8c8df2e97b69479bccad4ff88c480980206076633bd0ce0e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0YjRmMmRjZWU2NjNmYjA2MTdjZjRhODdkOTljYzEyY2QwOTk4ZmQ0NWEzYjQxNDZmNzM2ZWE2ZDkxYWQwZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZTRlMTkwNTA5ZDFjMWM5MTk0NzYyNzVmNDc4ODEyMmEzNDA5YWE4N2JhZjZmMjQwNDc5ZTAzMzk1NjI4ZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkMDc3YjkzYmYyMWE4N2M5MzE2MTJlY2Y4NTQ2YjZlYjI4ZGZiZTEyY2Q3YzU5ZjFhOGQxMTg4YTJjMzBhYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4N2U1ZTE2MTU1MGZkNzBkODkxNTAxM2RlOGM2ZTdhOTNkOGQ2NGU5Mzc1OWU2NmNlMzkyZWIxNWVkZmVmNmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77de985a2f8847429f9df7ddb21cc25f",
+      "statement": "CheckDistributedFS recognizes nfs, beegfs, lustre, gpfs and ceph as shared filesystems; otherwise scatter/gather helpers copy files via scp/ssh through os.system without checking status, requiring identical absolute paths and passwordless SSH across nodes.",
+      "evidence": [
+        {
+          "resource": "repo://utils/mpi_manager.py#L309-L343",
+          "version": "repo-lines-v1:sha256:904b674ed0cc0deff4ac9e392394f22012f95a47ec5800cba5fbe2e941074925:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNzZlMjMwYjIwMDM3NzY3OGNkYjFhNTUxZTdiMmNjODVhZTU4NTMwZGNiZTI3Mjk1NTQxZjE1ODYzZDAzZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYzQyNDU2MWM0NGRkZDcwNWEyZTMwODgyZDI2YzA1ZTlmM2NiYjk5NjdmOGJiNjdiNzQxYzllMWMzNDlmZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhMGI2ZjBmYjhmZTAwNmRiODM5Yjc5OTE5Y2QwN2JiYTdlYjM2NTA0MDllNmE5ZmNhYTVjNDU2YzIwODUzZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlYWI0ZTAzMDMzZWJiMjIwN2EwODhkNWM4OTBmNGE2OWIzZGFmYzM1OTBkZmQ5ODZmNGUxYzBiOTVjZTdkMTEifQ"
+        },
+        {
+          "resource": "repo://utils/mpi_manager.py#L58-L87",
+          "version": "repo-lines-v1:sha256:8c07de7eac8e12bb1911e7a4f67141e7d908d60195e9bcbcbb048f5c3ce93f48:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMGMzYmFiOTMwMjFlZjg0NmNhNTY1MjA5OWNkZDU3MDNhYjQxNmY0NGNhMjBhMGFkMzEzNGNjOWJhOTk1ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1Y2Q1NWQ3ZDg4ODdkZWVjZWIwNGE0NTY2MDYxNTE4OGM3YzgxMWY4MzEzNjNiOWI0M2I2MGVmY2U2OTk0MjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0MmEwMDBjOTVjYjBmMDk5ZDg4ZmUyZWI1YTJlZmEzNDNlYmM4YzgyNDkzM2FlMjRiMTc2Mzc1NTY1Mzc5NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MWI3MTIyYzNjYWY2YTE1OGEyOTU2MzRiMzY5Y2UyZWRkODFkMjk1NTFkZGM0NDY2ZjYxNDhhNjlkYzczYTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_33c519d4577f4fe6bdd9c24c7210f4ce",
+      "statement": "Under MPI, failure on one rank can hang others at the next collective because there are no timeouts, and SIGUSR1 becomes unreliable after the first in-process DDFacet image installs its own signal handler; jobs should run under a time limit.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/mpi.md#L131-L149",
+          "version": "repo-lines-v1:sha256:c7705f27dca8602641ec6b4b73375522d751569be695ffba0b4959c5e9e64f03:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NmZjMDQxNGM0NzQ3MDI5NWUwZDM5NjYwY2Q2MjI0ZTBkMmQ1MjVkYjliMjM5ODIzMjMwMWE3YjllYTFhMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMDlkN2UxMGEyODFjNTlkZmQzNWVjMWJiMzQ4NDM4MDMxMWVlN2RmZDlhMDZjNTM0MGQ4YTQwZmEwZGE4MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmNDk5NzdmNDcwODdjMTYxODhjYWIzMzQ3YjFlNDQ1NTRhZDg1MzViZTYyZjQwZDEwMmNjZGE4YWY5N2UyYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4OWM5ZDFmN2U5MGNmNThhOTc1N2RhNzNhNjEwY2FiYTA3MzkzNWNlMjc4NDJkYWM4MzgwNjE1Y2IwMzc2MGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bd394f6e91148aaad58826359429b02",
+      "statement": "getcpus() returns the line count of PBS_NODEFILE when present, otherwise the process CPU-affinity count (or physical core count fallback); NCPU_DDF and NCPU_killms default to getcpus() and must equal per-rank thread counts (e.g. 192/96/64 on Adastra, 40/20 on Jean Zay), with NCPU_killms >= 4 required for DI solves.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/mpi.md#L151-L157",
+          "version": "repo-lines-v1:sha256:c9f2777249abb4e08b11b0594c1b550b31b7f65726a2a7a571e1eadfc6ea484e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGNiNmQ2YzE5MTY3MGM5NzY5ZDUzYjBkNmJkOTA2MjQxMGRmYmNkNDI1YTQ5YjFjYjdlMDc3ZGM1MTc0YjU0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGViMGZmNmU5NzkyNjNlMWJjNDI2OWRiODQxNGQ3N2ZkZTU3MGUzOWZiMmU1NWFiMzQxNWMxNmZhYmQ4YmE0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGJiYjJhYTg1ZmNkZWYyYjk0Y2Y3MTVlYTljNjNjMzUwNTEwY2Y5MzYwNDczOTA0ODMxOTNiZjI2Y2Y2MjczMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmUwZWNhZTM4NzQ4YzY1ZTQzYjk0MDJiODU2ZGRmNGQxNWI4NjYwNmM3YTA1NzRhNmVmNGRlYTkyNzVhNDY0ZSJ9"
+        },
+        {
+          "resource": "repo://docs/how-to/mpi-mode.md#L82-L96",
+          "version": "repo-lines-v1:sha256:e6d02f726cd2487964832c91133ac273b74456d151dae5d208d1ce636c6aae05:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYzg1NTg0N2I5NTEyZTM1MDIxNmU2OThmYjFjNDI5OTU1YjlkMWI4YTA4MTE4ZGU1YWYwYjYwNzY2MjZiYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNTkxZWUwZWM5MmJjNmFjOTA2YjM0ZjBmMDY1YzVlYjY2M2JhMWM1MGVkMzI4MTk2ODZkMTQ5MWNiMjlhNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5NDRjMmVhYTBiNGZkMDhiNTRkZWM0MTc0Mzg3OWNhZGNhOWQ0MDg2MzcyYmU2OTM2NWNjZDI4MTJhMGZlM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkNzRmYjAyYTI4OWM2NmRkZDk5YWJhYmUwOWFhNTRiNjkyZjNmOGM3OWM1M2VlZGNkYzE5OGI3NDNjNGI5NjIifQ"
+        },
+        {
+          "resource": "repo://utils/getcpus.py#L4-L19",
+          "version": "repo-lines-v1:sha256:ace97f706f859be00605ff5de1e7f5006430ca240081f3af90e98837928a76e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NmQ5OGQzNWZlYzc5YTgyZTAzYmVmYzBhODI2M2Q2MTRhYmQ2MDYwZjkwNzM3M2RkZDBkNTBmNTUzMDQ0NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4MmMwNGMzZWU0NzY0YzMxOGMyZDc1MGE1MWU3NWU1NDAyZjE0ZGMyNzMxYmY5YThlNjdmZGYzM2YxM2I3YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2YWYzMTAzNmJjNGE2NDk1NDJiOWI1NzMxNjVmODlhNDNlNmQzYWUxZDU0NjliNThjOWVjMGYwZTEwZGU3OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f435a038f1ae441d8064a4501dfd9a2b",
+      "statement": "scripts/perf_report.py reads sacct job and pipeline-step (.0) rows to compute elapsed time, CPU efficiency, core average, MaxRSS/AveRSS and job-level energy, supports --json sanitized rows, --cpus-per-node (default 40, Adastra 192) and --exclusive for Slurm versions lacking Exclusive.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/perf_report.py#L1-L16",
+          "version": "repo-lines-v1:sha256:063babf4310c1e92a0496f3f6828f694ee7b98fed740125884a217b63e421dd5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMDQyMDE2ZTgxZmVmNjNhYjVmMzg5MDRhZjM3ZTM3NDc0MWI1MGIxMzkwYzk1MmYwNzUxZjI2MWU0MWVmMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlOTVlY2FhMTNmYTg3N2IxMjE4YjEyNWNmMWU1Yjc4MTBmZjk2YWI0NTkxMDIwODE4ZmYyNmQ5ODRjMDZiNDkifQ"
+        },
+        {
+          "resource": "repo://scripts/perf_report.py#L116-L199",
+          "version": "repo-lines-v1:sha256:29d26411ae0a2249183f452fdf84aa1ec5b14b9a5988efb80b5a0dbf13c8e1e8:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNDA5MjhjYmQyODk1NzlmNjQ3YmI4MzViYTcwMDAwNDY2OTkzNWQzMDY2OTE5NGRlZmY3MmQ1YTUyNmEzNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNjhjMzFmNDJkYTFhZTE1ZTg5YjE5NDdhODZlZTcwMDA5ZjdiZTEyZGJhMjk5YTQzNDIzZWZkNjU5OWY4YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwOTAzODdkYzEyODE0OGQyYmUyYTk5OTJjMDcwYzZlYzk5Mzk3YmNjOWU3NTM0ZDI0ZTlmMTUwMjRjZjQ5MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmZDcxNzkwZmFlMGExY2NmYTNmM2MzYmU2ZDQ2Nzg2Y2FkNjUxOGVhMDQyZjYzNWQxYTBhYTJlNjg2NjY4MzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_74837991260c428e8f6f7ed33f77eddf",
+      "statement": "scripts/compare_runs.py manifest hashes every file under a run directory with SHA256 (skipping --exclude globs), and compare reports identical, changed and one-sided files between two manifests.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/compare_runs.py#L1-L10",
+          "version": "repo-lines-v1:sha256:130af65b87624e67939cbcf3e4610af105f5b329d02e7b14f6ccff625fb674cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYjU5YTY5ODRhZGEyZjYxYzYxZmUxMjdkY2FlNzgyYjcwNzNlMWIyNTYxMzVkNzA2M2Q3ZDg0NzQ4NzFlMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5N2RjYmRjYTlhZmJhOTUzNzI3NWRkNjM1ZGU5OGVmMDMwZjZiNmE2ZDc0YjBkMTE3ZjBkZjc5NDM1NWM2MzgifQ"
+        },
+        {
+          "resource": "repo://scripts/compare_runs.py#L24-L73",
+          "version": "repo-lines-v1:sha256:47b4b5a423341273ab11670479ca47f410dec3a7bd0cc228c80b63f1fa70e5a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViODMwZDBkNzExODAwYmQxNjQ0NzE1NWE3M2RiNWY1ODY0YTA5MzJjYjc2YTdjZGMwODFlNDkzYjdmMjZmYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NTg4NDY1Yjg5OWExZmQ0OGRhNDY1YzMxMjQ3MGUwNDM0NzYyMTFjZmJlMmUxYTUxMDRjYTIzYjMzOGFmNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0MTUxNDkzNTgxMTUzYzQzZDIxMmU1MzY5ZjBlOTg4MDVjOGJlNzUwMmY5MDVlZDAxOGYwYjBiNjYzY2YwNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlZWEzYjZlNzEyMjMxOWJlMDcxMTlmZTBhNjZlOTM5YzI1MTY0YTZhNDMzODU4ZWRlY2U3ZTUyOTIwNzM1M2EifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

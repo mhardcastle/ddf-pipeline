@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:65446a4709f67516f3554b9bb3af50899d152106106fff4879f6266008298a8a",
+  "claims": [
+    {
+      "id": "claim_f0aa53a7949641a280d1a7712691ec7a",
+      "statement": "scripts/pipeline.py defines the stage orchestration in main(o) and helper functions in the same file, including ddf_image, killms_data, smooth_solutions, make_external_mask, make_mask, clusterGA and mask_dicomodel.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline.py#L286-L880",
+          "version": "repo-lines-v1:sha256:cd0629b314c5a0398ca92f63bea8e3a5b626fc46113d6df1d1716947ec0cfebd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTk1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhZDRmMWE0YzRkNzRhYjg4OWZkNDAyYTE1ZDYxYTUzMWYyMDRmNDI4MjUxMjRiNDU5NmJmZmFmMmI2ZDczMjExIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkNjIxOTAyZWRlMDZlMTdmMTI0ZGEzM2FkZGUwMDZhZmE1NTJlYzE1NDQyOWIxM2IwM2E1NzJkNzFiOTFhZjViIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmNDUzODdjYzMxZjZkZjZhYWRkYjA2YzdhODQwOWEyYWVjMmJlZTJiMjYzZmE2NTVlYmE5MTRhNWNkMmE3MzkyIn0"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L905-L1010",
+          "version": "repo-lines-v1:sha256:ed2101d2bc16117b8b9850d4ffb3b9a0a9eee709c180d740fdcaf027a4487ebd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwNzE0NGMxOThkZmZkN2ZjMWI3NjIzNmI4MjU2NDRiMTZlM2YyNjM4N2IzY2QwM2NiN2JlMDMxNTY5YmUyMzFhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyYzQwYWIyOTZmYTJiNzk1Y2QwZTA5YmI4ODhiNGQwYzE1MGM2ODhlMjVhMjcxMjljNWNjMDNmMzU2Njc0M2IzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5ZjZjMmZiODAxMjIzNDAyMjQwNDA4ZWU1ZGVkZTM3MzY2Njc3MGMwMjg1MDE3ODkxMTM5NzA1NWZlNTg1ZGMwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxYmExZTUyOGIxNTg5N2U2ZTRjMDM4Mzk2NjljN2M2ZTg0NzYxMWExY2MyYzEwNmYzNWQzMThkMDE4NDYxYTdiIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_815d682ac61549d88c5864dd33178115",
+      "statement": "At startup main(o) validates MS lists, resolves $$ catalogues from DDF_PIPELINE_CATALOGS and checks file existence, installs SIGUSR1 handling, optionally removes columns, builds MPI manager/lists, creates monitor CSVs, clears shared memory, creates logs, checks the data column, and cleans or clears caches; redofrom and do_wide raise NotImplementedError before the normal image path.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline.py#L1421-L1652",
+          "version": "repo-lines-v1:sha256:8e72428719292c66728de025951df30714ae9f1c2bead5502bcd7971b783eb39:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlMDJlZDI5OGIxMjcwNTE5OWExNTFjYzExYTRjYmI2MjIzNDM2MGRkMmU3YTVhY2ZhY2JlYjRiYWMxZWFkMjZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkMjhhYzIzZjE5ZmZkNmJlMWNmNmFlYzk5YTVkZTZmOGEzMTk2OGQzNzEzZWY5OGQyNGJiYjg1NDkzOGM4NjIzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiYTE3M2UxYzIzY2I0MDIyNTI4MzBiNGNiNDQ3YWJlMTJkOTkwMzRkZDg2NDk4ZDUwNzMyYmY3ZTExYzRkZmM4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiNDdmYWMwMjVhZDAxYmQ2OTJiZDU2ZjUwODhhOWU2OGEyN2U1MTVkNzJhYTgyYWU5ZWVlNjhiOGM4YTBlYmFiIn0"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L1583-L1585",
+          "version": "repo-lines-v1:sha256:6cf29218da9d82393b74c14535e61eb1774d99190bb1658603d6277f35168259:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ5OWViYjVlZjJiZDY2ZjNhMDI5OWUzYTgwYjM0OGRlMGVlYTEyZWUzNGRkZDczZTBjM2NmMDViMjFkNjJkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFlZTIzNjViZDFkNzZiZDA1YzIyNjY2OGY3ZmM0ZTJmNjRiYmNiMzM5MzAwNDA0YzhmMGFmNmQ2NGQzZmQyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk1ZGExOThiYTY1MmEyMzUwNjY0YzA3YmRiMmE5YWZmNDM1ZjkxZTdkYmY1ODU1MzUwYmZjMzJlNDhhNDM1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI3NzcxZTBlYTQyNDU4MWUzYjZkMjZkZTMyYWViNDk4NTdlMGU4YWYzMmUyZDM2ZWQ2MTFjYmE2MGU3MDFlYSJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L1671-L1672",
+          "version": "repo-lines-v1:sha256:9ad6189c90c451d68906f8cb53b31f8d7c4fba71e47e1deb8c8c471f46cc0b01:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGIwM2Q3ZmI2M2FjZDVmODViYTM3YTlkZDc2MWQxZDZhYTg3NmI0NjVlYjU4N2FlZTZmYTg4MzViMDAxYTVlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFiZGVhYzYyMzQwMTg5ZjliYmJjZTI3NWQ0Yzc3NDlkZGQwMjBjNDA4YTg3YWRiMGM3NjUxNjA2MDJkYzBiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTI2NmE5MjM5NzgwZThiNTMxZmNhMDA0NjUwZGUyZmU5YzJmZTIxMGZkMWVlMDIxZTQ2N2Y2Nzc4NDdiOWUxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmRhNjE3NTAzNGY3MjRlZGU1ZWMyMWRkZDQxNDg1NjE0ZDI1MTcyYTcwYzFhNjZmNmYyZGVlZDM4MDA4OTA2YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ee9f3d5bc6d43a7b812c91c84d3c4b6",
+      "statement": "On the normal branch with basedicomodel unset, the pipeline makes image_dirin_SSD_init (dirty, majorcycles=0), an external mask unless force_disable_extmask, image_dirin_SSD and a residual MaskDiffuse, then image_dirin_SSD_m; exitafter=initial stops after that image.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline.py#L1684-L1767",
+          "version": "repo-lines-v1:sha256:928b51e482e17fe152362936a94b1484f82b2a63dfa9773a01e8cdf607c4f0cf:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxZmU5ZjNiZjgzMDIwZjZjNDA3MTM3ODI2MWYxOThlODgzZWFlNjlmZmU4ODQzY2FkMDk3NjA4Y2JjMGJiZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MWJiZjg3NzQzMTcwODE0ZmM0YzMxYTkxMWFmZGQxNjc2YzIwMzEwZWIyNWIzOGZkZGIzZmFhM2Y4MWNmMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMzI4NjExNDU3ZGE2ZTQwYjZhYjRmYzAzMmNlYmJiZWM5N2YxN2E5N2YzYjExY2YxOTQxZDMzMzE1ZjEwMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiOTljYWRjMDAzZWZlZTgyNjRjY2QwYzU4Nzg2ZGEyZjYxOTkzOGMxMDc2MmEwOWZjMGMxMWE4ZGQxNzNiMDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9f6bfa8290c4b64b63c4b3a22c49a62",
+      "statement": "clusterGA produces image_dirin_SSD_m.npy.ClusterCat.npy unless clusterfile is supplied; image_dirin_SSD_m_c then images with facet directions, and exitafter=dirin stops after it.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline.py#L1770-L1822",
+          "version": "repo-lines-v1:sha256:f2b361828fc9a50d4e19ef373d38e4d8b3967c25e6ea72501dc9f4f93d049f62:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMTIzZjBhMWQyMmNlMDZkM2JjZWI4MzFlZTk5MjRlMzAyZjk0YWFkM2M3NWRjYzAzMjM3OTY5ZjlkNGE4MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNGM1NDBiMDhmN2U5MzdkODY1YTlmOWEyMTJhYTAyZmU3NmYwYjBmMmU4NWYxYTVjOGQ0YWIyM2JhNmQ4NzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwM2MyMTIxYTMzZjA5YjU5YzY3ZWQ3YjNkNzE0ZTQ3OTI1ZWI0ZjhkYzE5Yjk5MGJmODE4N2IzMTk0MWJjZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4YTQ2MzQ5NzQ3MTA4YmQ0NTgzOTA2OTMzOTVjODE2NDZkMTE0ODUzN2JhYzcxMjRkNzliNTQ4YmQzYmQyNTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_73d995bf1ffa4d5588cf01ffcaf05320",
+      "statement": "Unless skip_di=True, the small-list sequence runs DIS0, image_dirin_SSD_m_c_di and image_dirin_SSD_m_c_di_m, then DDS0; bootstrap=True raises NotImplementedError after DDS0.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline.py#L1824-L1932",
+          "version": "repo-lines-v1:sha256:57e91c0cea64a0014c8e8f7ecfcb268ed4b98a9555771aa20e99b6488a69956d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxMjMxMDY1ZjBlNDI3NjY1NGNiZDMzZmQwYWUxNDcwNTY2MzI5ZDMxMzVlYjM0ZGYxOTA5NWJjNjc2Y2QxMTllIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5ZGZlZGI1OGFlOTBkODFlYmY4ZjY4YTFhOTUxNmYyMjI4ZDBjYjY4ODgxZjMzZWVjNWU5YmRjMDI3ZGJlYjcxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlZDBhODRhYmM4MzNjYzIwZDZhMDg1YWM2NmU0NDA0MGNhNjc0Y2QyYTdjMjU2NjMwOGE2MDFlMmFhMjIzZTNmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyOTk1MjlkMmQxMDIxMWY1N2UyOTY4NTA5NWIzOGRiYTIxNDU3NjQ0MTI3ZGZhM2IzMzJhMjhlNDAyMGQ3MjhkIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_9cd3f939837044b78cd5ef2ad7dedaa1",
+      "statement": "Small-list DD rounds alternate killms_data and ddf_image: DDS0→image_phase1→mask/filtered model→DDS1→image_ampphase1→mask/filtered model→Predict_DI1+DIS1 (unless skip_di)→image_ampphase1_di; exitafter=phase/ampphase/ampphase_di provide stops, and clearcache_end clears the small-list cache before the full-list switch.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/pipeline-stages.md#L132-L175",
+          "version": "repo-lines-v1:sha256:5e2b43142dd5f9fbfa77f37e67f2e70aadf160c44d99d60cfaaa07658e803082:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMWE2NTQwY2Y4YjBjM2NhMGRiMjIzZDU0OTgzMDVhNWZlMDkyYThiNDhmOWI3ZWRiZWZkYzU3NmJiNjhjYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkZDY1ODA0NTJmYTMxMzc4ODQ1NWJmNjI4MzU1MGM4M2NhNzcyZDJmYzM4YWNkM2FkNDUxOTE0YWU4YWI3YjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlZmEzNDhmZDY1N2ViY2YxNWQ0YjU0OTEyYjJhYWZkNWI5YzFhMDczY2M2MzQ1YjUyMDFjMmNlMGUxMzIyZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhZTAyMTAyOTNiNzlmMzkzNjJhZmFjOTZiMWUzMDY4YmViYzJjM2NkMjhjNDgwY2QzZjdhMDM2NDdmODMxYzcifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L1935-L2082",
+          "version": "repo-lines-v1:sha256:326bb60732bceda31cd004e9c9df2bdfe652e0ec03e1bde70c3f3020831438c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhMzRjMjU2MGU4MWRhYzI1YmEyNDM3ODZmZTA5MDE4NTFmMjQ4MTQ4OTQ3OTY2ZTI4MDQ1YzQ3YTExYTA4MTgyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2YTcyOGEzZTNhOTJjM2E5MzBjOWI2NWY3NDM3ZTVmMTNkYjk3Y2FjNjVkODYzYWFmNmYwMDVlZjYyZjViY2FjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjOGI5NGNlMDUwYTkwNDVjNmFlMTgzNmRkZmM5ZGFhYWU3YzY0YTA0MWViYzYyMjI5ZWM2YTVjM2Y2NjI1MDA2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3ODBlOWRmZDg0NzhiMDRjYjg3NGY1MGJkZjNmZTQwZjkxMzE2YjUyZjgwNDBhMzIzNDYzMmM4Yzc2NzM2MWMwIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_0dacfab063fa449ab77fa1c8ee589644",
+      "statement": "With a full_mslist, the pipeline prepares full-list imaging weights, runs DDS2_full and (unless skip_di) Predict_DDS2+DIS2_full, makes image_full_ampphase_di then image_full_ampphase_di_m with a mask, runs DDS3_full and optional DDS3_full_slow, makes optional low-resolution images image_full_low/_im/_m when low_psf_arcsec is set, and finally makes image_full_ampphase_di_m.NS with one major cycle and prediction to DD_PREDICT.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline.py#L2085-L2310",
+          "version": "repo-lines-v1:sha256:f8ea8d3f0ebea0612f0f287511243b5ad32cf79224dd36d58c66b633b1f06374:eyJzZWxlY3RlZExpbmVDb3VudCI6MjI2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1M2I4YzUxOTQwZTc4MjcxNWEwZjhmMWFmNzI1OTI0MGU2NzUxMWZiNmNjNjI5MTM5M2QwN2Y4NDFmMDAxM2VhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1N2ZmOTQwMTE5NjQ1OWY4ZmU4ZTIwNzA5MGI2NDY3M2M1ZDNhNmUzMjdlMTgwOGU5MTM1ODNkMmFmNDY5MDgzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhZDc3ZjAwYWE4ZWY0Y2VlYmYxN2UyZDNiMDQwNDM4YjRhN2YzYjU0OTA2MzMzMjcwZjk2YTIyOWZiMzMwMmE4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4MmNiNDMxMjYyYjczYjc3MjFlYzUzOTY3NmZiZDhmMWQxYzcyM2E5YzhlOTZjNDU5NzRkOTQzODhkYTQzMzJjIn0"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L2312-L2404",
+          "version": "repo-lines-v1:sha256:313ed93824b0015f1cbf13a3012504e147b53a1f60fc69fdb6281c585e60b7cc:eyJzZWxlY3RlZExpbmVDb3VudCI6OTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNWUyYTQ2OTE2ZWE3YTdmZjUwY2Y0NTFjMjU1NDA3NWU3MjliN2ZjOTcxYjYwM2JmYjQ4MWRjYjlkMjhhNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmYzE2Y2IzM2VjNjljNzQwOWZiYWJmZDNiZGExYzUzZDQ2ZTc0ODI1YTk2ZTEyNmNlYmVjMGEyNzU4ZWRkMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkNDNmNDc5NjEwNzFlNTIzMWMzNzEzMzIxNWU3MWEzNzdlNjI4M2FmNjY3MzljMGI1Y2Y2MDU2ZDRhYjk0NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1MGYyNGQ5NGQ1YzUwMDliN2QzZWQ0MmE5MjBmNzg4NDE4M2UxMGUyMDRhOWFiNzA1ODU5ZDhhNTQ2ZDZlMjIifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L2422-L2445",
+          "version": "repo-lines-v1:sha256:e32e9f280f5219cf23fb131f3e0ed1a4a931310f88f9128651946c7fffba5060:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNDIzMjNhY2JjN2IxNjllNGJjNGY4ZmZjYTUxNTg3NDMyNmJjODBhNTgyMmRhMDI2NDcwOWZlNTVjNzBiZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0ZmM5ZDAxNTBhZWNlNjEzOWI5ODFhNWQyNjFhNmQ0NTM5NzUxZDljZWJhN2U2OWMzOTNmNTE1MjU2ODc3ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2NzgwNDgzNGZkNjRkNDRjZWYwNDlhMzE1NDEyNmZhNmEwYzAyMmE0OWM2M2Y3YTVlYjE0Y2NlYTY4ODY3ZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a48455313fc4bb18f8e53d6a506e8a6",
+      "statement": "After the final image spectral_restored and polcubes raise NotImplementedError, and main prints Successfully ran ddf-pipeline and returns before reaching Stokes V, dynamic spectra, MS compression, summary.txt or the end-of-run cache clear code.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/pipeline-stages.md#L201-L221",
+          "version": "repo-lines-v1:sha256:1a948b1cf554628529f7597d4426b11d90552463f87ed6e837b05464f1f7799e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyNDczOGExNTJiYTZjOTZjOTgxYTFhMjQ1ODkyYTVkMjg1OTgxZGJhYWIyMWZmNmFhNjg4ZGQ3MjdiZTAyNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3OGMxYzQxMTVmOTY2Y2UwZmIxYzAyZjU5N2YyY2M2YmY1YmRmNzY4ZjE3YjllNzk0YTVjNDk5NDM4MTQ1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzZjJkZGUzNGNkNzQ4YWQyZGVkYTExMmU5OTllYTc2ZGM2NjFlNmU3MjNiYjVkMjhmZGMyMzRhZjUyNTIyNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzZjA0MWUwYjgyODBhMjNkYmM4NjA2ZTQzNWYwNzQwOWVhZmM3ODcwYTBmMTc0NGE3YTNiYjMxNDk1OTQwZWQifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L2474-L2491",
+          "version": "repo-lines-v1:sha256:feba69b87278b877289594ed340357cb184d200b5c3fcb78fe23966b955690f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzNTQ3M2RhNWFjM2VmZjdhZWJlYmVhNjAwOWMzYmUwOWU3MGQzYzUzMDU5MDQ4NjM4MTIwYTIyMDkzNmI1NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjYTEzMDA5MWVkM2Q2Mjc1MjEwMzU0MGEwYWZmOTM2MTRlNTgxODI2ODE3MzIwNTk3YzA5NDliNDQ4M2M2MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxNGJjMjI5ZWE2ZDE5NjhlYjk0ZjEyZWQ3MGQ4YTU5NzQxYTNiNmNiNDBjYmYxMDRiNjlhNDEwMGQyNmQ0MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmZDk5YTQ5YjM4YTAxNTg2N2I4ZjYzZGU0NGUwYzdiOGJjZGYyNTMzZjQ0M2M5OGM2MjY4NGE0NjMyNWQzYzMifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L2538-L2550",
+          "version": "repo-lines-v1:sha256:a092cb4351e5490447e45145fe9349b6e913347359bcdbe7a92e1a11852afdf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZTFjMWIzOGJjZTVlODg5NWFmMzZiYjc0NTkzZjAxN2NhMWRkMzEzOWZkODk1MmMxYjQ3MjJmNTIwZTIyZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZDk5MWY0YmI1OWE0OGRmNTdlY2M5ZTA4NTUxNTJhMjEwYzg0ODY4NTJlNjg4YjRmNzZiNmEyYjk0ZTJlNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkYzhlYzA2MWMzNTBkMGQyNDFlZmQ3ZmRmYzNhNTE4ZTcyYzA0ZjViOTkyMWVkOWFmODk2NTA2ODE1Yzc2ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNjEyMjg1NzQyNmY3YmRiYjgyNTk0ZDVjYTJlN2JkODQxNjZhMmFkNGVkNWU5MzU1MjAzMTNiZmQ5MjI3NjMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

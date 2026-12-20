@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:43ebed0541c792ffc465747b6f4aa4119256c2f0056913ad2659185c5830ecba",
+  "claims": [
+    {
+      "id": "claim_2f2ec6ccf1bd43299240f85d41385c27",
+      "statement": "ddf-pipeline reduces LOFAR observations to calibrated images by driving DDFacet and killMS through the LoTSS direction-dependent self-calibration loop, with scripts/pipeline.py as the main driver and scripts/pipeline_noWriteCol.py as the column-free streaming variant.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L3-L6",
+          "version": "repo-lines-v1:sha256:f649376895bb9e4362c78f91e7ce9cf1bed13b70d69b1edcaa639fe5688c4e26:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQxZWRjYjFkZWIwNzVlNTVmMDZhYjAzN2E2OGFjZWE4MjhlYzAyYWUzZWQ5MTdhM2ZjZjhhNGQ4MDE1YThlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODgyYTk2NjRjZGFiMGIxZGUzYjNiMjQzOTIyZWMwZGU4NDRhYjk4NGQ0ZGNiNzRkZWFlNGJjZDk3YjRjZjcyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTY1YjlkYTQ3NmJkNWZjZDA0YzNmMjI3MGQ3NTU5NTM4MDhiMWU0MWNjYmRiMmI5NzliOWE0NDZhN2M0YzdhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTMxNWMyNTljMDA3ZjJiYjI5Mjk5MDZjMDRmNGQ1YjhlMTE2MjA5OThhMGJkNWY3MmFmN2FmZjgxZTg5ODk2NiJ9"
+        },
+        {
+          "resource": "repo://docs/README.md#L5-L18",
+          "version": "repo-lines-v1:sha256:50e7d59ec8adc49f07f47309f5605891011b9ca610ee70c8c3215bd37716f115:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhODg4YTNmNDYwZTYwY2U5N2JjYzc3YmQzODI2OWE5OTA4YzM5ZjcxNjkwNjc2MzlhZDVhODg4ZTBkODAxODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZWE3NGM2YTAzZDhhOWQxY2FiMWFmMGZkNDZkMzg1NzM2N2NmZWJhMDAxZDY5MTUzNzdhZjE4YjcyYTBjMzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhNGQ5ZjQyOGQ5ZGVkMDUyOTY3MjE5NDk1OTYxMTNhZjZkNjMxYjBmM2I3YzVkOTM4MWFkYWJjOGE5NWQ4MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NDlhZTYwZjFhNTkxMTNlNWJiMGVhMmVlYjg0MjllODUzNzU5ZWI5YmE3NjIzZjA4YmJhYWY2ODg2ZGFlZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_478dcff2303943c88ae601dcef9c7af9",
+      "statement": "The repository is packaged as ddf-pipeline 0.1.0, declares DDFacet and killMS as dependencies, and resolves both from sibling paths ../DDFacet and ../killMS in local uv development.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L5-L19",
+          "version": "repo-lines-v1:sha256:10d50b654cd5987786cc36542c90c2afef9a12068fee4d0339762f24e59428e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmE4MWMzODM2ZWRlZjJkMGJhMTFkMjM1M2ZiNmRhYmM3NzcxNTBhN2NhODNlYTBkOWU5YTcwMzEzZmVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NzdmZTMzNzI5YjljY2U2NWMzOGY5ZGFkODE4YjhkMDY5Y2Y3Yzk3NzE3YWI2MzlhOWYzMDZiMzNiNTBkMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxNDE3MTUxYmI3NGY5MDlmYjhkYWFkNzcwODYyMmIwMGI4YWUxMDVhMDAxYjkwOTBiMTNkZDM5YzhhY2Q2NTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0MWNiZGQwN2U1NDVjNTIyNjZlMjQzMzcyYmMzODRmMDdiMDU0OWZmMzA4NjIxYWU3ZGZmYzliOWY4MTMyNDgifQ"
+        },
+        {
+          "resource": "repo://pyproject.toml#L97-L101",
+          "version": "repo-lines-v1:sha256:1d0d813a4858f9092525712ab3024ab2188294c41fc8a0616ca586932929c955:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZlZjAyYjBhNGFiNjg1M2FlNmIyYTI1YjNiMzU4ZmU1ODM3OTk3YjM0ZWU0MWY5MjI3Njc5YWExYzkwMWM4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZjOWYwOTQ1MTA2MDZlYzRmNTAyMmQwNzNlZjViMjMyZDgzYjJkZjJiZTJjMTE4NDQxMTBiOTIzYzFhNTQ2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDMzYjVjNDdmNTUxZTZmMjU3NDg5NDRiYzk3NjhjOGRmYjAyNjc4ZDE0N2JjY2Q3YWMzNmMxNDU2Yzk0MjZjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTllYzlmYTZlOGNlOWIzYjliZjE1MmJhMDg5OTJiNDczNzU0YWUyMDQ3N2NjODhmOTk2N2E3ZjhmYjU5NmNkYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6cd812533756485997bb80a7ff96aeb0",
+      "statement": "scripts/pipeline.py obtains MPI rank/size from DDFacet.Other.MPIManager (with mpi4py) and falls back to rank 0, size 0 when that import fails; MPI is enabled only when MPI_SIZE > 1.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline.py#L30-L45",
+          "version": "repo-lines-v1:sha256:d0b0ea772e26dc04ae0266358a5733dcc8873127af2205d959a2c5344d6b2681:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYzVhZWI1YmMwNjg0MDRhYTVmNGI1NTAxNzQ0YzMxYmUyMmQ4NWY2NTQ4ZGFmMGJiNzVlNjkxMDgzMjJjNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NTU4ZjRhN2FlM2EyYzQ1YTU0MzM5M2M5NjJkMWFiY2JmNTU0M2Y1NzVmNTc0NDY2MDZmYjg2ZmZjZTY1MGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZDE2NGExY2RlMDc1MmY2ZDIxODdjM2M3MGRlOTdhNmMyYWVkMjAyZjU4ZjIzNjBmMzZlZjQ0NzAxOGU5MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYmEwMmE4YjJhN2YzYzYzMmYyYTkzNTVhODkwNjM2ZjQ5Njk0NDMzOTg2ZWExODViZTdlZDE5ZWYyZDdiZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e98278aafd794fb880e1e281fede02ab",
+      "statement": "Import resolution in scripts/pipeline.py is switched by DDF_LOCAL_DEV: the default branch imports bare modules from the development path, while DDF_LOCAL_DEV=1 imports package-style utils.*, scripts.* and others.*; the project declares dev-mode directories for editable installs.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L94-L95",
+          "version": "repo-lines-v1:sha256:771b4dbc358fceae073cfe54899001b8d03c9d69f08a2f37f2e19526d5d385a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjE2MDcyYmEwZmU0OTUxNTkxNWE4NTNlNjRlODg5YjQ1MzczOTM2M2VlNDQ4YjM0Mzk3ZTE2YzliN2Y2MjYyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY0MTgzY2IwYTg5MzQ0OTkwMGIyNTBkNmViZDJjNTBjZjQ4NTJiYjQ0ODRiZTYxNGI0YmI4ZDAzOTZhNWMwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2YxZDIxMjA2N2Q3NDA0YWQ2Y2EzMGI5MDNjZDM3Nzc1ZTc0YjAwYjJhNDkzZDFjZDk4MjEzM2E1ODk2ZjM2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTA5NGIzYTBiMTY1ODAwNzE4ZWU4NTEwM2JhZGFlZTA3OTc5ZmU0ZmFmODdmYTI1OTEyZTkzZjVmZDgyYjViOSJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L60-L62",
+          "version": "repo-lines-v1:sha256:c4c09c0230f86900549dfa15f3fcb530a62e148ebddd4d92706aefb8a913c134:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ1YmY1MjUyMTc5OWZiOGMwMWQ3MTlhM2VhMWYyYWM4N2FhYzA2ZjM5NGI1M2FiOWI1NDA5ZGUxNzMxNzE2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM2MmQ4NWYyMWY0MTdiODMxMTBhZDRmZjRhZjYzMGU3ODY5Njc5MDZlZmIxZTc0YWI5NzViOGFkN2NiOGZhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFlY2M1ZTVmYmMxNDY0OWMzNjY2NzM4MzUwOTY3YjIwOWRiM2IyYjllMjkwNTdiMzNkMjFiYTEzNzY4NzRlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2IwMGI4YTNlMDg3Y2U3NmQyOWU2N2NiZTU5ZTE0YjA3NDEyN2VhMjU4MjQ2YmFjNjA3NjcwNmQzZmY0MTkwZSJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L75-L119",
+          "version": "repo-lines-v1:sha256:b3c8fe85a6773012b109d56a9e1eeb9dad4e236784cf9dde2e804e125c76390b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNzg5NjkzNjQyY2YyNGI0ZjAxZjYyNzgxMDI4YWVhMGRmMzJkNzMwNWMyM2RkZWEwOGVhM2JhOTk3ZjFmMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNTAyZjExNjE0OWUzM2I0NDcwMDY1MjQ4N2YyMTMzMWEzNWU3ODFhMmNhNWFkMmFlZDUyYjgxMzE1MjVmYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZjExMzRmZGNjNjRiZTlkY2IwOGE3MzcyNWY4OTBmOGY0OGRhMmQ0NGZjZWFmODIxNDRlZDA2YzdiMGI3NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyZDJjMWY3N2EyNjA4M2M5YTY2ZTg1Y2U1NjU4NDA0NTY4YzFhMjk3YjEwY2VlNGY2Yjg4NTM0MjYxNzk5YTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a437accdbf394136ad2745ff0040571c",
+      "statement": "The console script pipeline.py maps to scripts.pipeline:driver, whose driver function parses CLI options on rank 0 (and broadcasts the option namespace to other MPI ranks) before calling main(o).",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L63-L63",
+          "version": "repo-lines-v1:sha256:faaa133fce788dd625401e03e6729ab8da5be89925dec2a1d7df41e05fefb3c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFhYTEzM2ZjZTc4OGRkNjI1NDAxZTAzZTY3MjlhYjhkYTViZTg5OTI1ZGVjMmExZDdkZjQxZTA1ZmVmYjNjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFhYTEzM2ZjZTc4OGRkNjI1NDAxZTAzZTY3MjlhYjhkYTViZTg5OTI1ZGVjMmExZDdkZjQxZTA1ZmVmYjNjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmViMmU5Y2M0ZmJlNWI1ZWEzNGJlMGE0MWNiMjhlZDI1MDVlZjZmMmZjOTczMTE3NzFjMjk2MDg2MjcwZDNlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTExMGU2ZjM1M2M2MTA3ZTU0NGQxMDJiOGNlMGNhOTIxYTY1NjBmNTkwMzBlZGJhMjU0MGIxZGJmOWJmZDBjMiJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L2645-L2672",
+          "version": "repo-lines-v1:sha256:5d1a476ae5929b266235761c1dd66b44e85904cb848f4ab3b1c3294b4609ea73:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNzI3YTA4ODg0ZmU5YmQ4MGQ1ZTNjYTFhMjhhNzM4OGRmZDI2ZWNiODVjOGQ5MGEwZTY3MzBmNDExZDQ1YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ZDgxODE2OGQ3ZGZjMmJmODIxY2NiYTlhNjFhMWI2ZWFmNmQ5NzMyNzY4Njg4MzNjNzI1OWZjMzUwZGQ5MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhNDIxNjJiMjExMzZjYzE5YjcyYTZlYzVmYTViZTdhNTdjNjM5OTRmN2IzYjIwMjY2YzcxZmJhMTQyODg4YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwMDVjMWJlOGI4MjQ1YTM1MzY1ZGEyOGZmYzdjZmZmNWI0YzRjNGZkYTU4NGIyNDFjYjI3NTA1MzA4ZWZmYjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_325be224f525497fb9a80dece58cea4c",
+      "statement": "The repository separates pipeline drivers and tools in scripts/, shared helpers in utils/, installers in install/, SLURM launchers in slurm/, example parsets in examples/, tests in tests/, documentation in docs/, survey/database helpers in others/, and pointing/template data in misc/.",
+      "evidence": [
+        {
+          "resource": "repo://docs/reference/source-layout.md#L40-L49",
+          "version": "repo-lines-v1:sha256:c69c0945911b6e4c522cd4a6d1c000036783b8b3b78c95f86af1bf33470c5396:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNmQ4NDQ0YmZmZGU5YTg5NjgzMThhNjA1NGIyNmU3ZmM5NTMxMzBiZDNkYmMwNmY5ZTMxN2QxZDQwOTE5MzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMTAzN2NlZTU5MzZlZDMyYTdkZGIyMGMwNzg5OTUzNzc4NTdhMWNkNWFhMTY5ZDM4ZTM0MWFhMzU0MmM0ODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwZTM1ODI1MTk4MmEzYzRmMjFmODNiOTgzYzQyNWEwZmUxY2FlZmFlNmUyNWY5YjU3ZDUxODJiZDQwMzY3ZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyNjQ5OTdjNTRmMTk1ZDQ1NGNhOTJhYWMyZTFhNTgwODYxMmNjYzZlYzZjNzQ3NGJkZjUyODk5NDYyMjdiYjgifQ"
+        },
+        {
+          "resource": "repo://docs/reference/source-layout.md#L72-L90",
+          "version": "repo-lines-v1:sha256:f3b5e76886fe9ef005e06647d7be38f9f3fe3f8e5a361af78bf827e4546f944e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZGIxZjJiNjQ2YWM4YjAzYmE2NTQzZWVhNjA1MGQ0N2Y1NTViYjNhNDU1YWNiYmYwOGUxZmQyOTlhNjk5MzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZmMyMjIyMjkyYzFhNGRhNWM1NGM5NGZiZjc3MzUyNDJlNDY2ZWZhOTExZDkzN2FiMmFmODU3MDAxODYwMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiMGI4MGNlZTE3Y2Q4MzkzMWI4MzFkZjAwOWZjMTc5NWZiZDRmOTRmYzI2OWM5ZDZjOWIxZDVhMGVlOTQzYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMWU4ZjdmYmUxZjlmMzQ5MmY0ZGVhZjJjNGY4ZGI1NzNkYjliNjc0ZTQ3ODE4ZGUyMGI3ZTIxM2I1Nzg1ZGEifQ"
+        },
+        {
+          "resource": "repo://docs/reference/source-layout.md#L9-L28",
+          "version": "repo-lines-v1:sha256:8a9a9ff4f016e8493aa16f250219d5c0185d96e76f4e005c49422c2c48a12f49:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YjI4NmVkOGMwNDdkMmI3OGRjYzk0MmNkOWY0OWZkMGFhY2IxMDVjMjEwYzNhNjUyZmJhNDY2MGRmOGY4ZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZTlkMzcyMGI4YTk3ZjkyMTFhMWRjMWQ0NzQyNWM4NTc0MzJmM2UzZmFkMjExMzk2Y2YwYjNiYmZlMGQ4NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjN2UwY2E5MDMzYjlhYzQ1ZjEyZjc3NTk2NjQyODgxNWNiNGZjMDBjMWU2MTNjNGQ4ZWVkOWI4MmJjZmVmZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmYjYxODBhMzhlODY3MmVkYWQ3OWFjZmQ5YjZlZTk4NzQ3ZTc3ZTYwYmY5OGQwMDhmOTVlNGYzZWM5NGIyNmEifQ"
+        },
+        {
+          "resource": "repo://docs/reference/source-layout.md#L92-L103",
+          "version": "repo-lines-v1:sha256:818d7fcb5468f75ee6b590d3e6ef4c0ad93bd4ca41c18df6fc19e5950ced4127:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhOTA2NjVhZjY1NzliZmJhZTlkZGIyZGY0MzU0ODA3MDQ2ZDJjOGRhM2M4YmZjYTBmYTMzYzlhZDhjNjI0YTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNTZlOGMyNDE1Yzg1ZjYyYmRjYTEwZDlkZTliNzZjMjdmYjE3MzJjZjdkZmIwOWQyY2NmMmE4ZmZhY2FhZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjOTVjN2MxZTk0NWI3ZTExYWExYjc2MzYwZTU3YjdhNTJiMGJmMjgyNGVhY2VjOTlhNzMxMGRjY2VjZWU0NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0MmUwMTE5NDYwZWRlMzM1NGExNmI4ODg4YjQ3MDVjMGZkNzkxOWEwMTYxYzdlNGYzOGE3ZjBmOGFiNmM0MzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2af97675f6b43738c937e8d506dcbd7",
+      "statement": "scripts/pipeline_noWriteCol.py is a separate streaming driver that keeps the same MPI rank detection pattern and defines KMS_LUCKY_WEIGHTS_NAME as IMAGING_WEIGHT.zarr rather than writing standard columns.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L28-L43",
+          "version": "repo-lines-v1:sha256:7b1ef0880505ecc4188f272801ca6f40a217a758e967a42c3fc604a48e39d518:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYzVhZWI1YmMwNjg0MDRhYTVmNGI1NTAxNzQ0YzMxYmUyMmQ4NWY2NTQ4ZGFmMGJiNzVlNjkxMDgzMjJjNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NTU4ZjRhN2FlM2EyYzQ1YTU0MzM5M2M5NjJkMWFiY2JmNTU0M2Y1NzVmNTc0NDY2MDZmYjg2ZmZjZTY1MGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZDE2NGExY2RlMDc1MmY2ZDIxODdjM2M3MGRlOTdhNmMyYWVkMjAyZjU4ZjIzNjBmMzZlZjQ0NzAxOGU5MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYmEwMmE4YjJhN2YzYzYzMmYyYTkzNTVhODkwNjM2ZjQ5Njk0NDMzOTg2ZWExODViZTdlZDE5ZWYyZDdiZWUifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L68-L69",
+          "version": "repo-lines-v1:sha256:8c2f940d15e92929e3bab6a6671ef775ee7c306142fc726e4d7784bdc99b5a3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VjZjZlNzEzMTlmZjhjYjQ3Y2M3ZTUyMzg5ZDUyYjMxMDZhZWRmOWFiZTM5ODZmZGVhZGJlZDY0NDM4NTllMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVjMTZiMWIwZDMwZTE3MzZiMjQ0ZGM0YWJjNGIzNGQ5ODQ3NTU3YjA1YTBkZWY2ZGYwYTIwZDhjZDY1MDcwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2U0YTBkOWVmYzFjOWU3MDE1ZDQ3YTFkMjE0NmEyYWQwNWIzZGI1NmNjMDk3MTE5MmU4OGU4NGYzNDliOWM5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODlhZGY5YTYyNzBlODA0ZjM0MmY3OTdjZTBlMjczZmIyMWQ2YjUzMmIwZjUwZjA0MTBhMTMwYmIxMzAyNjYxMyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

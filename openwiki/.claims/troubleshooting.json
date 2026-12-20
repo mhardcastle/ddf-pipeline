@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e7960d59493ae00611898ff4d93ad6d47d4659c5d3efc5c3259fd35eb7b195c9",
+  "claims": [
+    {
+      "id": "claim_4b8cd4b1a8dc419eabd4ff9bbae3b9ce",
+      "statement": "Diagnosis starts from console markers (FAILED to run, NotImplementedError, Successfully ran, Configuration error), then the matching logs/ file per program; logs start with the command and normally end with a return-value line, and missing last lines mean running, killed or hanging. Logs should be copied before restart because rerun steps overwrite them.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/troubleshooting.md#L17-L51",
+          "version": "repo-lines-v1:sha256:692151ae228b2ddb18cbcde38aaa964a9b900d5415c6e7ccf3a8b3fba0726d91:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkMDY1ZWJjZjQ0ODlkODdiMWEwZTU4ZGI1MWIzN2Q0MTMyNTViNjljZGRmNzk4NTJiZGMyZWI5MjU4MDIwOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MWMwNDVmMTY3YTA2ZWFmNTUxMzMxNDIxMmQ2ZTRlNTAyZjVlZTRlYWUxNzQ5NjlkNDJiNzJkNmRjN2JlNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyNGQ1MDg2NzdkZTJjZTc4YmZjOTY5YjUxNzIyNjM4ZmZhMzZlZGYyNjE4YWNhMGIwODU1YzI1MWJkN2RmNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5MTdhNmQ3Y2Y1MTAyMDIzYTc0ZmE3NGIxZDU5YmNhYTkyYjVhMjJlYzMxNWFmZGY1OTE2NmFjNzllN2ZhMzQifQ"
+        },
+        {
+          "resource": "repo://docs/reference/logs.md#L57-L93",
+          "version": "repo-lines-v1:sha256:4bea2c37a0aa9b99ec87f7be31cd7f3c2b91a3f3872b3f1a8c4ec80c71e2e5f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NjlhZTA2ZDU3ODJhMTU5YzFmODExODE5MzAwYWZmNmNhNzJjZGNlOTZkMDY1NWM1M2FiOWQ2NzdiOTE4ZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxOWViNzgwOGI5NjNkZWM3YzI5MGVmYzI4MGRkNGVmYjk2ODlmNWU2YzJiZTgyNzE2NzE3YWRkNjZjYTlmOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3ZTFiMjdmODc1MGY3YjBiZDUzNTVjNjgyZGQ3M2E1ODUwMGNiYTQ0NTBlMzMwOGY0NTZmZjhlY2IyNDZkMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5NGMwMTYzZWJjNWE0NzJmNDI3OWY2MjJiOGRkZmFlY2Q2ODZjZDBlOWFmYmYwMTVlNDVhNjY5MGY2NGE2ZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7710db3612324001970c8a9cc78d3c81",
+      "statement": "Immediate startup failures map to MS-list validation, missing/inconsistent lists or tables, wrong colname, missing catalogues or DDF_PIPELINE_CATALOGS, NotImplementedError options, and unsupported macOS cpu_affinity; NCPU_killms < 4 causes NameError stop in the first DI kMS.py solve.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/driving-ddfacet-and-killms.md#L144-L146",
+          "version": "repo-lines-v1:sha256:c9cb5d8eea6b702440cb47c01fb2753fdce1bbce3e8f3897e3967b4e49a643be:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc0YTQ1MmYyMTI4ZmQzYTU4NDMyNDhhMmQxNjhhOTFmYWY3NTdkMDJjM2ZmOTYwZTNiNzZkNjI5YjA5YWMwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU3ODMxMjA1ZGRlMzQzZTVkZWM3YzNkY2JiYzEwM2NkOGM4OGFlYTRhYmU2MjhkYTA2NDNlYzAyNzAyNDYwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGFjY2FhYmUwMzQ3YzQ3NzE0NjI2YTA1ZTI1MDA5OTc0Y2QyOTE1NzdjNDc3OWRjOTMxMDAwNmIyMDJiZGJkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTRmNzZiODQ3YjYxMDUwMzk5ZWFiNTM5NjgwYjY0NTY2YjE1NDYzZjBlMmYyM2NjYTEyMGU4ZDgzYzRhYzI5YyJ9"
+        },
+        {
+          "resource": "repo://docs/how-to/troubleshooting.md#L65-L86",
+          "version": "repo-lines-v1:sha256:2a36c37f134a22acd45ba831974cd231b605c12b6cdea959b8b21a574edee8aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYjAyYzQ0NDhhOTgxODUwZDE5NWY3ZDcxMDJkYzMxNTMxMGNmOTJkMGZiYzgzZWJlMGNhZTcwMmE5N2IxYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NjAxNzUyMTE3NTU1Nzg0ZDI2Zjc4NzZjNzZkZjJmMjI1ZjI3ZDA0NzBmOGRlOGVmZDBjMTVlM2ExODJlYTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkNGQ1NjEyNjQzNjM0ODhhOTBjMTY5ZjhkZWY4ZTdlZGM0ZDFkZmViZjg2YTFiNDBhMDU3ZmEzYjMxYTY1NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1NDc1MjBhZDY0ZWI4ZDMxYjc4MDNkZDQyNTQzM2NkOTlhMDg2MTRkNjYwM2M2MGM5MjljNDFkZGI3M2NkZGQifQ"
+        },
+        {
+          "resource": "repo://utils/startup_checks.py#L26-L61",
+          "version": "repo-lines-v1:sha256:7e0943ebc37fc035340daca32d3aea8009135754e2e3e175dc3270f3b29ddbcd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZjUxOTA2MzU1MjE3Y2Q1MmM4ZmZiNTY0NmJhNGE1MDY3OTU4NGRmNDY4YTljMjMxNjFhOGMxNmJiZjY3MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjZWVkMGNiN2Q0MTViMzMxNjM4MWNlZmZkZTljNDVkYmU0NDliNDU4NmExYWE3YjIxYWMyZWMyYmIxMjYzZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_02920c191ed54555958ccb09c0e5405c",
+      "statement": "Early science failures include an empty external mask (fix with catalogue/mask or force_disable_extmask), KeyError Comp caused by a zero colname column or no sources crossing thresholds[0], too few clustering sources/QhullError fixed by lowering ndir/threshold and deleting catalogues or cluster file, and MergeSols failures from one MS or non-regular frequency grids.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/catalogues.md#L59-L76",
+          "version": "repo-lines-v1:sha256:a34cd348fbeaeffad7176c1ee254fc66abc7e4b88381ecabb08ade5c2452f9b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2YmVhMjQwMjNhYWYwYzAyMGU1OTFlMTA1YzNjNWZkYzU3NjNhNTM0ZDYyZmRmOTRjZTlmZTRkNjQ1NWEzMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNDVhNDRkNTQ3NmNmN2RiMTE5NDFkMmJmYTI5Nzg3MWEyOTEwMWNmNTc4MmI0ODQ1ZDNkODliMGZmZTgwYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4MTM3MjEwNWI1YzcxYjJkY2VlNTU3ZjM2MjNjOTg5Y2RiOWUzOGJiNmFmMjUyOTBhNzZhMWFiYmYxYjRjZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjZmM5ZDkzZDYzNzJjYTUzMzg3ODkxMjU2YWZhMWI2NWIwY2YyMGRhNjVlMDMzZmQzNDA3MmM1MDE0ZWMyMWQifQ"
+        },
+        {
+          "resource": "repo://docs/how-to/troubleshooting.md#L88-L129",
+          "version": "repo-lines-v1:sha256:83c57653f3e482742811e1cab074c17b198a6a7704eedf62df04717b45902ac7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkOWMwNmE1MTczMzlhOTIwOGZjM2Q0ZjcxNzViNTNlNjM3OGM1NjBiNmFhYWExZjQwNmZiZjk2NWM2ZmU1NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYzVkZGNmZGM1NjNkNjMyNGYyMTRhZDZjZTQ4NDM5Y2NkNWI5MTFjNjM4MDBjZGEyZjg1MjNiMmYyNjk3M2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMTkzYzI0NTIwYmVlMGViYzExOTBmZmExNmQ5NWE3MzY5NTI3Nzc2ODBhMTMzZWZhNjMzZDg1ZjU5NmQwNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5NTE1YTQ1NGM1NTk5NDUwNGQ0Y2Q2YTljMTdkYWZmNTY4M2M4MTc2NTg2MWI5MTViYjBlMTk3NjY4MDBhZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ffcac58e4b40482fb2c831a933c0736a",
+      "statement": "SIGBUS/status >128 indicates exhausted /dev/shm or quota, status 137 is OOM/job limit, and FileNotFoundError under /dev/shm during concurrent runs follows CleanSHM.py removing all of the user's DDFacet/killMS shared memory on the machine.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/hardware-and-memory.md#L74-L108",
+          "version": "repo-lines-v1:sha256:2fd0634f87f8deec91f31762f6ef61f9466773e7c44af229bb9faeb3124da093:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NThmMDM5YmQ1ZDNjMmFhYjk2MTdmOTIwZTdkMzM5NzlmNzdiNGMxMDFiYmY3YWVkZGExNTZmYmJkMjMzZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NTA5Mzg1YmQ0OWE5ZGZlYTA4YTlhMjQ0NGEzNDBmZjBkY2JiYjc3MmJkOTQ1OWJhZTk5NjAxYzIyNGU1NWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NTIwMzJjNWFlN2M4NDMwNTA5MTZmZjczNWU4YTQ5MDFkY2U4NWVlNDBmMTAzMzJmZGZmMDllYWU4NzgyZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwOTNiNTU5MDE2OWU3YzcxNjJjODk4YmRjNWVlMzU4YWEzYmE4OTJjYTIwY2E4ZGMwZjM3YmZkN2EzNTFjMDgifQ"
+        },
+        {
+          "resource": "repo://docs/how-to/troubleshooting.md#L141-L155",
+          "version": "repo-lines-v1:sha256:865a1be126167d70bde23436b071f49d209221b4fec66087f13c389a5dc4a7d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4OGJmZTE5NzYyMzQ3YjMwMzU2ZGNiMjc5ODg4YTI5NjI3YmIxODgxOTc3MjlhMDEzZjAzNjkyNTZhMjRlZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYThmNmY3ZmIwZDRiOWMyMjk2MWM4ZTBjYzA1ZjM4NWZjNmJiNDA0YzBhZDRjYTMxZWNhMTljZmUxMzRkMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ODE3YWU2NTliNTg5ZTUwM2U1Yzk5MmFjYTkwMzNjNDAyY2JjZjMzOWEyNDY5OThlNWQxZGVmOThiMTkzODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlZDJjM2JkNzIxNTIzMWJjMjljMzg3YzdiZWJmZWZmZjA2MWEyMmI1MTE0MjI1NjM5OGYwMzQ1ZDU3ZTE4ODMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9c0b24786364bac81af940528bba2f5",
+      "statement": "pipeline.py has no step timeouts; known hangs are get_rms_map3 with rmsfacet=True or mosaic noise tools, an idle kMS.py after worker failure (search logs for 'exception raised', kill processes, CleanSHM, delete solution), and DDF.py waiting at Deconvolve small islands after a worker was killed.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/troubleshooting.md#L157-L200",
+          "version": "repo-lines-v1:sha256:7333cbb9169408e0f5936cf002c708ed4bf7e513988312b33b2742c7a1841e1f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4MTU3NmU3YWQzZjkxMDczNGRmM2M5MGNmNWIxMTRkMmYwZWU3OWM3ZWYyNGQ5ZjZlY2U3OTA3MGEzMGFjODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4ZTcxYWJlYzA4YzYzNDhlZTIxMDlkM2M2N2EyMzY2OWUwNjU5ZjFlZGM4YzdiZGVjN2UxOTY2NmM1NTQ5OTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ODVlMzQ5Y2Q1NzYxNzgwMDRkOTQzZTY1NDdhMjAwN2U1YjliNTY1YzM4YjY5MmY0YWUwNmE1MWZiNGRiODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyOTRiZWJjNDllZWUyNDhhMmQxZGM2NTUyYTQ1OWRmMGRmMjkyNDFlZGU0ZGE1MTg1NjA0ZjFlOGQyNjBmMmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ea2b0e7064e45219bbeaa099b386f37",
+      "statement": "Misleading results include zero beam with BeamModel=LOFAR on non-LOFAR data (use None/EveryBeam), empty first images from a zero colname column, missing MS/odd images after a kill requiring restart repair, and noise not falling because the pipeline runs a fixed sequence and reports success.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/troubleshooting.md#L202-L212",
+          "version": "repo-lines-v1:sha256:4883ccd771f4b7eb6cd702078871888da7658634f7f0f4168ed5fe07a2041d76:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YTA2YzlkNTQ2MmNlNzQzZTUzY2NiZjk0NTNhODk1OGExYmE1NzZlMWI5NGI5ZDRlNzBlOGUwODQyZjhiM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkNmM0ODc0MWQ3OTNmMzMxMDE5NDgwMzA0MjQ0NTdmN2QwMDBiNGI2NDg0YjAzYTAxMWZiYjAwYjQ4NDI1YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3M2U2ZWI5Nzc2ZDk1ZjkzMmZlZWU4NDNhYjRjYTIxM2YwYTZmNDI5YmJjZGU0YTA4YTAwZGEwMTFjNzQ2MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkOWVhNWM4MmJhNjBjZGI2OTIzZjA1YTc2ZWJlOWQxYjhiZmQ5ZTM3NDk1ZGNkNmI1MGFlZTZjYTljNDFmMzQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b2db1bb54804a409d6324100d7af716",
+      "statement": "Misspelt parset options and unknown exitafter values are ignored, malformed command-line options print Cannot parse option and continue, and dryrun=True is not side-effect-free (it adds columns and leaves an empty restored image); use exitafter=initial on a copy instead.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/troubleshooting.md#L214-L224",
+          "version": "repo-lines-v1:sha256:4697ffc42d37cb2b329b18fdb9a41474f8a0750550bf96d34c0a7d22fbf6f4eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMWI0Mzc1MWI2MDhlMDY1N2NiNWIzYTQ2MjcwNTFmNDkwZTM0NDBiZDc2YTI1ZGQwZGM1OGM0YTQwMTdkYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYTg3MWJiMTYzNDBlNGI4ZTE3ZDZkN2U3YWFlMGZjNTIyOTI2OGQxZWYwZmRhNDI0NTVhNDU1ODA2YzhjMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NGM1ODAzMDQxZTg0YzFkNzA1MzQzODllNzI5NTQwY2NmOTZhMDBlMzI3MTYxNWE3ZDFiYzViOGQ4ZjM5NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlMGVjYWUzODc0OGM2NWU0M2I5NDAyYjg1NmRkZjRkMTViODY2MDZjN2EwNTc0YTZlZjRkZWE5Mjc1YTQ2NGUifQ"
+        },
+        {
+          "resource": "repo://docs/reference/options.md#L31-L56",
+          "version": "repo-lines-v1:sha256:f4731ca8a4a0ebfd12e4f1b1024548ce751d58a3c7a4ef8f1a5c81a97fb4c6c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNjM4NDE1MTg1YTIzODEzYmQyZGU0YTY1MzA0NWJkOTcyZDEwYWMxNTM2NjYxY2Y3MmNlOGZiMWQ0ZjhmZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MDA0NjllMTk5Mjc3NDljMDQ3NmM2NmQzYjNjYjNkZmY4NGMzNDYyNWNmNWE1M2E3OGZiNDE2MTEwMDNlZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYWIxMGNlNmNkN2ZhYmM0ZjYyYWQyZTkzMDBhMGM2OGJmMTI0MjZkODI4NjJiMmRkN2U3ZjlkMDYwMzVhYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5MjdjZDE4OWFmNTEwOWQ1N2VkMTdhMzY4NTM2MGE2YWJhMGRiZTBjYTE5ODRmOTFhMGJmMzcxMzg0NzNjN2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1640ddd854641abb2f7d58e36bd700a",
+      "statement": "Harmless messages include missing git/version unknown, SyntaxWarning from options.py, DDFacet bytes-like warning, serial mpi4py size=1 notice, and debug lines/option dumps/killMS keywords.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/troubleshooting.md#L53-L63",
+          "version": "repo-lines-v1:sha256:0f9678983e9c64fd384e82599c2d8b07d64fd493fbb2e3181f9514fed097f605:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMGMwNjBjMzdkYWY3MzZmOGRhODllN2JhODBlNjI5YjJhNzAzN2RjYWU2M2YxZjhlZDA5MTZmMGExNmMxYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyY2M1ZTkwODViMDVjMmMyMzRlNWE2ZWJmNTc2YmE1MDFhMzQ1NTFhZWM1ZGM2M2EyYmYyNDBhMmE4NTYwMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmODY1ZWJmM2U1YmU2YjA2YjU1MTBlZmUzNDU2YzQ4ODgxNGFlYTQ1MmQ5YTBhOWEzNWZlMTc3NDAyZDUwNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhM2YxZDBlODU5YzUwYWNmMzNmODA1ZTY0MmZlNzYwZjBjZTVhM2ViNmM4NGU3YmIwODUyMTFiYTRiMjdmZWUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

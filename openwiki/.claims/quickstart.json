@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cb2bd2a7bd91626eaba5af3b27d65c3b319fc53955644899fc5b50164763d78a",
+  "claims": [
+    {
+      "id": "claim_7752ed55867d4d70a1b0c7842afe0ccf",
+      "statement": "ddf-pipeline reduces LOFAR observations to calibrated images by driving DDFacet imaging/deconvolution and killMS calibration through the LoTSS self-calibration loop, with scripts/pipeline.py as the main driver and installers, SLURM launchers, quality tools and science scripts around it.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L11",
+          "version": "repo-lines-v1:sha256:77c8cf4ef5d1615b12e081a176ce198f3e9993b9dd55077a12ac85c8641fc7b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyODBjNWFkMTU5ZmU5MWNkZjcyYTU4YmUxNGVjMjE1NjA2ZGRlNjc0ZWI3MTUzMTZkNWE0MmYzZWRhY2M0NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMDQxMTZkNTNkODQxODhiZDNmNjkyMGViNGM0NTlmODNlYWQyMmVjMWI0MzM5ZjEyMTI0ZDkyMjllZjYzOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0MGY2NzYwZGYyYzYyYmZiZmZmZTQ1Y2NkM2E4NmQ2ZDQ3MGIwZmFkYzE0NzAwNWU1ZDNhMzc3MDM3NTIyMTgifQ"
+        },
+        {
+          "resource": "repo://docs/README.md#L5-L18",
+          "version": "repo-lines-v1:sha256:50e7d59ec8adc49f07f47309f5605891011b9ca610ee70c8c3215bd37716f115:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhODg4YTNmNDYwZTYwY2U5N2JjYzc3YmQzODI2OWE5OTA4YzM5ZjcxNjkwNjc2MzlhZDVhODg4ZTBkODAxODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZWE3NGM2YTAzZDhhOWQxY2FiMWFmMGZkNDZkMzg1NzM2N2NmZWJhMDAxZDY5MTUzNzdhZjE4YjcyYTBjMzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhNGQ5ZjQyOGQ5ZGVkMDUyOTY3MjE5NDk1OTYxMTNhZjZkNjMxYjBmM2I3YzVkOTM4MWFkYWJjOGE5NWQ4MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NDlhZTYwZjFhNTkxMTNlNWJiMGVhMmVlYjg0MjllODUzNzU5ZWI5YmE3NjIzZjA4YmJhYWY2ODg2ZGFlZWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa87e25f0eb64f46b5ccae83877d90a6",
+      "statement": "Developer activation and validation use source init_dev_venv.sh, python -m pytest -q, python -m compileall -q utils scripts, and pipeline.py prints all options and exits 1; Adastra/Jean Zay installers, launchers, dataset installers and example LoTSS configuration are documented in README quick start and install/machine docs.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L13-L30",
+          "version": "repo-lines-v1:sha256:490898b26c2ab1e0a4df1af6335828554e1b1d8f5a8e0029b5dd5f327f96814c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZGU2YjYwYTAwMDMxMjMxNzE1NGM3NDA0NjYxYTIxNDA2MzkwZjQ1YjRhYzU1MDE5ZDUzNWYyZDRjMmJkYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNjY1YTI5ZTQzMWM2MjgwNTQwZWZjOWNmMTU5YjA1ODJkNjlhYWYyODA4ZDExNTM5M2RkYWZlOTYzOGVhMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4NjRiZDdmZTMwOGZjYzIxNzFhOWY0ZTcwNzZkZDIwNDg4ZmY1MTlmMTE3Yzg0YTM5ZjIxNjE5YzBiOGU5MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NDZiNTFiODZhN2U4OGQwNmQ5ZGNmMDgwODlhY2I2YWE4NDQ2MDUwOGUyODg5YjM1N2JmMDQ2NTg3YjExYzIifQ"
+        },
+        {
+          "resource": "repo://docs/how-to/install.md#L8-L62",
+          "version": "repo-lines-v1:sha256:6bbf88491adfe7fb06f0d9063476b9ff15b7c26e485f67abc76ee35cdd0f4c1f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MjlmYmYyMDI5NzdkYTI0NzVmMjIyNDk1M2M4YjNiNDkxNThlMTAyYmNkNDRkZWE0ODNlNWUyNTdlMDYzNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYjczMzkxODc5MTRlMzUwZWUxMWZkMmE2YzQ0NDkwMTUyZDk1ZGNjMzhhZjhhNzE2MTY1OTQ2OGE0NzlhZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZmQwYmE3NWRlOWYyYjI3ZjZiY2VmODYwOTIzZGQxZmJjNzc5ZTI5YWVkOTQyNGI2NzIxYzQ1MDBkN2YyOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5NjAxZDM4MjJiZTNiM2FjZjE1ZTM0Yzk1ODJkOGNmYjJhZjYzODBiMTA2OTE3ZTNhZGZjMmEzNmI1MzVhMmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a08bda8995db481ea8e69d3b0b23c276",
+      "statement": "This branch lacks several LoTSS stages/options: bootstrap raises after first DD calibration, polcubes/spectral_restored raise after final image, do_wide/redofrom raise at start, msss_mode fails at first full-list image, offsets method fails after final image, and several code paths after main() return are never reached; defaults in utils/parset.py are not survey settings and should be taken from LoTSS parsets.",
+      "evidence": [
+        {
+          "resource": "repo://docs/README.md#L46-L66",
+          "version": "repo-lines-v1:sha256:965495a337b03544a312832bc20b89a2e54b253a42eeac18c1fe55a8092daec2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjN2M5NWY1NDdmMWYyZWY1OTEyMTdhNmI3MzdkMjRiYjA3ODBhYzA4MjY2M2QwMWM1NjE2OGQ0NjM2NWNlNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1MTU3ZDRlZTFhNGYxZDM5ZGE1YTBiYWVkNTAwNjVlZWYyN2EzMTVkZmM3YzMxMjY5NWNkZTJkYjdhMTY0NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkODdkYzM1ZjcxYmQwNTBjZGJhYzM5ZjViOGJjMzg0MDIzMmJkZWRhMWFmZjE3NDNkMDM2MDM4MGYzNTRhMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5MWI0NmQ5ZmZiOTM0NWExZjU4MGUwMTRjNjkyNDE1MmVhODczZmY3ODdjZDI5ODc0NmY0NDVhM2FkMDYxNTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_37233c9c4a0842a28bd0f069e6c4b668",
+      "statement": "Restart checks only whether output files exist and does not check completeness, options or dependencies, and MPI startup rejects lists with fewer MS entries than ranks to avoid collective deadlocks.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/mpi.md#L34-L45",
+          "version": "repo-lines-v1:sha256:e6213c18530c5308e553b0816b282c2f4541937e4dfffa2f2fc053dd8a3be6b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ODcxZWRkYjQyM2RmZDdmYmM5MmZlYTgxMTNjMTA3NGFjYjZiNTQ3NzllYjU2ODI0YWFkYWUzOWIxMGMwMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZmU5YzJiOWE4YzJkNmRiNzNhM2ZjYzQxYjBkOWM1NGJjNjZlYWU1ZTQ5OWFiZGNmMzYzNTE0MDhlNTZmMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NWRlNjk5M2NlMDI5ZDg2NDQ4NjYyMWZjOGNhYTI1MDE2NWFhMzc2MmY1N2NhOTM5MzU2MTM1ZDU2OTJlNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzNTVmNGNjNmI5NzFjNDMyYjMwMGRlNjBiMGEwYmM1MDQ0MjBlZmExNTk0MTM1YTA5NGQ5NGNmYjQ3OTA5YmUifQ"
+        },
+        {
+          "resource": "repo://docs/explanation/restart-logic.md#L11-L33",
+          "version": "repo-lines-v1:sha256:a64defb3f1386566c21dd93a1476137844538d8b46759f46bf38b8b4d73ae57f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1Y2VkYWZhNDFlYmQyNDU4YTE0ODk3NmIwODgyYTRiMDcxOWZiNGI4NTg5MmMwMGY4YzkwY2VkZjdiOWQzYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyOTM5N2JhMmFjODczMGQ5MTFmMjQyMDdhYmUyNGMxOTdlOThiOWNjMmExMGU2NGUxYTFhMDEyNGFmMTNiNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwZmM1YjA4MGIyNDJlN2EzMTgwZjg5Yzk2MTI0NTAyODMwZWRjZGNjYWZiMWE5ZTJiMGUzNDFhZTMxYTdmMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2NjhiMjgxNjBmNmZjNTRkZDUxOTZkYzM4YmI0MDU4NzIyNzJiNmUwN2VlOTAyMzU3NTc1NzY1YmYyNTk3OWQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

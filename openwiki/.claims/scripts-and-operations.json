@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:31ea18f9a2f808e56e27930509e06873ff5e642a52ead66f866e702c0aef22de",
+  "claims": [
+    {
+      "id": "claim_3e9ba60943fd48d2ab5d530dfe1a1c1c",
+      "statement": "Only ten scripts are installed as console commands via pyproject.toml (pipeline.py, make_mslists.py, remove_columns.py, bootstrap.py, apply-astrometric-shifts.py, analyse_logs.py, average.py, SplitInFreq.py, compress_all_ms.py, runwsclean.py); other scripts are files run by path or with scripts/ on PATH, and helpers require optional packages (requests, astropy_healpix, astroquery, lxml, radio_beam, reproject==0.14.1, photutils, losoto, aplpy, scikit-learn) and external programs (DP3, makesourcedb, wsclean, aoflagger, rclone, ada, fpack, wget, rsync, scp, ssh, qsub).",
+      "evidence": [
+        {
+          "resource": "repo://docs/reference/scripts.md#L10-L32",
+          "version": "repo-lines-v1:sha256:f92b5e0def2ca95bc48c1b72f0fa7a4ca49707f8359304b149f66ea064affa0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyNTQ1ZjFjMDJkMzVlYzA4YWE3YzM1M2NlMDYxNTMxYTVhMDA5ZmQ1OTYyOTFhNzAxMmVjYTY4M2ZhZGUyNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZjQ1MzgwMjc5MTJkZjRkNDA5M2Y1MTE4NmZkYzM2NTAwOGI2Y2QzMjdjNDRmZWIzMDg2YzQ3NWMwZTk3YmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxY2Y5NDNlMWQ4MTM4ZjEyMDI1N2M2NWJiMTQxMmY5YWFiNTY5NGNiOTUyOGE1MzA3ZmE3MjkxMGQwMTUxNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiZjRlN2E3ZjA5YTIwMTdiM2M3ZmFhNzEyYjI4OTlkNmE5YjUwODk1ZTEzZDc1MjY1MTJlYzU0ZTBmYzY2MmMifQ"
+        },
+        {
+          "resource": "repo://pyproject.toml#L47-L75",
+          "version": "repo-lines-v1:sha256:58c6992717a0f41a76aab5eee1a8d6a24235e98c2382257100d381ade2f65e14:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlYWI0ZWM2M2RlNTE3ZGE0Y2Q4ZTVjODMwN2ZiMmM3NzM3ZDM5MTkwYWI2OWYzMmE1ZTllZjgxZWE0NDE2ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxM2JmZTJkN2ZmOGU4NTZmNTEyMGQ2ZTNlOWFiNjMzNTE1Y2Q0ZGViMzQ5NDI5NmM4MDFhYzA2ZWMxODVhZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5YmU2NDQ2ZTFiZDVjYWU1OTk3MmEwMjg4OGEyYjc0ZTU2MzljNDE4NjMzMGI3YWM0MzY5Mzg5ODMyMzRhYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5NTI1NGQ5MWI2OWM2YmIzNWI1ZDZlMjQ3NjBlN2NlMWU0Zjg2OTgzNzk4YjFhN2I1MWFhYzUyMzg3YjJjZGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ef1a08e7f52463e94bc2be45ebe0027",
+      "statement": "Data preparation/maintenance utilities include make_mslists.py, remove_columns.py, average.py/SplitInFreq.py for DP3 averaging/splitting, download.py/download_field.py/unpack.py, add_phased_array.py and generate_ms_set_simms.py for simulation MSs, chunk_ms_time.py for time chunking, and repackage_dataset.sh for lock-free archives.",
+      "evidence": [
+        {
+          "resource": "repo://docs/reference/scripts.md#L221-L223",
+          "version": "repo-lines-v1:sha256:c39f5fe24c6e2adb02b25fdf95af8c8c16a5e2a71f44ab85350cbce6ed531938:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM3MTNkZWM1Nzg0OGQ4OTY1NTI4Zjc3MWE0Y2NlMTQyM2NhMzZkMmQ3ZmNkNWU5NTYwOTM0YjYzYzZiYWRlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTlkZWIzZTY4ODVmYjNjZGM2Y2Q5NmVhMGQ0N2QwZWUxZDVmMzdhZDU5YjVlNDE0OGE3YzNiZDViMWE5YTg5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2UzZDllOWVkYjFjMzhlNTUxYTkzZGVkMWU4M2VkZGMwOGFkNTU1YjNiYjc0OWVlZTkyN2MzMDIyMjM0YmZhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2Q0Y2U3M2IwMjg5Mzc4YmZiYjE3ZjI5NGM5YTM0NWE4OGQyNmY5YmQ2NGVlY2E1YWEwNjcxNDMwYWY2YzBjOCJ9"
+        },
+        {
+          "resource": "repo://docs/reference/scripts.md#L89-L140",
+          "version": "repo-lines-v1:sha256:f82bcd958dd2193e83d0b241658395ead9aa8642290bd1d5e53a54854b7d0219:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MDFjY2JhOWEzMGUzOWFmNzQxNTNkOWZiYmJhYjk2MWE5NjczNzMxMTk0NDY5ZGQ5OGI2ZDExY2EyZTI0NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllYTcwODM4N2Q1ODQ0MmI2OTBhNjg2OGYzZTI4MDY2YjViNzQ3N2RlZjg1YjE1MzE1NTM0NjNjOWUzMWFjYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4Yjk0NzhkNTM0NTBmNjJkNDA5NjIwODBlMTZlMjA5ZjhlYTdjOWZjMmQ5MDdhYTQ4NDcxZGM3MjQxZGQ2NzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkYTgwOWVkZDE4NGMyMmU3MzM3MzhlMzQwNmYyNjgwNzAzZWI1ZGQxZmUzMTAyMDMyM2EzNTlkNjVhZmZlNGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c56544a83c7d450e8f5bcae9690fa7ef",
+      "statement": "scripts/mosaic.py combines finished runs by reading each pointing's final .int.restored.fits and .app.restored.fits, computing beam weights and inverse-noise-squared weights, reprojecting to a common frame and writing mosaic.fits, mosaic-weights.fits and mosaic-header.pickle; it requires reproject==0.14.1 and radio-beam and supports noise, scale, low-resolution, convolution, save/load, read_noise and apply_shift options.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/mosaics.md#L5-L80",
+          "version": "repo-lines-v1:sha256:fdf3b996319f95a57f1460e80d27dd64876ee4cd84e90a4a3e85d1dabacc76c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0YTA1N2YzMWNhZDA5MmM0ODE5MDQwOGM3NzJmNmQyZWYwNzlkZDZmMzRmMTg1OGU3NGY4YTljYWQyZGJkNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MThhMmE5ZmQzZTJiMDBlMjU5ZjA0ZmQ0YjM5MzdhMzY3YjA2ZWUzYTZhZDNmZWY3YzYxYmM5YWNiY2Q2NDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmM2MzYTA3MDBhZGI1YWM2Y2MwYTY4NTliODlmNTE0ZmQwMzg0MWYyOThlODRlZjBkZjZiYjEwZjgzMmRhZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhNDY5NDk4YmMxNjg0NGFlZjE0YTA1ZTg0YTc2ZDE1NWU2NmU1ZmQ0NDVkZjZkZDNlNDM2M2RjOWQ2YjM3OWUifQ"
+        },
+        {
+          "resource": "repo://docs/how-to/mosaics.md#L92-L99",
+          "version": "repo-lines-v1:sha256:9f80d4551897c1e3794494810d58f5d92ed4cad1efb9acaf2b8f7f5fd04b4530:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzEyNzkyY2IyZjA3OWMzNjg0YmM4NzJkNjM1ODQxMjY0Mzc4MTg0MWFlZDRjZDE2OTJhOGRmYzMwYmJkNDQxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNjMTg2Y2RkYjc2NGJhMWI5ZTM4YmFiOTU0Yjc3ODdjNWUxYmE0ZGQ5ZWUxNjYzZGU2NTBiMzE3YWYxZTliMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA1ZTc2MGYxNzE3YmMyOTRiNWQ3ZWU3ZDMxNGYyMzFjYTEwMzM3MDA3M2I3MjgyNzMzMDMyZWRiNDQ3YWQ2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDkwNWIwZDFmZjM3N2Q5YmYwMDQ4ZTQ0M2FhYzNjYmZjZDMwYTFkMDRhMzE1NjBhY2E2ODE2MGM2MjMyZjUzNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d300d401ca64c35b3fd78db3d807965",
+      "statement": "Catalogue paths in tgss/catalogues expand $$ from DDF_PIPELINE_CATALOGS and are checked at startup even for disabled stages; without TGSS, setting tgss=None and force_disable_extmask=True avoids an empty external mask; bootstrap=True raises NotImplementedError and the offsets method route fails because facet-offset.txt is not written, though manual get_cat.py/offsets.py/apply-astrometric-shifts.py commands are documented.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/catalogues.md#L31-L147",
+          "version": "repo-lines-v1:sha256:2fdb4b94c4b492ae45bd61ff0ebd8521dddd27b01e7090cd12a987a4c0a64a72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzZjczMzdkMTlkZWQxNDgxOGViMzFjZmFmYjRiOWYxODQzZDMwMzFlOGYwYmJhZGRhMzJhNzZlYzM0ODRiMTU1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlZmNjNjU5NGI5Y2QzOTJkZTEzNWUwMzgzNzBmZWU5NjBmZWY2Y2I1YzJlZmQ2MTk5OGE0NGFkYWZiNjI1MjMyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNDVhNzk3Zjg5ZTFhNzRhZDFjYzViZTczNzBmMTdiY2Q1MDZkZmQyM2I5ZDAxNWZiNjZmYzI4MjY4YWQxYmYzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0OTA1YjBkMWZmMzc3ZDliZjAwNDhlNDQzYWFjM2NiZmNkMzBhMWQwNGEzMTU2MGFjYTY4MTYwYzYyMzJmNTM1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ce780f864df4fdab93938fdaf9d6f38",
+      "statement": "Target extraction needs DDFacet, killMS, DP3, WSClean, losoto, aplpy, LOFARBeam and lotss-hba-survey (db_utils); extraction.py selects finished fields within 2.2 degrees, downloads and runs sub-sources-outside-region.py to subtract outside a box, shift and average; runwsclean.py alternates WSClean imaging with DP3 phase/amplitude self-calibration to produce <name>_9-MFS-image.fits.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/extract-a-target.md#L11-L142",
+          "version": "repo-lines-v1:sha256:83c1d98f44b3952e557962dd5639fdf220d72fe02576583c4030688944da38a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjZWRkMjg4MTgzYWMwNTg0NTBjOTY4YzkxZTRkMGZiNjg4Y2IwZGJiODMyYzk5ZTk1NGIzMjZjMTYxMmQyMmJmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWZlOTk3ZjMxNDUzOTJiZmNjMDQ0ZDFhYjhhMzRhZjBjMmM1MmEwNThmNTJiMjBlMjZlMjU4ZWUxYWE1ZDIxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxNTZhMGYzMmRlYzZhNjQ0NTkzYWQwNDAyYjVkMTIyOTU5NmU2N2YwMDdlMDcxZTljOGI3YTMzY2NkZWFmZTdiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MSwiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5ZmE5OTA0MTFlZGEzOTNiOTA5YTEzMTM2YjAyYTBkMmYwYWQzZjNiMTk4MDQxODRiM2RkNWE4ZjYzZTBhYWY1In0"
+        },
+        {
+          "resource": "repo://docs/reference/scripts.md#L225-L251",
+          "version": "repo-lines-v1:sha256:c6439150c5b025dc935dfbbc08d57921ac4aaecb2bde93897a6ed13b45679f03:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OTI0NTI3NzI2MTFlYWRlOTVhODI0OGY0MGFlMDcxZDBhNDg0ODU4YTM3NmM3YWE3MjVlZGY4MGU3N2I5MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxNzkzNzNkMzNkMDllNWEzMTBiY2U4NmYwOTg4MmQ3ZTBhOGUxNTI0ZTViZmRmNzEzODYyZDk1MmQyN2RkNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjYmJlNGI3MmNjNzRiZTk3NDVkZTA5ZThiMTY5YzFkNDBjM2E0ZjBjNmZhZDY4YTNkOTEyMTZmNmMxMDVhOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwMzgxNzkxZGI1NWEwMmQ5YmMxOTJkNjZiNDNmMGJhOGNlMjFlMzMxZGViMmU4ZjhlNTdlMWQ3MGUxNDc4OTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_04cb6940b55349f992ea7a915bc912c7",
+      "statement": "The pipeline spectral_restored and polcubes options raise NotImplementedError after the final image, and stokesv/do_dynspec are never reached; manual DDF.py commands from image_full_ampphase_di_m.NS.parset can produce band images, Stokes V dirty images and IQU cubes, with caveats about checking CRVAL4/RESTFRQ on band images.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/spectral-and-polarisation.md#L14-L134",
+          "version": "repo-lines-v1:sha256:7e7bd9936444eaca41234a18140097626ddfb1d114933bff1d47fac9b6b243cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkODM0YzFmNzRiODQwNTcwMmZmYTE1Yjc1ZDFmNWIzYzk3ZGY5OGNkMjZlZGY4YTA0NWIwZGJlNDI4ODE3YmYzIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiZjViM2U3MTFkOTM3NDg1OTRlY2JjZWU5NjViYzU0NjM3OTNjMjM4NGJiNzJjYjI2NmRiNTdiZDA5ZTdlNzU1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5MmEwM2M0NDFmYzgxNmFlOGMyYzExMjRiMzIyYTg4Y2Q1MWNkMzg1NzY4NGRkNThkZTM0OTViZjIxNTFhZTM2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0OTA1YjBkMWZmMzc3ZDliZjAwNDhlNDQzYWFjM2NiZmNkMzBhMWQwNGEzMTU2MGFjYTY4MTYwYzYyMzJmNTM1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_1dddd2acb6f3490cb5574e6ab1afc07b",
+      "statement": "Standalone utility helpers include utils/smoothsols.py for Savitzky-Golay smoothing and utils/fixsymlinks.py for repairing DDS3_full links, along with options, catalogue download, mask and plotting helpers under utils/.",
+      "evidence": [
+        {
+          "resource": "repo://docs/reference/scripts.md#L270-L292",
+          "version": "repo-lines-v1:sha256:1cf3c0c44475ae1a9c737005ae3fe85c2f3bf23b5a65f468f2a3dc28ec2e34d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxYWU0NzA4ZDM0MWI0ZmJlOTU2OTc1NzZmODZkZGVlYWU1MzlkNTA0YzkzYjU2NjBkMzNkOTRiZGFkNTE1Y2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5YzM5NGNhMGQzZjY0NDQ4MmZkMDQzYmFhYzg2NzU2MzlhY2M4ZTFlMmUzNjRkOWE5OGViM2EzOGQ4MDk5ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyNGI5NDIyZTA1MTE4OGQ5YWU0MjNkYzczMWFjZTQ5ZWFjYWRjZmEwYTUyNDNjMzAxY2VlOGRjOTUwMGVhMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTI5MGI5M2RmN2E2NzUyNDEwNDEyMzk5NDE5YzIxODE2MzcyYTBhZWZmYzQ5YmIwNGJhODIyYmJkODY5NzgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

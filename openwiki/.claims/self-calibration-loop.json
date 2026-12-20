@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:acd6b6556ca26d717af8f5e0d66279d7b2db56b44e617dd640e6c8277641c4d8",
+  "claims": [
+    {
+      "id": "claim_4130659f70b14bd38fa28c1888e674f2",
+      "statement": "ddf-pipeline performs no imaging or calibration itself: ddf_image and killms_data_serial build command lines for DDFacet and killMS, run them as child processes, trust only exit status, and carry CurrentBaseDicoModelName (sky) and CurrentDDkMSSolName (gains) through the alternating imaging/calibration loop.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/driving-ddfacet-and-killms.md#L16-L33",
+          "version": "repo-lines-v1:sha256:d7829bae3c116bdc5ef8655e1f0a877ad6ae216372865fe6415c4eeb57ca707c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMDMwNjI3M2E5NDZmNWZlNGVkMTMzMzQwOWQ0MzdkMjUwYjUxNjI1NmNjYzIzNjFhN2EzM2M1ZjhjMTJkNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ODY4YThhZDBjOTZhNzczZmZiNDYzZjQ5ZDEyOGQyMzBlZGZmMzIzNWU0MTcxZDEwYTliZWQ1MTZhN2UzY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5MjZjOWU1YmExMjQ5OGFiZGNlOGE5YWU3ZTI0ZWQxNWQ1Yjg5MDhhNTI5ZWRmMmVhOTczN2ZhN2M4YmQ2ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4ZGEwM2FkNDVhMWNkNjJiMGEzYTQyOWFmNDc3M2I4ZGMwNDI0MmQ2M2RkYmE1MzRjNDFkOGVmODc2MjU3MjAifQ"
+        },
+        {
+          "resource": "repo://docs/explanation/driving-ddfacet-and-killms.md#L5-L8",
+          "version": "repo-lines-v1:sha256:31b891d5793b686f8b94dfb8a1962eb6c610bcdc4eb82cc97d35cebe8fb37530:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWI4MGQ2MDg3ZDcxNTA4OTE3OWFlM2U1MWRkY2Y5ZGY3ZmE5MDJkNjNkMmZjOWNkYmY4MmQxMzRjZjMwOWNiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVlOGE2MDg0ZDBkNzNiYTNhNDcwNmIxMDRlMTNiNGEwZGQwZjg5MjlhZWExYTljYTZhYmEyNmZlNTI2Y2ZjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFmYTczOTFiZTRkYzAyMzQ2M2FkNWU4ZTczOWJlMWVmOWExNjEyZTZiN2Q0N2MwNjBjOGFhZjcwZWYzYWY5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzJmOTBhMGJlNTY3NGY5Y2YwOTM2MTE5OGZmNjJjMDdhYjNmMmFlZWM2YjE0OGFkNmFmZmRkNWFjYjNhOWU2NSJ9"
+        },
+        {
+          "resource": "repo://docs/explanation/self-calibration-loop.md#L24-L35",
+          "version": "repo-lines-v1:sha256:17dda1d937c2efeea80375ca426a843b41942455e7d9004307e7170dc828076a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlYWUzM2EzMmU3ZjQ1ZDcxYjc0Y2YyODEyZTY1OWVkN2M4Mjk3ODlmN2Y2OTc0NGNkZWQ1YmUxMTg2MzVhMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyZWNlMmNkNGZjYmE2ZDEzMzc4YzQ1MmYyZTJlZTUyNzFmOTUzZTAyNTFmNGRlN2M4YTZhMjQ2NTNiODBiYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxYzM1NDY4YTM2ZDlkYjUzODQwNjNlMjhkNjg1ODQ5YzFhZWVlNWYwZTFiMmQzYjdiMzI0YTkyNWU2NDdhNTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8f82703bfbe4e4c96b55afcd4b7be5b",
+      "statement": "ddf_image maps PredictSettings to DDF.py output modes: None gives Clean, ('Clean','DD_PREDICT') deconvolves and predicts into DD_PREDICT, and ('Predict','DD_PREDICT') predicts only and writes _has_predicted_OK.<name>.info; imaging arguments pass masks, init DicoModel, solutions, robust beam, thresholds and cache reuse flags conditioned on cache files.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/driving-ddfacet-and-killms.md#L35-L104",
+          "version": "repo-lines-v1:sha256:032b3afeff42393a036fe0dc5b0475010677552e1020da8af77df6bb88c3ac8e:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZjllYTkxZGRhMGE2NGU3ZGU5ZGIxMDUzOTI1YTU1ODEyNzQ0OTEzZjQwNWZhMGVkNjg5YjI4YjI4MjcxNmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ODU1NmYwMTAwNDU4ZTg3ODc2ODZmZTI4M2MwMjA2NDVmZTVhMDI4NjE4NmRiOWVjNWQ0MjAxNDViYzAxY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmNGM1ODI2NmMwMjNlOTNmNTQ4ODk4ODY5NzkzY2JkZWZjYTYwN2RkOTY0YWQxZDg0MGM2ZWIyYzAzNjIwOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0OTExNjkwYmRjODc0ZGE4NjZmNDM2ODM2ZDkzMWE4MTcxMzNmMDA0Yjg2NDBiODE1ZTlkN2NkMzVhNDhkYmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_310d020842e84dea88ba23502ca0d5fc",
+      "statement": "killMS residual clipping runs inside kMS.py with --ClipTh 10.0 (KMS_CLIP_TH) instead of a separate ClipCal.py call; direction-dependent solves use KAFCA scalar gains per station/direction with masked DicoModel and fixed CovQ/interval settings, while DI solves use CohJones IFull with SkyModelCol DD_PREDICT, OutCol DATA_DI_CORRECTED and NChains = NCPU_killms//4 (requiring NCPU_killms >= 4).",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/driving-ddfacet-and-killms.md#L106-L146",
+          "version": "repo-lines-v1:sha256:f268c230060add558005800a56af9271a53f4da7490dcde1f45650f7ff2cfebe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0MzQ0NTg3MjEwYWU1NGFlN2U0MDgwMmNiZjNmMjcwMjBhMmI5ZDg2MmRiYjY1NmMzMDY2NDM2MmNlOWU1ZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNzgzMTIwNWRkZTM0M2U1ZGVjN2MzZGNiYmMxMDNjZDhjODhhZWE0YWJlNjI4ZGEwNjQzZWMwMjcwMjQ2MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4Y2JmYzdjNmEwM2VkMWQyOGYxMDZiYzM4NWI0NWRkZmI4Y2NmN2UyYmZiMjdlNDkyNmJjYmRmZDk3ODY4YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0Zjc2Yjg0N2I2MTA1MDM5OWVhYjUzOTY4MGI2NDU2NmIxNTQ2M2YwZTJmMjNjY2ExMjBlOGQ4M2M0YWMyOWMifQ"
+        },
+        {
+          "resource": "repo://docs/explanation/driving-ddfacet-and-killms.md#L158-L166",
+          "version": "repo-lines-v1:sha256:b1392cdede6ca1f5cfad82584349432ca365132de7538d43f625c6829982cdba:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ1ZWYyYzM4MjNlOWRiMzQxYTAxNTY3OTYzODgyY2FhZmM0ODM4M2IyZDRhNjMwOTVkZGE2ZjU2MDE0YjZiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODIwOWE3YzQzODFjY2YxOTY2MDNhNDJjODA1NDQyMzg4NDAxMTU5NmY2YzdjZWFlZDkzNTdkNGE2NDNiYTgwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBmZTM3ZTM2Nzc0N2ZkMzc2MWMwZWU4OTMxNDMwN2I0YjgwODI2ZTA2NWVhZjU0NDRhYWExNTRhMDJlNDc1NiJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L73-L73",
+          "version": "repo-lines-v1:sha256:26776a3f2ca75dea5e8300e8b4f40eecedd33b4a21dcd655747a83f71abe1ac4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjY3NzZhM2YyY2E3NWRlYTVlODMwMGU4YjRmNDBlZWNlZGQzM2I0YTIxZGNkNjU1NzQ3YTgzZjcxYWJlMWFjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjY3NzZhM2YyY2E3NWRlYTVlODMwMGU4YjRmNDBlZWNlZGQzM2I0YTIxZGNkNjU1NzQ3YTgzZjcxYWJlMWFjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDgzNDVmZDA0OWFkYTU0ODVlZjVmYzUwZTJlNDhmN2M5ZDljYWM1ZjFmYTg3Mjk3OTc3MzM4ZTNhOWMyNzZlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc2OTcyYzFkNzU0MzY3ODA3NjJiYTZlMDhlOTJlOTEwNzVhNTNmYjA0OGU4N2UzMDFkYjk5ZWI3NWNmOTBkZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_682a2ac80a5249ccb43a791649c441b2",
+      "statement": "With smoothing=True, MergeSols combines per-MS solutions per observation and SmoothSols fits them using TEC,PolyAmp; DDS3_full_slow is merged without smoothing, the final image applies both DDS3_full_smoothed and DDS3_full_slow_merged, and merging requires a regular frequency grid and at least two files.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/driving-ddfacet-and-killms.md#L176-L185",
+          "version": "repo-lines-v1:sha256:70123f1718f24b5d397af90b63b5414160c3c5414948eaf8eefc6737d6b63463:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZmY3MjZjNWQ4ODE3NTk1ZGJiNWZiZjIxNzliODdlMTA0MjY2MWY2Mzg1OGMyMmM5ZDQwM2NmZjZmMWUwM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjAwYWQzMjRlYmQ1MzkyOWVhMDVmYjcxZjViNTU1NmQ2MGEyY2ExZDM4YTA3YzEyMmVhMTE0NDZjOGU0Y2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjNzI4OTI4OGZhY2VhMDAyODM2MGI0ZjBjOWU4ZTZlOTNkNzIxY2ZkMzU4NDUwNWI4ZmI5ZDMzZjZlMjM2YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1YWEwMTBkYWQ3ZDJmODhmNmQwMDlmNGYxOWI4YTc2MTE2ZTU1YzQyOWQ3YThmMzVlOGRhYzAyM2QwODZhMWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_765256935c804a94b1a5847bc9d1819a",
+      "statement": "Masks gate deconvolution and model construction: MakeMask.py uses --RestoredIm, --Th and --Box=50,2 to mask above threshold times local noise; make_external_mask combines dirty image, TGSS sources via tgss/tgss_flux/tgss_radius, ds9 region and external FITS mask; force_disable_extmask skips external-mask content; MaskDicoModel.py filters model components outside the mask; make_extended_mask creates low/high masks and rmsfacet=True can hang in get_rms_map3.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/masks.md#L19-L99",
+          "version": "repo-lines-v1:sha256:3d5985581b3fc5e86a5fa0df9cdd2a3df2fa5ff245dd190c28afbac3b39f6f27:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZDBiMjg4ZDViOTczYzQyZDY3Y2ZhYzhiYTk5NTI5NmJhYWEwZDYyYTdhZDJhYTA2YWZiNWMxMTY5YTcxOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhNTA0YTM2NTI2NzVmMWY4NDNhNmE3YmIzNThjYTMzZDQ0ODc1NjZmNTJlZjNmNmZmODYxOGE3OWU5YmM2YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0MzIyOGIyZWUxN2JkYjAzYzc5YjM3YTE2MTA1MmViZDM3OWU2MTUxZGY4Y2YwMGM2NjA2MWEyNDg2MzUyOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4MzVlNzIzMWUzMmI5MjNlZWIxM2YyMjJhMjk3YWU3NGRjMDU5MjNiMDE3MGM1MDMyZDEwMWEwNzE5ZDdkMTQifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L905-L922",
+          "version": "repo-lines-v1:sha256:353062230aac6319b72c4b7b7027fb21f0001a83077540cf32cd9f63fcbf83a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MTQ0YzE5OGRmZmQ3ZmMxYjc2MjM2YjgyNTY0NGIxNmUzZjI2Mzg3YjNjZDAzY2I3YmUwMzE1NjliZTIzMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTFjMDU2N2QwYTVmOWU5YjEzNWY2NWNkMjUzNzJkZmQ2Mjg3NzVmN2MxZWQyNTNmOGJhZDQyZGQyZDY2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmNmMyZmI4MDEyMjM0MDIyNDA0MDhlZTVkZWRlMzczNjY2NzcwYzAyODUwMTc4OTExMzk3MDU1ZmU1ODVkYzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjNmM3ZjQwZDdkMDc4YTM3MTEwOGNkNjJiNzQ4NzhhMGUwN2YyYTY4MGI5ZGIxZTNmMDg2M2UzNmExOTMzZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f749bfbb37b4340b8386140991d66e8",
+      "statement": "The self-calibration sequence defends against source absorption by smoothing gains, using masked models, applying phases before amplitudes and using the small MS list before the full list; there is no convergence test or adaptive round count, so main runs a fixed sequence and relies on external quality checks.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/masks.md#L101-L123",
+          "version": "repo-lines-v1:sha256:0d188aef8a493b6ed3b5325cd94f4c248142b7f86a82966cdbbaa57001949080:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZmUyYTI3ZjQ3OWU5ODAwYzE5MjEzNDgzNWJhZWIyY2U0MmM2YTZlMjIwNjkyODA5MzY0NTc2ODA3MTJlNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkOGRlZDdjMmY1YjliNmE4MzJlZGU4OTI4YWQzMTEwNTBhZjc1NmFhMDdjMmU4ZjBhNTI0NWNhZDQ2MTBhZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1Nzk0NTUyMTM4NThlMzlhZTAzZDE5M2UzMDg3ZDg3OGRjOGQyOWEzYjk4ODYzOTQwMTVkZWRkNDU1YzViMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlMGVjYWUzODc0OGM2NWU0M2I5NDAyYjg1NmRkZjRkMTViODY2MDZjN2EwNTc0YTZlZjRkZWE5Mjc1YTQ2NGUifQ"
+        },
+        {
+          "resource": "repo://docs/explanation/self-calibration-loop.md#L36-L141",
+          "version": "repo-lines-v1:sha256:aa872cb6975383f0e24c11b56247a292dc2b7d678b9e58fd90ddbb7ee7bddb1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjOGM3ODIwZWY3Y2M0NjllNGI5YzM0NTg5ZDFkYTBiNTI3Y2Q2N2I1NzEwODYwNmYyOTM5NTI2ZjJmNzcxOTM5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjNmEzYjhkZmI1M2RhMDE5ZjU1MWJmNTcxZGNiMmUyMmE3ZTk5NGU1NTEwYmNhYjdlNzliYzMxMmIzMDY5YmY4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI3MzQ0NDYzNGVlMTljODUzMzdiNDQyNTUzZDQwZDU3NWZhOGU5ZDkyMWIyOTg0MDhhYjIxYjBkNzg4MWJkODkyIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e35fa13e5234d86a419a48edac6ad07",
+      "statement": "Programs exchange DicoModel, mask, masked model, ClusterCat and solution files, plus MS columns IMAGING_WEIGHT, DD_PREDICT and DATA_DI_CORRECTED; zero-filled CORRECTED_DATA can produce misleading later runs and restarts depend on these files.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/driving-ddfacet-and-killms.md#L187-L205",
+          "version": "repo-lines-v1:sha256:cf35daa028bea08a4167df7174ae5f065f1765d18a07eaa71ff3ef4fc92ff101:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMjE5NWM3ZWUzYjQxNDczZWUxNDE5MWI0N2ViMmFlNDZlZDEzZDM0MDNmM2MwNzI3ZTYzYjc2OTFjMWNjMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMmI4MGEzZDFiNGM0Mjc4ZmNhZjBhNmU1NGEzYmU0NGRlNWU0MGViMzNiMjc5ZDAxMTY1YjBkMzNiZTliZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3NDZkYjA0NmIyMDg0NzhjYmZhZGZjYjMwOGNjZTI4OTkxZGU3ZWFkNDNmZTFkMThkMTg4OWZkMjNlZjVkMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjMWY2MzJlNzhhZTVjYmM0YmIwZDMxMjk0ZjgwNDNlNzllN2NhODE2MThiOTBkODkyYzE1ZmRjNDZiN2Y2MjkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

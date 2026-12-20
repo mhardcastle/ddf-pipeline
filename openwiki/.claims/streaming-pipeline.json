@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e8607a0795625d2cac0da9b1c795a2e8466f6a72ebc874c935d6f9486fc31c53",
+  "claims": [
+    {
+      "id": "claim_8de7828a03b44208934c3650bbcbc511",
+      "statement": "scripts/pipeline_noWriteCol.py is a column-free streaming driver for large SKA-LOW/Adastra workloads: it keeps MSs read-only, writes imaging weights to IMAGING_WEIGHT.zarr (KMS_LUCKY_WEIGHTS_NAME), applies DI/DD Jones corrections on the fly, and records solutions as zarr alongside npz files, while scripts/pipeline.py remains the standard driver.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ddf-stream.md#L3-L59",
+          "version": "repo-lines-v1:sha256:3160901eb8f7b34a1480b2995a8589604085db95dd0c5305573d173b85df66fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0YzMwNjE2YTg3ZDU1YTUzNjQyNGYzYmE2MWRhN2I1ODBhOGVlMDYwZmQyZWYzY2I5NzU1NjBlNTk5YTBkMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExOTUwMmY2ZGE1YmMzOWY1ZmMyN2Y4NjI2MTRlZDhiNTg3NTg2MjlkZDA0ZDlmNjVmODFkMjJmODA4YmIxYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljMzg0ZjFjZjY4ZmUyOGZiYjdlNzk5Yzk0NDljZmQzZjk2NzEyYTIyOGUzNjJkYTVlMWQ3YmYyZDhhZmZhMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3OWEyOTkyNDQ2YTQ2ZDcwZjQ4NWJjNmRiOTFkYTg2ZTZlNjM2ZjBjM2MzNDU2ZGVmNGJmOWI1ZGVhNGE1OGYifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L480-L480",
+          "version": "repo-lines-v1:sha256:eeed8518e24266139d3cec536667e7445d79675f6f63d0140bb2668c8fa64342:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWVlZDg1MThlMjQyNjYxMzlkM2NlYzUzNjY2N2U3NDQ1ZDc5Njc1ZjZmNjNkMDE0MGJiMjY2OGM4ZmE2NDM0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWVlZDg1MThlMjQyNjYxMzlkM2NlYzUzNjY2N2U3NDQ1ZDc5Njc1ZjZmNjNkMDE0MGJiMjY2OGM4ZmE2NDM0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzVlNGFiZThlNDYyYWFiOTM5NjM1YjViYjZiN2U2NmY5YWZhYzk4NjE2MTYxMjQyNmU1NzI0OTliNDE4NGFmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDdjNzBlMjY4NDU2Yzc5ODk2OTE0NDBkNjUzNTllN2ZmYzFjYzQwMzRmYjc4MmRlZGFkMzU1OTQ1MTI1NWI1NSJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L540-L541",
+          "version": "repo-lines-v1:sha256:c771c9303c0e709e1ff719e8d99d1a95f10e292f7e38df19eda098a872dcb69b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNhNmJlYWYzYTcxODE4YjQ1YzdlY2E5ZDhlMmUxYmUzNzUzZjI2NWI3MDM3Mzc1OTU4MjQwNzNmZmQ1NWU4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmODZkNWVlODBlZDE1MGM3ZjE3N2Q2MTc3MmIyOWQ4NGY0ZTc4YzA1ZmVlNWE0NjU2ZjRhZTE5Nzg5ZDI0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNjYzM4NTQwZWYwZDg2MzE3MjkwOTNmNWFlYjljMDcxY2M0NzYwY2YxZjU5MjllYzRjZTgzYmU1Nzc5NTgwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODVlMGNhYmZjNDI1Mzk0ZDU4NmFhZjM5MmUwZjdmNzhhMzNhOWZhZTQ5NWNlMDU3MzA4YTY3YWE1OTJhMTY4ZCJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L68-L69",
+          "version": "repo-lines-v1:sha256:8c2f940d15e92929e3bab6a6671ef775ee7c306142fc726e4d7784bdc99b5a3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VjZjZlNzEzMTlmZjhjYjQ3Y2M3ZTUyMzg5ZDUyYjMxMDZhZWRmOWFiZTM5ODZmZGVhZGJlZDY0NDM4NTllMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVjMTZiMWIwZDMwZTE3MzZiMjQ0ZGM0YWJjNGIzNGQ5ODQ3NTU3YjA1YTBkZWY2ZGYwYTIwZDhjZDY1MDcwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2U0YTBkOWVmYzFjOWU3MDE1ZDQ3YTFkMjE0NmEyYWQwNWIzZGI1NmNjMDk3MTE5MmU4OGU4NGYzNDliOWM5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODlhZGY5YTYyNzBlODA0ZjM0MmY3OTdjZTBlMjczZmIyMWQ2YjUzMmIwZjUwZjA0MTBhMTMwYmIxMzAyNjYxMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_491baed7cd6944a6a8f5df3dfc6f4b99",
+      "statement": "In pipeline_noWriteCol, DI solves use DISettings (CohJones + di_cal_mode) which passes --ForceDISolve True and the DicoModel without writing an output column, while DD solves and DDF images receive DI solutions through --ApplyJonesCorr/ApplyJonesCorr; chunk_hours adds DDF --Data-ChunkHours and killMS --TChunk; light_io uses Cache-Remnant and limits saved images, mask_from_mfs saves MFS restored images, and ThSolve is passed to DD solves.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L1009-L1039",
+          "version": "repo-lines-v1:sha256:0b9cbdfa02ef0c12d32fcaf220e19a6a39c57e06dec931cff6d5ce0da51d0dae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NDRlZTkxYzIwZGYwNzJmMWM3NzAxOGU3OTZjNjI3NmFhOWZlZWJkNWU5MjYxMTEwNzE3MTMwNmM1YTEwNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZjNmZTdkNmNkZGM2YzQ4YjUyNTA5Njc4ZDdlMWRkZDljZWM2NDA3YmVkOWI5M2RhYzFjYjIxODY2NzA1OWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzMTZjMmU1MjJhYzMxNzkzZGNmMjIyNDE1NDJlNWQ1ZjVjYTZiNWU5MGNkMDE5NmJkNmM3ZjhiZDRkMTkzYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5ODYwNjY0Y2U1MzAwODAyYzVlN2MxNjA2MGUwY2IwZWRmMjBkZmVmYWU0OTA4ZWQ4ZjBhYWNhMDk4MTE2MzQifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L361-L370",
+          "version": "repo-lines-v1:sha256:903bd16da0554403617259c11a8dbf4470408c42119c8d80923f2c9cc811c0ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MjZiNThiZGY1NzFmNGUyMDc3OWVhMTk2OTQ0MzdhYzVjY2I4ZTc5MGE3Mzk3M2Q2OGE5YTlhZDNhZTc5YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MzYxNTZlMzBlMDU3ZjcyY2FkYWZjZjcwMTA5YTdiMTYyOTgxNWJiZmY2MmE0ZTE0ZmZiZjQ5OWJjNzc3ZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExM2JlZDUzZjBlMTBiMjcxNTRlNTM5MTJkNzgxYjJiNzNkYmZhY2RmYTZiZWE1ZTU1MTgwMjI3NjkyOTFjODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxODcwZmZiY2UyOWNmMTJkYTQxM2FjOTA1NGZkNDMwZTM4ZmU4NWEwOWIzM2U5N2ViZWQyYTExZmZlYTMxZjYifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L404-L406",
+          "version": "repo-lines-v1:sha256:e6daf6161be492439aeb6a6d2178d3b5bf77c4d00f8963f5c8a8f3743c242eff:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJjOWRiZjlmYmIwMWQ5Y2I0NmUxODMzMWVjMjkyNWNkYzk1MDcwYmEzNzJmNmQ0MzBkZWNlZjYwNGQyNWE3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZlMjYyMzBkNjQ0MTZhNTgzNGVhNDJjZWZiZjE0NWIzZjg3NTZmNGMxYjQ4OTJhOGM3OTUzOWZhNmQ4ZGRkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTdhNmQ1OTExMTlkZmNlNjRiNDI1ZDIzNjkzN2E2YjUxNzJkNGY2NmYyNWI3ZTI4NWNjMzU1YzZjZWRiYjg3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODc1ZjdhYjU4OGIyMjc4ODFhNDhmYzY5ZmJmMzJhZDY0MGY1YzE2MDVlNWE3Mzg2NzFmOTBiMjg0YjVhMGFmZCJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L450-L460",
+          "version": "repo-lines-v1:sha256:f6693e3c591baba126c3e329a50f58ff2244faafcda94172a19844c55e968725:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0YzIyZGJiOWM0ZWVhYTFjNzNlMDllNzQ5N2NmNDg0YmFkZWE2ZjI4MDY3NzViODk2NzlmZGNjZTRmMzllZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZGMzMzFlMDU1YzZlYWY3NGNlYTc4NDFlZTA3OWFiZTVhYmY5ZTY4OWM4MDllMjJlYWE3ODJiNTMwYjY3ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhYTczNDc3MWZkMmVjMGQ0ZDgxYTNkOTQyYjQ4Y2ZmZmYzYTkzNWJhMDI3Y2FmOTM3ZWFhYzZlODM1M2U5OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxNTVjZTkxMWI5OTRkMTYzZTQyMTYwZmEwMjFiYjliZjkxZGRmNmU5MmM4YTY3Y2QxNGEzZjViZDMzMGRjN2MifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L932-L936",
+          "version": "repo-lines-v1:sha256:45b928ec079a8fe984c2af141d7a1cba317f44d5c4cbd9ae5e49de59c063fad6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRiZmJkMTA0YzhhNDQ0MzU5MWIxMDgyNzYzYWIwNmZjZWE5NTM0NWE0Y2I0YWVhOTQ3ODQ2MTNlM2JkMWRhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTg0MTRiODEwYzlhOTViZGZlM2ZiZjYyYTJjMzhhOTA2NmM1OTQwMjVkYmE1MTk1NjEyYjViY2RmM2MxZmM1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFhN2VlZThlNjM0N2Y3YmNiMDAzYzZjOTUzNjU4NGRhZDRiZjY5MzIxODU0Mzk2N2RhNjIxNGNiZWQwZGZmMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZmMTJkN2ZiMzg0NDY0MjZiOWEyMDk3ZmMyNjA0ZGE3OTEzMmM0ZWVlMDk5NjA5MGQyY2ZmMmIwMjNmOGZkOCJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L998-L1001",
+          "version": "repo-lines-v1:sha256:4598f5a1dd521e05ee870768d5bd5c13621e3f6cf2a37257edea7a61ce483729:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk2YzIzN2M5MjVmZTc2MzI0YzU0Zjc5NzdlNTRhZDY0YWEwYzc1YmI1M2E2MWRhMjNhMDY5MjVhNjU0MjhkZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTlkNDYyMDM5OWRkNWQ0YzBmYjU5MzllMTY1MDViZTEyMzdhYTg0N2Y5NGVjM2UwZjljZjYyOGY3ODc0ZTI4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjM3YzNlMjYyM2E2NWYxMzk4M2E1MDM1NDZkN2EyZDRlYmM1MDJiNzNhZGM0NTBiMWJjNjQ3ZTRhYWM1MzRhMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTAzYzM0NWVhN2I0MTliODk5OWRmNTI1ZWViNjIzNmY1NmJlNTdjNmJiYjFiYzVhODkzN2YzYjM0NDA5ZDQyNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_de9a3b9714754f7dbb32ff966018eb3d",
+      "statement": "pipeline_noWriteCol smooth_solutions merges/smooths .npz solutions and runs Npz2xarray.py to create .zarr outputs, then symlinks both .npz and .zarr paths and scatters them across MPI ranks; killms_data_serial passes IMAGING_WEIGHT.zarr as WeightInCol and WeightOutCol.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L1181-L1294",
+          "version": "repo-lines-v1:sha256:be948fb064050b08449f43d50117a73933a9d957ef6393b4432fec646d73af46:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwOWYwNzZiYjg4OWU2NzBiZDY3MzE1YmIzMzZiZTc2ZTMyYTYzYzhhY2MzMWU1ODQzMjYxNzBkYThkNDhhMDVjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmN2Q4ZThiMWY3ODg0MjYxMWE4ZjY0ZmNlOTc5ZjljN2I3OTJhNGRjNDE1YTMyMDRjMWEyNDAwMTdiMmRkNThjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiNDY3MDNjYjgwNjRlZTBlMWQxMTViZmMxMDZjZWZlMGEyOTI0YmQxMjhjOWEyNjQyZWVmMjM1NzViNDAyNWQwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwZDQ0ZmMyYmU5YmUyNmNkNGYxZWI2NmI2MzJkOTE5YmE0NzJkNWI3YzQ0NWIxYmFkZjU1ODI2ZTc3YzMwMTFiIn0"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L964-L980",
+          "version": "repo-lines-v1:sha256:fc73be5cc2448b65f591e6472770921fac7968f45632906aa276795922296902:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyZDAyYmNmYzBjYjY3NGMzYWY5MmYzMDM1NzdlNTc0NzJmNDZhYzIwYjkyYmJkZmEzYzk1YzBkMTBmNjk2MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExMzMyNjgxMzQ1N2ZkMGQ3Yjc4NjU0M2FiMDAyNzM0NTM2ZmViYjIxOTFhYTZiNzY2MDM0ZGY2YTEwZmJiOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5OTcwMjg2NmRhZjU3MTRmY2EyZGQ4YmVhNjE0YmJlYTMyMjNmOGVmMmU1YmJkYTM3ZTFhYjE3Mjk1ZjExMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4Nzk2MzM1ZjdmYzY4MjJmNGZmY2NmM2E0NTlkMzFkYzAxOGY3YzlkOTA4YmIwYjRmMGM0NGFhNzdjNjY3ZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c4c16832cbf41bcaa4427d78bc8746d",
+      "statement": "The active main() in pipeline_noWriteCol stops cleanly with stop(2) immediately after image_ampphase1 with a warning that later steps are not adapted; bootstrap, redofrom, do_wide, spectral_restored and polcubes raise NotImplementedError as in the standard driver.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L1845-L1845",
+          "version": "repo-lines-v1:sha256:91ee2365bd1d76bd05c226668f7fc4e2f64bbcb339300404c8f0af6d64d3fd2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFlZTIzNjViZDFkNzZiZDA1YzIyNjY2OGY3ZmM0ZTJmNjRiYmNiMzM5MzAwNDA0YzhmMGFmNmQ2NGQzZmQyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFlZTIzNjViZDFkNzZiZDA1YzIyNjY2OGY3ZmM0ZTJmNjRiYmNiMzM5MzAwNDA0YzhmMGFmNmQ2NGQzZmQyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWE4ZDQxNTlmODVlNjNkYzQxZTU2ZDIzZjkxY2RlZjIyZTRkZmEzNjM2MTJlMTI1ZjFkNWE2ZWRiYmQzYzI0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI3NzcxZTBlYTQyNDU4MWUzYjZkMjZkZTMyYWViNDk4NTdlMGU4YWYzMmUyZDM2ZWQ2MTFjYmE2MGU3MDFlYSJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L1932-L1932",
+          "version": "repo-lines-v1:sha256:8abdeac62340189f9bbbce275d4c7749ddd020c408a87adb0c765160602dc0b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFiZGVhYzYyMzQwMTg5ZjliYmJjZTI3NWQ0Yzc3NDlkZGQwMjBjNDA4YTg3YWRiMGM3NjUxNjA2MDJkYzBiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFiZGVhYzYyMzQwMTg5ZjliYmJjZTI3NWQ0Yzc3NDlkZGQwMjBjNDA4YTg3YWRiMGM3NjUxNjA2MDJkYzBiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODZjYTI5NTk1MjU1OWEyNTg3ZmU0OGRkN2IwMGY2NDBiMWRlYmUxNzAxMzllZDkyODZiMzZkNWE2MDRmMjFkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmRhNjE3NTAzNGY3MjRlZGU1ZWMyMWRkZDQxNDg1NjE0ZDI1MTcyYTcwYzFhNjZmNmYyZGVlZDM4MDA4OTA2YSJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L2203-L2205",
+          "version": "repo-lines-v1:sha256:17b925e459d961702d06cb9ee70d058f059191f8fefe385a05c0a2ce3c633ba4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFmZGQ0NmJmYzY2NjA5MTc3MmU1MzY3YTBjMDU0NDJhZTgzZTI2Njg0NjRiNjc5YjRlYmE4YWVjNTdjNTkxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI5OGQ5Mjc4M2E1NTQwZTQ1OTM4YmEyNDdiMDc4YzdkZDJjYmU0Y2IzMGEzN2MwMmE4N2RlYTg1YzRjYzUzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzcxZjZhNzhkMDJlYmIxMWQ0MDAzMmQ2MmY0ZGZlNjQyYjdlYmI0YjQ5ZTEzOGFhMDliYTg3YThiZTc2NDZkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmQ1ZDExMTY5YzQ2Nzg1MjA1ODViOTA2OGQ5NmNiNjkxZjliYTg4OWMxYjcwNmQzMDU0OWJhYTFkZThkMDMzMyJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L2288-L2317",
+          "version": "repo-lines-v1:sha256:a2ec4827d336eb2f63cddfcc12107dcaa4d9d5ff28bee717b0631604c973eb01:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4MDU2N2ZiYjFkNTkxNmU1YTYwMzUwOTQwZDU1M2M5YTJkNWU5NjFhYmYyNzhkNzdkNTE3YWZhOWNhZDBlZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkN2ZjZDg1NWRhMzk4MzNmYjIzMTZiMTU1ZWEzODJlMzQzZDI2OGMxYTEwYmQxOGMwZDg4Y2U2ZGRiYjgxYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2YmQyNTcyOWFhOTI4ODJmMzQ5Y2M5NjI1YmU2YjI3Y2M5YTc4YzJmMjY1NDcxM2IyMDBjMmJjMDYxOWEyYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlkNTY1ZTczZjk4ZjYwZDkwNDYxNjQ2Yjc3ZDkxZDM3NzAxNGUyMjYxNWUwNGU3ZTVkZjQ1ZGJlNzI4MzUyY2UifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline_noWriteCol.py#L2797-L2812",
+          "version": "repo-lines-v1:sha256:63915724a01cfe0c95071dbc32a918e7bc6297287715df1281e34158887f2fe2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3OTdiOTM3MmYzYWY3MmNjYTBlZmJiMTUwODcyZWQ0YTZmY2E1MDZhMjRlNmZhYWE1OTUwNWY4ZGQ1YWNkYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjYTEzMDA5MWVkM2Q2Mjc1MjEwMzU0MGEwYWZmOTM2MTRlNTgxODI2ODE3MzIwNTk3YzA5NDliNDQ4M2M2MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwZTY4NTM5NDUxNWExNTJhOGMxZWQzM2EzZmZlMjNmZjg0NmI4YmMwNDU0NzVmNDE0ZjBhMGM5YzI2ODMwZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmZDk5YTQ5YjM4YTAxNTg2N2I4ZjYzZGU0NGUwYzdiOGJjZGYyNTMzZjQ0M2M5OGM2MjY4NGE0NjMyNWQzYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a8975c598524b4b9598fd5322fa4894",
+      "statement": "slurm/adastra-stream.slurm runs pipeline_noWriteCol with two ranks per GENOA node and 96 threads each, uses ddf-pystage to stage the Python stack, strips /pe/cce/ from LD_LIBRARY_PATH and fails if CCE libraries remain, sets single-threaded BLAS/OpenMP, MALLOC_ARENA_MAX=4, MPI/CXI fork-safety variables, and invokes srun --label --kill-on-bad-exit=1.",
+      "evidence": [
+        {
+          "resource": "repo://slurm/adastra-stream.slurm#L1-L15",
+          "version": "repo-lines-v1:sha256:0832d26e9430943442dbe855c8c81c76b672affd89e43df47ba7180985548c3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzVmOTI4NTQ2YWVlNzg1NWNiMWRiOWFmYzhhYjNmMWE4YTM0ZDQzZGU1YmJkNjJmNzA3NmQ3YmE5ZjM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NGE1OWJhMTI3YjFjYTlmNWU3ZmE1ZmY0ZGE5OTExMDY1ZDYzZWUzNTM5NzUyODI5N2M5ZTFiYzUwMDU5YWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkOGIyYTY4YTIzMjk0OGZhZjg5M2Y1ZjA2NGIzYTMzZTlkYWZjMThiMmRlMzFmNzdkZTU1Mzg1NjkwYTMyMTgifQ"
+        },
+        {
+          "resource": "repo://slurm/adastra-stream.slurm#L46-L86",
+          "version": "repo-lines-v1:sha256:89844cb7630d1e0ccc096717d00ed0c6aa7ec8e8f06bb2d534796c6367d37a7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhOGMwMjMwYTY4ZjdjNjkwYjUxN2JhOTAxMjk1ZDJmOGE0M2I0MTRiN2RlMjI5NGE3NGNhMTRiMWYwZWU2MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZjM4ZjJmNjE5MDBmY2JiNWYzYjU3NWY1ZmJhOTQyYWExNTg4MTUxNjFiZjFhN2IwMzI2MzI0NjJmYzM2YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiMWVkZWUyYmE5YWRhMTM3NmI4YWQ3NmY3NjA3MWQzNGZmYzU2ZTM2OTMyMWZlOGNiNGZmYzU4NDIxZmUyOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5YWYxYjFjNGNiYWUxNmMxMTQyZmJkNTY1Y2U0NDZiZWFkZGYxZWY2MmY4ZDFmMDhlMzhjZTMzNDAxMWIxMjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4be0ceefb6c400a8c1ea039dd236870",
+      "statement": "scripts/ddf-pystage packs the venv, base Python and sibling source components into a tar with component/git fingerprints, stages to node-local storage only when sources are on a non-local filesystem in auto mode, and falls back to the original stack with a warning if the tar is missing or stale.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/ddf-pystage#L1-L43",
+          "version": "repo-lines-v1:sha256:b45e266dd819eaea6d87f6182aa5d22407620284c6f2a8de095c69b7b61f31d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMTgxOGU5OTlhMDMzMzI5OGM3NGQzYmI3ZDA2Mjg4MzcwZGM3NDYwYmM0OWRlN2Q0NTIzM2QwZmE1ZTlhN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0YjY4ZDllODk3ZjM1NDk0N2RiYjVlMjc0ZmYzNmJhYzQ1YjhhYzRmZDE4NTQxMmE1NmFkMjdlOGExYzJkYTQifQ"
+        },
+        {
+          "resource": "repo://scripts/ddf-pystage#L132-L180",
+          "version": "repo-lines-v1:sha256:23921287cb7f57581308c31d109de5b924181c5fe8601105ff4cad24e8421862:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhODY4YmRjMDg5N2QxYWMzMjU1YThhYzJmMDNhMDRlZGY1NmFhOTAxYzJhZmI5YzE3MDYxMTNlOGZiODAzM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzZTM5YmYzYjRiMjJkODAwNjQzNjI2NWM3YmRlMDgyM2RkMjIxMzcwMTk3YmQ2NTE5MjYxOGNiNjZkMjkxNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiZWU4OTE0ZTg4NzYxM2U3MWYzNGM5ZDNjZmEyMjE0MGUzZjk2ODAyNWMxMjRkYTRkYzdmNDBiNDc5MTExMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0YTRiOGJlN2I0MWFhYzcyY2YyNDI2NGQ2MzlmY2I3MjllOTA5MzI1ZGY0Nzg2YmFjNmUyN2ViMDMzYjc1ZGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bfd1e0ef4e24ed183d3069ee87d9d1f",
+      "statement": "Preparing the streaming test set involves generate_ms_set_simms.py (empty MSs), optional chunk_ms_time.py time splitting, DDF.py prediction into DATA using Predict-InitDicoModel, DDESolutions-DDSols and Misc-AlignSolsDomainsToMS, copying a direction catalogue to image_dirin_SSD_m.npy.ClusterCat.npy after cleanup.sh, and submitting via scripts/sbatch_log; documented runs reached image_ampphase1 and report open items including DIS1/second DD round and Slow solve interval clamping.",
+      "evidence": [
+        {
+          "resource": "repo://docs/ddf-stream.md#L101-L195",
+          "version": "repo-lines-v1:sha256:569199bcebdfd2dd60c5a22d91d8996b3feac526e9ed0a9b7bac8fd859e3c709:eyJzZWxlY3RlZExpbmVDb3VudCI6OTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwMzFjMzljODJiZTYxZDEzYTRhY2NlYjY5OGY4MjU1NWQxYWE0ODZiNTM4NDdkYWE3Mzc2ZDkwNWY0ODYxMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzZTA4MTAxMmRiZjQxNTZhYjA5ZjEwMzE0MmYyZDMxZjQ2Njc4OTY0ZjUyNDllNTIwZjcwNGNkNmE1MGNiZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyYzg3NzYxMWUxNmM0YmI4NDcxYWI3YzM5NjZjZTRjMTAyZTU0ZWIyODg5NjgwZjJiNTg3Y2FhYWFiNDE0MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmNzliM2FjNTFhODMzYmE2MmIyNWFkNjcxMDJhZDFmZjI0ZmQ5MTAzMzYzYjI3NTIzMTk2OTg2ZGYzNTNkOGIifQ"
+        },
+        {
+          "resource": "repo://docs/ddf-stream.md#L228-L237",
+          "version": "repo-lines-v1:sha256:30ec50246484789e68cccc0ce6313140820624a7566e05e8f637e85b05b8e344:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZjY1YmY4NDZiZGVmMDJhOWU1YWVjN2VkMDZkNTZjMWE0YTQ1ODgyNjRlMTdiZDY1ZDY4ZDBlMjBhZjQzYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0OWMxMDAzNTllNTNhNDU4MWY4ZjBhYjAyNTEwYzAxMjk4ZTkzM2Y5MDIxZjdkNzk5YzEwNTNjOGRkNDYzZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwM2I1ZjE4NzE3OTQ4ODJhZjU5NTAzYWE4MzVkNDVkZTVjMTE4YzkwY2VkZjkyZDdjYzNlMjBkMmM5MzRiNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

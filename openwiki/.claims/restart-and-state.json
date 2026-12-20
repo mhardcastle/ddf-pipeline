@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c0b69f78fbcce6d385f53b99f9e334b35244170f291abc39a8ee5c15587e2b96",
+  "claims": [
+    {
+      "id": "claim_c3f397c40d0e457bb2e9a47a87c585f5",
+      "statement": "With restart=True (default), scripts/pipeline.py has no run journal and each step skips only if its tested output file exists: DDF images test restored/dirty FITS, ddf_shift tests the facetRestored file, make_external_mask tests the mask, make_mask tests its output, mask_dicomodel tests the output DicoModel, each MS killMS solve tests SOLSDIR/<MS>/killMS.<set>.sols.npz, and merge/smooth/interp test their respective .npz files.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/restart-logic.md#L18-L57",
+          "version": "repo-lines-v1:sha256:3dfaeba3b92733520720b3267c08589f5d9676ed146b524af49eaa3c676bc0e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYjU2ZDhlZjZlNDYxZDdmZWFkNDE4NDczMWI0YjEwY2I4MTU1NjkwYzk2ODEzY2U3MWM5YWI3Y2Y2M2M5OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNzBjMzJiYjExMTI4NzhlNmFkZDBjOTk2MmM5ZDhiOTk0N2MyYzQ2MmJiYTc4NjAwMzhkZDRmYTU1ZjVlZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhNDI1MWY1M2I5YmQ2NTQ5NTE2YWZjYTYxN2E4OGUzMjAxNzAwZmU4MzkyYTM1ZDQ2YjU1YmM0OGE5ZGZlOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2YTBlZDE3MjljMWE1NzIzYzYyMjNjZWYxZDY2ZDhhMGM3MjkwMWY3NDRlYWM5YWZhNGZlYjQ5MmM2NDI5ZDYifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L1015-L1040",
+          "version": "repo-lines-v1:sha256:7179d498f9ac79cfa5d49607f31e40cf7506e83baa9b75610f9209bfe1e2aedc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYTE3N2VkM2JlZmE5MjE0ZDY0Njc5ZDYwNjZkNGVlZDVmOWE3ODZjNWY1MmIxNWU1ZWFiOGFjNzE3OWEzMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1Zjc5MTBkZjJlNzU3MzY2MGM1MmMxNmM0YmJmY2MyYWQ1YjY1YTQyMGNkOTZhYmRhOGQ3ODU3N2Q3Y2Q1ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3NTUxYzQ5MzFiMmVjNmZkZTA1ZjJmNTY1MzEyOWRiZDBiMzlmNzk3ZjM3NTJjNTVjOWI3ZTYyZmUzNWU3OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMGI1ZTY3Njg5NGVjZDhmNzE0ZTUwM2I3NGIwMmUzYTdlNTVkMTFjMWRkZmVjZTc5NjkzMjVmMDUxZjA5ZTEifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L491-L499",
+          "version": "repo-lines-v1:sha256:8a31b93bd4a2c328b4dbbef06b25e938d812e419dbb6c748e45b88069bc240d2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg0MGFmM2YyYWI4NTQ4MTk1NzQxMDQxZTUwZDJmYzRkMDNlMTdmMTUyZjRlYWZkNTc4NDgzODRlODhhMTg1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2MmY1NjMwOWI1NjgzZTU1YjY3NmExOWEzNDM2OTBjY2E0YzhiOTEzMTk3MjcxNTIzMjQ4OGE0NjFlNWIzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThkNDkyY2Q0YTczMDY5Yzk0YWIyNmY4ODNlZjJhMjg3ZGY1NjM1YTZjZThhMTQzZDQ0MDNiMzRjNzI2M2M5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODlkZmNkMmY4YzliZjk4OGY1OGVmZmM5YTZlZTMzMWM2NzQzN2I5NjUzNWZkYWU2NWU0OWI1NDI2MjQ1NTQwYyJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L572-L583",
+          "version": "repo-lines-v1:sha256:6196d8f48f8dfcc73820a217f818daf052633ff1958a0c2e5d5d6b4b5e542850:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YzQxNzU1N2MyM2FhNDk5ZjRkOWUzYzdlZGMzYzIwMTY0MTEyZGEzMzMwZjI4NDYxN2YxNWQ1YmYyNDUzMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiOTgyZjM1YzFhNmUwN2M4ZmFlZGFiMmNkYjA1YmQ5OWRkZWZiZGJmMDZmMmVhMjk4ZjRjODFkY2U0MTcyNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5NmQwOGI5YWU1M2U5NTg1YjQ4NDNhOWRkOWNkNjU2MDU0YzQwZDY1NDcyMmQ2ZTcxNjZlMDA1MjIzMWM5NzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkNDc1ZjJiNDk5YTNlZGJkMWQ4ODJjN2VhM2Q2NzY5OGVjMDZlNDllNGRiNTE4Yzk3OWU1OGI3OGUwMzU0OGEifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L668-L671",
+          "version": "repo-lines-v1:sha256:f84e7e57e5c256f98006c285ab36f149878633e5d87006b162a9e04b8aec5c90:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA5MmQwMzU1MjY3N2FiNWY3Y2FkY2YzY2JkMzU0Mjg2MDllODFjMjQ5ZGQ1NjMyMDE5ODg4MmM4MzBiMTFkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY4MjBlOWEyNTM3NjFkZjgxOWY3ZmIwNmNkNDUyZjYyZGIzNWQxOGNlODYzZTUyNzNkMTlmMDJkZjAzNWNlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmEzY2Y1MTkyMzU0ZjcxNjE1YWM1MTAzNGIzZTk3YzIwZWRhOTk2NDNmY2FmNWJiZTZkNDFhZDU5YmQxMjE2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDVhY2UzNTA1NmU3MTFlNTZiYTliYmJiNDkxMjkxNTc0NmNjNmY2YTM4MGFjMGRlZWYzMzFhYTBmYTBjN2Y0OSJ9"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L760-L783",
+          "version": "repo-lines-v1:sha256:bf0a0ce3e604112de730c790caf3c3d85aa0621fa26f8cc6ab389ded8a71e0f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNDU5NWQwYzU5YzhkNWFjNTgyODE2MDY0OTJjNDJhYzQwYjA3YjAzNTg2N2M1OGVkNmQ4YjgwYmUyYjZhYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5N2I0N2JiODFjZTkzY2JhNjdhZmMwODY5OGE4MGNmYTA5M2E4NjY3ZTljOWY5NjUzMzc4MThkNjU3OGQxODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhOTg1MzgyODQwZmE2MmQ1MmExMWYwNWE0YmZkYjU1MWZiYmUzMWE2N2E2YmE1MTE0MDAxZDE1ZjUxMWViODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxMmE4Y2E4NTUxMTY1NmFjYTk3MzMzODEyYzkyYzQxNGMxOGE4NTQzYmYxMmE5ZTFjYTU5YWRlZDJiZmJkN2EifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L896-L918",
+          "version": "repo-lines-v1:sha256:dc8e36bcedfc696dd94f25bc80de393528d338e9769612f90733b465959ca0cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNzc4NTM3ZTVhMjNhZGEyYmE3ODZiYmFhNmE1NzY1MDUzMWU1ZmM0OGY5ZjkwMWVjMWMxZjBlY2U1NzVjYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0NmM2NTVmOTdhMTI1ZGNjNTFjZjVlM2QyMjU4ZDZkOTY4NjhiOWM4NmI5ZTkwYjZlZGE5N2Q3MjRkMmYxZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNDk2NzJhMjMwMDBmZDMzYTZhNGZlMzhhMjExMjRiM2E5ODQ2MDQyOGZhZGRlMjNmZmUzZGYyMmFkOWM0NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiMDRkMjE0ZWFkYjI2ODc3ZWE3ODJlOTgwZjI4MmNkMmI4MGJhMDFkZDhiODgyNDU1MjMyYzA5OWU4MGViYTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_00cb216d8cf34bb296c9529e8727a0be",
+      "statement": "The file-existence tests do not inspect file size/content, options or inter-step dependencies: partial or zero-byte files count as complete, a kill during a DI calibration can leave DATA_DI_CORRECTED empty and weights zero while the solution file causes a silent skip, and changed options are not detected by existing products.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/restart-logic.md#L72-L125",
+          "version": "repo-lines-v1:sha256:d182ea97bf0530e6066ca6ea7d568a49c2a744244b8197dda75234af242af89b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzOWU1ZTM1YjY0MTAzNGY4ZGRlM2UzZjhjMDg5ZjkyNzUyMjFhNTFlZWVjMDRkMmFlOGQ2ODAzNDdkZDZiODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlM2I4N2Q0N2I1MDVhNzI5OGI1N2VmNGRjZTg0ODllMzgwYmQ5YWJiMDJjNjEwZmRlMTNkNWVhY2UyOTEwYmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxZTdmMGU5NzY1ODk4NzE5OTJlNTI0ZThjODBjZWZlMDMwZDNjNzQ5NTdlZjUyM2U1YzNlY2I1YWFiNDdkMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhMTFhYWU4OTQ3MzkxMzBhYjQ0MTQ3M2E2ZDEyZjU5Y2RmZWNiNmVjNzNmYTc3MTU5MjI2ZjRmZDk2OTA5NWUifQ"
+        },
+        {
+          "resource": "repo://docs/how-to/restart.md#L32-L44",
+          "version": "repo-lines-v1:sha256:f2d0fa78c96dc47674e4daa367205d444995a11f61312330e17b70def561d07d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0YTg4OTIzMWNiZGMyOTJjNjg1Y2RiYWFjOGM0ZTYwZDMyZjZlN2IzNTI0NWIwNWRkZjg2OTAyYjhmZTJlODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYmNmZjcwMTNlNjYyNmI4MzI5MzBiNzA1MWQ2ZmQwNTk3ZGFmZmY5NzEyNTQzMTUzNGE2MGNlNDg4MTg1MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1NDZmZWFjOTg0ZWRjMmM2MTk2ZmNkNjkyNTYwOTVlNDFjZWJiYjE1OGZmMzliMzJmMGJjMThhMDVhZjBlMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNmZjZjViMjQwYjUwZjMzYjc3NmY2N2YzN2FkNDhmNzkwZTI4M2Q1YmQxZDFkZmJhNjhmYWMwMWM5MmViM2EifQ"
+        },
+        {
+          "resource": "repo://docs/how-to/restart.md#L93-L97",
+          "version": "repo-lines-v1:sha256:db80a016f674563aae15d427200cd474e9448513ca839f09a52977c4ebaa0d5d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RkZmYzYTk0ZGIzYzlkZDdjMjc3MTk3N2NkZWYwNjcwMWZjYTYzYTEzYWViZDA2MDFlNjlmY2ZhN2VhNTlkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjZlMWFkYTE5MWZlOWFkYTE5ZGE2MGJjOGQyMjliMjRhYjA2M2RhOTBkMjZkZTcyMWU0MzIzM2NhZWUzYWE2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGM1MDI5YTBmZGQ1MzA1MjYyOTQ0MzIxNThjYWMyOGY2ZWYxZjNjYTQxMmFiODU1MWZhYTZmMDYwNGNkODdlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjRkZDM1OWI1MjZlYWFjNDJhMjg3ZWQ1NGExMWQ5ZTc1ZGZlNTRmODk5MTRmN2I5ZGE0MjAyMTUyM2FmMjVkNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5dbb491097934aa6aa8e54ae483a5a64",
+      "statement": "Every start clears shared memory and the cache of both MS lists regardless of clearcache; clearcache_end clears the small-list cache before the full-list switch, while the full-list end-of-run cache clear after main() returns is unreachable. Monitors, CleanSHM, checkColName, check_imaging_weight, remove_columns and redo_DI behavior also runs on every start when enabled.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/restart-logic.md#L127-L142",
+          "version": "repo-lines-v1:sha256:95fb03121ab3e6a25d01c63336b19a08b8d9454c6d5059b8bd72bb076b3bae3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2YjY2ZjIyYjZmMWRhYWFlMGM0MTc1MDM3YzU3N2YxY2YwMWEzZjE1N2NhZWYyOWY5MzAzNzI1YzAzOWFiM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYWQ3N2E1NTY4MGEyZTE1MDRlNDE1NDcyNjYxZWYxZjQwYWZiOTRlZWMzMTViYjVkMGJkNzM5ZDA1ODVlYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMTg3MWQ0MmRmNzQxNjQ3ZjY5ZGYyZTkwODBmNDczNGQ0YmNlZWViYzU0N2MyMDYzYTY1NjVlMDdjMzkxMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiODY5MjNiY2FiMmY0NzZkOTllZjEyNWQxZGQ2YjI3MzYzOTIxMzBiM2ZlN2Y0ZjE5MGUyNDNjNGRiYjJmNmQifQ"
+        },
+        {
+          "resource": "repo://docs/explanation/restart-logic.md#L59-L70",
+          "version": "repo-lines-v1:sha256:0cf59b93db1e70ea9693d131d4acdbe0bb36b273bb2c3b198f5070c40a609e4d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyODJmYTZiYmM0NmY1YzE3YTE3OGUzMGE3ZWZkYTU2MWNhZGQ3MDJiZTc5MmE4ZmFjOWMyMGQyZTQ5OGY2ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiOTMzMTlkZGU2Mzk5NWQ5OGMyZTk2NjAyZDUyYzhmMWM0NjExMDc3ZjlhODE4M2RlYTYzZjgyODk2MGE2ZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNTg4ZmNjYzgyMWM2NWE5YTJmMmE4ODI5ZjcyYjgwNmQ3OTgxY2VlZjM5MThjYWJjOWYyMTQwMmE3ZjM2MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlMzRhOGQ3Y2Y0OTEzZjA3MmQ5Zjc3OTFmNmQ1YmNhZGU5ZWMxZjdmZDMyM2UyNjU2Y2ZlOTM2ZDliMDg4YjQifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L1625-L1652",
+          "version": "repo-lines-v1:sha256:87cced184243d1eb2ef8f8bc8809bf00d7d058922dc85f0a6fcd0ae6106b7627:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NjIyZGYwNjgxNjQ2NTkyY2I1NDUxMzU5OGE2ODU1NjA4NDY4NTE3YjQxMTNlM2I5N2Y0ZTE3NzIzMjFjMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyOGFjMjNmMTlmZmQ2YmUxY2Y2YWVjOTlhNWRlNmY4YTMxOTY4ZDM3MTNlZjk4ZDI0YmJiODU0OTM4Yzg2MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzMjE4ZjRlMGU4OTk5NzBhNGE1ZDVhNjcxMjZjZjZhOTNkYmE4Mjg0ZDBiNzBiNDY1OTFhYmExMDEwYzUwZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0N2ZhYzAyNWFkMDFiZDY5MmJkNTZmNTA4OGE5ZTY4YTI3ZTUxNWQ3MmFhODJhZTllZWU2OGI4YzhhMGViYWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d38ec72f9fe4a1381deb4fb771608cd",
+      "statement": "check_mslist_ranks validates both MS lists before stages for missing files, blank entries, and fewer MS entries than MPI ranks, producing a Configuration error; its unit tests also cover host@N:path entries and the deadlock explanation.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_startup_checks.py#L11-L62",
+          "version": "repo-lines-v1:sha256:da54d776474df2bebcec60154990620b0ab18219edd04f66dc13fc4d3c6562ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmZGU4NDcwMWQzMjU2YTFkMTI4YjQ5NTE5MWMzYTRmMGUyOWJmMDdhMjMwMTZlZjU4MDhmNWUwM2Q5ZWZhZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxODU2YjhkMmYzOGEzODkzNjAwZTVmMjQ4MWQzNTMzNjU1Yjg3NjA2N2JkOTU0NDgyZmI5MDJhNjIwMGQ0OWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0OTEyNWRlMTA0NTkzYmU5Njc5ZjE3OTcwNTJhNTk5ZGMwYTk1MjY5MGY5MTUzODQ2YWQxMjUyZDEyMDgyZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://utils/startup_checks.py#L8-L61",
+          "version": "repo-lines-v1:sha256:76f86d10a19e7de097f49389cbd4ce25a084f1c83ce8b820d1974d84eabfeaf1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMThhZDNhMjljMzNlODU1MTM1NGVkM2Q5MDA0ZmVhODNjZDRlN2Y5M2MyNjQ3ZTQ0ODMyNGM5MzFlMjM4ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4YWU2MGEwOWE3ODRiNDdlYTA4NTMxNmJmZjkyYzY4MDExZGQ2NzBkODlmMjhkYWY1ZGE5YmI2YWU0MWJjNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb22be3d8d71415cb0565ac3133e21cf",
+      "statement": "redofrom raises NotImplementedError in this branch, exitafter stops cleanly at named stage boundaries with exit status 2, and catch_signal=True handles SIGUSR1 by stopping at the next step boundary with exit 1; in MPI mode USR1 is unreliable after the first in-process image.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/stop-with-a-signal.md#L55-L100",
+          "version": "repo-lines-v1:sha256:6f6a16b544cd30b8003836d5205368b1ee2b3de5404d97c1bcd43ec415ef0b0c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZWM5YjM1MjhjYWViZWJlODliMTVlMDgxNzA2YzI4NjY4NTljMzRhODdiNDMwZmUwZWRjOGM5ZTAwMjk2NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYmIyMTlkNzhkNDMzYjVjMDM4YTQ0ZGJkYTcwYjkxYTE4ZTc2YjQ0MjljOTJjNDdhNTViYTY5OGJmZTM5YWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwNWRjMzE2OWFkMDY2OTk4MzZiYWZiYWIxZmZiM2VhNWVhNjMyMzM5YjAxOTFkMmUzNTRiOThlODUyZDQ4NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5MDViMGQxZmYzNzdkOWJmMDA0OGU0NDNhYWMzY2JmY2QzMGExZDA0YTMxNTYwYWNhNjgxNjBjNjIzMmY1MzUifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L1583-L1585",
+          "version": "repo-lines-v1:sha256:6cf29218da9d82393b74c14535e61eb1774d99190bb1658603d6277f35168259:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ5OWViYjVlZjJiZDY2ZjNhMDI5OWUzYTgwYjM0OGRlMGVlYTEyZWUzNGRkZDczZTBjM2NmMDViMjFkNjJkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFlZTIzNjViZDFkNzZiZDA1YzIyNjY2OGY3ZmM0ZTJmNjRiYmNiMzM5MzAwNDA0YzhmMGFmNmQ2NGQzZmQyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk1ZGExOThiYTY1MmEyMzUwNjY0YzA3YmRiMmE5YWZmNDM1ZjkxZTdkYmY1ODU1MzUwYmZjMzJlNDhhNDM1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI3NzcxZTBlYTQyNDU4MWUzYjZkMjZkZTMyYWViNDk4NTdlMGU4YWYzMmUyZDM2ZWQ2MTFjYmE2MGU3MDFlYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_992e7af761fd48f2b776d1bba1739885",
+      "statement": "Archived datasets can contain stale table.lock files that should be removed before running on Lustre; only table.lock is a lock, while table.f0/f1 data files must be kept.",
+      "evidence": [
+        {
+          "resource": "repo://docs/data.md#L11-L14",
+          "version": "repo-lines-v1:sha256:439e9f57b403af99cad17d47f31a4cbee0200c00a9e63989c48e8cf071dbcded:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUzN2RmYjcxYTk3Mjc1ZDE0OTg3NzdhYmNjM2MxODBmMjFkMzljNWJiZjQzNTdjMWQ4ZWM0NjljOTczMDYzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU0MjRkODMwZDcwY2Y2ZmIwNzFjMDAyNGJiNzAwNmFkMTg5NjhhZDU0Mzk2MWUyY2U5OTVlNTAxNGVlMmJkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzI1ZmE0OTI3ZGYyMTIzNTI0MWRlNjcxMDZhMWFlMzIzMDQ0ZWM4ODFiYTkwMTZmMGYyNGY5ZmIyNDJmNDE2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBhOWIwZWUzNmVjOGRlNjY1MzFlYmQ1NzQ2YzY0MzljMDA0ZjNjNjJiYTI4MzNjYmYzZDMwNTI3N2EyMDVmOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c4cbe2bd1e14c3da98f667e0fd095fc",
+      "statement": "Safe recovery after a kill requires confirming no DDF.py/kMS.py process remains, identifying the last incomplete log/solution, deleting that step's incomplete product, clearing shared memory, and rerunning the same command; option changes reach only steps whose products were removed, and cleanup.sh is a destructive full reset rather than repair.",
+      "evidence": [
+        {
+          "resource": "repo://docs/explanation/restart-logic.md#L160-L185",
+          "version": "repo-lines-v1:sha256:d76fe678ae89980caf5ca3aac4b717be3c46719b2bc61bd03dabb2c53bc5c4c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MTU4MmE0MzNmODIxOTVjNDllZGQ1ZTQ1MjFjOWQyMzQyZGU5ZTRlZTA5NDc5MjM4M2M1ZTg5MjAwNzkxMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMzNhZWEzMGE3MzFlZTRhZjc3OTUwOGE5ZjZjY2M1ZDVjODRkMzY4NzM4YjAyMjMzZjM2YTQ2YzdlMDAxMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZDFmMmFiMWExYzNkNDIzMTFlNmFiZGE0ZDg3NWU1Mzk3YzFlNGFjZGVhMDk1NGUxOTIxNWVlOThiYjk5OGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlMGVjYWUzODc0OGM2NWU0M2I5NDAyYjg1NmRkZjRkMTViODY2MDZjN2EwNTc0YTZlZjRkZWE5Mjc1YTQ2NGUifQ"
+        },
+        {
+          "resource": "repo://docs/how-to/restart.md#L51-L148",
+          "version": "repo-lines-v1:sha256:1c6d4dd688e851d1072f6cdd907cae20fd07bcea246127078a4885d56aa79e7d:eyJzZWxlY3RlZExpbmVDb3VudCI6OTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3MGVmOGQ3ZDAzMmNhZTIwNWRlYTJkMDc4ODc4N2U0OTQ2MmE5NzYyNWIxODY0ZWVjNzQ5MTQzZTc1M2MwNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNzAzNzQzYzJlOGE2ZWFiNTdkYWQ5N2FlZjQwODZkNWVlYmJmYjcyZDg2ODcwZWMzZjYzOTJmM2M4MzllNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwZmMyN2M3ODJhMTZmMDU1NTA1MjBmYzczYjIzMzI5NjE3ZTY1YWRiYWU2MDBkNTYxYzU1MDU5NzYyMDY3MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YzVmZDIwMmUwNjc1NmEwZjAyODU3YTViZTgyYmNlZjk1YTkwOTExNTg4NDg0MjUzZDQzNzU4ZmNlNDM4ODYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

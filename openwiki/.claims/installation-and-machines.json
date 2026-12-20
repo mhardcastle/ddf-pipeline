@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:eb853348b390547588d9a0e6e7e46dd3f1a308c7d13c352afb2b4240e140ead7",
+  "claims": [
+    {
+      "id": "claim_2537b13d7b6a433ab9a2bbc5038b3192",
+      "statement": "The Adastra and Jean Zay uv installers resolve the repo from their own location, clone or switch sibling DDFacet and killMS checkouts on HackathonRennes_June26_Adastra (or DDF_BRANCH), create a Python 3.12 .venv, sync the mpi-support extra, reinstall mpi4py from source, install the LOFARBeam wheel, and optionally pin DDFacet/killMS with DDFACET_REF/KILLMS_REF.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/install.md#L8-L32",
+          "version": "repo-lines-v1:sha256:cfb1215cd1f74b21ed16e1746a91eaac70c264d25d0859b9b58d6e7832004e3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MjlmYmYyMDI5NzdkYTI0NzVmMjIyNDk1M2M4YjNiNDkxNThlMTAyYmNkNDRkZWE0ODNlNWUyNTdlMDYzNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4YTJjMzNkNTUxN2ViYzA0Y2EwMDQzMDFiZWVmMzBjNDNkNmUyN2FjMTUwZmJiZTI0NmRkYjA3ZWRiNDBjNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZmQwYmE3NWRlOWYyYjI3ZjZiY2VmODYwOTIzZGQxZmJjNzc5ZTI5YWVkOTQyNGI2NzIxYzQ1MDBkN2YyOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2NzYwMTY0Njk5MTY1YWMwMDU5M2M1ZjZiZTFjNjc1NWI2M2U0ZTUzMDlmYmE0MDcwZWM0NWUzMzJlYThjYWUifQ"
+        },
+        {
+          "resource": "repo://install/install_uv_adastra.sh#L13-L61",
+          "version": "repo-lines-v1:sha256:fae7be07b54db8526ef890d3235af0e375bd02975388c5365c35e37f3f95615d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YmQ2NTY3NGU1ZWZjNTYyNWE0NmQzMDY2NGRmNDEyZDFlZmEyNWVkYjI1Mzk0MjczODQzYmQ3Y2NlYmFmMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNzVjMmIzZDE5YzQwNGM4NzM1ZDA4MDZiMTJmZjg4ODNhNjE0ZWE1NmM3OTJlNDMwNjU3YmI2YzZiNGYzZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkYzViODcxOGMxYjAyYzMwODM2M2E1YzBkNjAwMjU0ODc5N2JiOWEwYzFmOTEzMWJhZWMzYTA2MzYxNGQ0MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://install/install_uv_jean_zay.sh#L13-L59",
+          "version": "repo-lines-v1:sha256:c5aa0636bb46d1c0b9e449cb2f1a595c10d00f9271a78de2a7472b0679c11c21:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YmQ2NTY3NGU1ZWZjNTYyNWE0NmQzMDY2NGRmNDEyZDFlZmEyNWVkYjI1Mzk0MjczODQzYmQ3Y2NlYmFmMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNzVjMmIzZDE5YzQwNGM4NzM1ZDA4MDZiMTJmZjg4ODNhNjE0ZWE1NmM3OTJlNDMwNjU3YmI2YzZiNGYzZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkYzViODcxOGMxYjAyYzMwODM2M2E1YzBkNjAwMjU0ODc5N2JiOWEwYzFmOTEzMWJhZWMzYTA2MzYxNGQ0MDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8462c9e741f940af8e34b16ffedf2a98",
+      "statement": "Sourcing init_dev_venv.sh activates .venv, sets DDF_PIPELINE_CATALOGS=$HOME/CATALOGS, pins OPENBLAS/PYTHONHASHSEED settings, and adds sibling DDFacet, killMS, ddf-pipeline scripts/utils and lotss-query to PYTHONPATH and PATH.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/install.md#L34-L52",
+          "version": "repo-lines-v1:sha256:a2471c281207482e7cc47db762e99ce1905e2e42af866ebff85e756e11cf56db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0Yzk4ZjllNWIyNzc0ZjFhY2QzNGY4MDczOWIxY2MyNzA4NjZmMzQxZjk1NjJjNjA2MGE0NmVmOWI5MjA4YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlY2IyZGRjOGU0MGM1MTQ3NGE4MzMzMTNkZTZkYzE4ZWE5MjI0NTgwODNkNWI0ZDhlNzI1ZmNmYjAzZDJlOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkNmJkODIyNmEyN2M5M2ZhMDE5ODgxYTBhYjFlMGFhOTM3NzAwOTYwYmNhYWM1ZGUzZTI0YTkwZjE4NDk2NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwODExODk0Yzk5Zjk4ZGI1MTUwMDNkNTIyNjFkM2M2NWMwNGY1ZDUzZjdmZThhNGYyMjNmOTAxZjkyMDk5NDEifQ"
+        },
+        {
+          "resource": "repo://init_dev_venv.sh#L3-L38",
+          "version": "repo-lines-v1:sha256:10cf6f7f2446db12db40d294301a2bf7cd5bb07d43a459638d10b05217401266:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZWViNjg0YWExMjUyOWQwNWY3ZmEyMzZlMjU1YjM2NTM4NjlmZDAzMTgxMjQ2MDc0N2RmMzM0NjkwZTAyYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZjZmYzI5MjdmMzMxZjY5ZWRlOGQ5NDlkZTYyMTc5Yjc5NmUxMjE3ODg4YzU4ODYyMTEzNDYzMDNjNWZkZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5NjIyZmFlMmFiMDJmZTM1OWVkMTUwOTY0YTkyNjUzNjk3YmZiMjM1ZTIwOTQ3YWEzYzNmMzg1NDg0ZTk3YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_029cd6370ad64cf0bcef30173aa1e1e0",
+      "statement": "Adastra GENOA nodes provide 192 CPU cores, 768 GB RAM and Cray MPICH 9.0.1; the installer/launcher load module versions craype/2.7.35, gcc-native/14, cray-mpich/9.0.1 and gsl/2.7.1, and compiled extensions must use GCC/GNU OpenMP with CCE OpenMP libraries stripped by the streaming launcher.",
+      "evidence": [
+        {
+          "resource": "repo://docs/machines/adastra.md#L27-L57",
+          "version": "repo-lines-v1:sha256:0c70637ace8ae3ad608f772c588158b50bd1e549e6767cc507669eff468dbb98:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjMmU4NTc0ZjMwNmQyNTQ4OTI5NTBjY2I2N2E2MWRiOTAzZTYwMTRmNWMyMTViOThiYjFlYmU4YzgxOGU0ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4OWYzZDIyYmYyMGZhOGJkMDk1MmJmYWRmZmY3ZmM1YzM4ODQ2MjAxZDY0MDljZDVlYzVkN2RiNzEyZGVlMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmMmQxYjI4YjRhZDYxODgyOWFmMGRiOTdhNmI0YjA4ODIwYzA2YWVkY2IwMzk0OGNjNGU4ODMxNTQ5ZTNiYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliNTRmYjhjNTIyYjI2YmExNGM4ODkwNDJkMWFiOGY1MzY4ZTJkOGVlYjQzNzhmZGVlYjNhNjkzMGJhM2RiMmEifQ"
+        },
+        {
+          "resource": "repo://docs/machines/adastra.md#L6-L25",
+          "version": "repo-lines-v1:sha256:043a33df8de96c3a365119f1e9b6dc09afbd96761693c50aa03e7d8ff5f8b8c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MTE4Y2Q2MmQ2OWQzNjhkYTNmYzFkYzkxOTE5MDk3NDE1ZTJmMDYxYjVkNGJjODdjZTdiMWQ0NWZlZjIxNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MzI2ZTQ4MmU0MzI0YmQ5YTQ3MzZjMjI5MzA1YWE2ZjU5NzM4ZTAyNjRiMmMyNTM5NjIyZGJlOGU5YTZmNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3MTgwODdhODM5ZWRlZDBjNjIzZDYwMDQ5ZTFjYjNmZGY2NDY1NjBlNmNmNGE4YTA2NTkxOWI2Y2ZjZGQwYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhNTAyZWFiNDBiOTM1NjQwYzVkYjk2YWE1ODc2ZDVhMTc2MDJhNmViMTIwM2M0YzQ5MTMyZDUyOGQ4MmViMGQifQ"
+        },
+        {
+          "resource": "repo://install/install_uv_adastra.sh#L28-L36",
+          "version": "repo-lines-v1:sha256:45b76c8744ddaaf1095a480c3e7a8e3c28332229d3c8e18ccf0ff2f37e9d91c3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjkwZWYwYTc5MDBmMDU5NGM1ODk2OGEzN2VjOWZjYjI5ZmFmNTM5NjJiOTk5MGVjYjFhZTc0YWQxMDNjYjk4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDgyODhmNzk2MTBhM2FiNGE4NGU2ZmY4MDU5YTgzNTNhYjkyOTZjMmJjYmY2OTUxZDQyOTM2NmY5ZjZhYjA3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFhYWVhOGEyZjgyMzkwNmI2MzA0NzMxMGRkZTQ0N2E1YjYxNjMzZGRmN2M3YzFjN2IwNzhjNGI5Nzg5NmRjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRjMDFkYWRkNDEyZTM0N2Y2Yjc0OWMyMDNlZDBlNDIzNDU1YzYwMGMwNTBkMzkxZDZjZTkxYzFlZWEzZTg1NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ccc2d1e5d5f34233bf1fa8593d2f5145",
+      "statement": "Jean Zay cpu_p1 nodes provide 40 Intel cores, 192 GB RAM and OpenMPI 4.1.6; the modules are gcc/11.4.1, openmpi/4.1.6, cmake/3.21.3 and gsl/2.7.1, and the shared install/checkout path is under /lustre/fswork/projects/rech/doz/commun/astra/continuum/ddf-pipeline.",
+      "evidence": [
+        {
+          "resource": "repo://docs/machines/jean-zay.md#L7-L39",
+          "version": "repo-lines-v1:sha256:8adfd2021f4436a3a80b105ee42403912fa6d826e55eb852d30b98b63075be74:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MTE4Y2Q2MmQ2OWQzNjhkYTNmYzFkYzkxOTE5MDk3NDE1ZTJmMDYxYjVkNGJjODdjZTdiMWQ0NWZlZjIxNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMDIyYmJhNjgzZjI3ZDIwNDU0NzE2NDcxMzNhZDdhZWQxOTUxYzM5OGZjMzE4OGUwZDA4NWZmZjAyYWJlZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhY2ZiOTUzN2M4ZGI2YzAwZTg4MTk5MGY2NjQ4NDA1ZTc2NTdkODcyYzAwMTg2NGJiZDUzMTAxODRiYTZkYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3ZmM0NjM2NjcwYmE4ODE4ZDE2OTJiNjllMThjYjYzNDQxMTQyZDQxODMwNWQ1MDYwOWViMTQ5YjcyNWJlYWMifQ"
+        },
+        {
+          "resource": "repo://install/install_uv_jean_zay.sh#L28-L34",
+          "version": "repo-lines-v1:sha256:807a0e69d9243c4b4330ebfdd13f60a14b3630cb28ab4627e59cbcae52e007d4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjkwZWYwYTc5MDBmMDU5NGM1ODk2OGEzN2VjOWZjYjI5ZmFmNTM5NjJiOTk5MGVjYjFhZTc0YWQxMDNjYjk4ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDgyODhmNzk2MTBhM2FiNGE4NGU2ZmY4MDU5YTgzNTNhYjkyOTZjMmJjYmY2OTUxZDQyOTM2NmY5ZjZhYjA3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFhYWVhOGEyZjgyMzkwNmI2MzA0NzMxMGRkZTQ0N2E1YjYxNjMzZGRmN2M3YzFjN2IwNzhjNGI5Nzg5NmRjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWRjMDFkYWRkNDEyZTM0N2Y2Yjc0OWMyMDNlZDBlNDIzNDU1YzYwMGMwNTBkMzkxZDZjZTkxYzFlZWEzZTg1NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_28a7e05f06f0429aa5f0f11f8f1aaaf0",
+      "statement": "install/install_data_jean_zay.sh downloads CATALOGS.zip, Sim.tgz and Simul-Hackaton.cfg with pinned SHA256 verification, extracts the simulated dataset under ${SCRATCH:-$REPO_DIR}/ddf-sim-dataset, and adds monitor_dir = . to examples/Simul-Hackaton.cfg.",
+      "evidence": [
+        {
+          "resource": "repo://install/install_data_jean_zay.sh#L10-L108",
+          "version": "repo-lines-v1:sha256:b630387012ad3c7731d3ca9275d6d9648a3029eee6fb38784231c1088dfffd4b:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZjcxMTVlY2ExOTYxMWZiODkwN2IyZDAxZjY0MGFkMTkxZmUzZjJkMzY4OGM5Mzc2YTUzYzdhMDllOGUwZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhNDRhZjI3Y2U3ZmIxNTBmNWQ1MjAwMTI1NGQ3NGQyZjQzMWM2M2FmZjgxY2Q4NDdiMDZkMWIyODk3MmIzNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjODkxN2ZiMjg1MzY0NmJiMDA1YTA4MzI5MzJkMjU3MGQxNzI5NDA3YTYxYjM3NzhkZGEzYmIzN2RjMDM0YzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_28002fc595704260a3d9cc779f8a469c",
+      "statement": "install/install_data_big.sh downloads and SHA256-verifies the LoTSS big mslist, big-mslist, configuration, CATALOGS.zip and multi-GB Measurement Set zip into BIG_DATA_DIR, then copies the two MS lists into the extracted MS directory.",
+      "evidence": [
+        {
+          "resource": "repo://install/install_data_big.sh#L45-L99",
+          "version": "repo-lines-v1:sha256:d2a6558bbf5f427ba4ec4ff5f1b304f2f10912d54f4739fb66f73a19c58cb9ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYzg2OTM5NDA2MThjOTExZGVhOTRlOWY5NTg4Njc1ZTVlNTkyMDA1MzUyZjIwMzY0Y2Q5OTM4ZjY4MDk1MDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZjQ5YzgzMzgxM2Y4MWFmMjIwNzk5ZDY3NzQ2NzM0YmUyOWZhMmJiMzkzMTdhNTEyMTIzMGY2YjRjY2EwZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyYjNlNjFhOWFhZWRjOGMzMjkxYjRiZDBiOTU2MDEzZDJhMjhjYjhlMDUwNzU3Zjc2ZjFlMWJkYTFhY2Q1NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3ODk1ZmFkOTU0MDg0ZTU4YTZiM2ExN2FjYzQzYmVkN2JlYmU3NzZkNDFmODVlNDk0ZWRlMzJhNDliNzFkODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_380ed93b78a248bba558bc2a486c3fb2",
+      "statement": "Key runtime environment variables include DDF_PIPELINE_CATALOGS for $$ catalogue substitution, DDF_LOCAL_DEV=1 for package-style imports, DDF_MONITOR_DIR for monitor CSVs, PBS_NODEFILE for getcpus(), DDF_SIM_DIR/DDF_PIPELINE_CFG for launchers, and DDF_SMOKE_CHECK/DDF_SMOKE_REFERENCE for smoke validation.",
+      "evidence": [
+        {
+          "resource": "repo://docs/reference/environment-variables.md#L65-L86",
+          "version": "repo-lines-v1:sha256:66a392471c92da040d604e341e3ebd10baf1dcacba9dc2d281daa0aacd7a9887:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMzM5MTdlNjgzMmJiMTQ3YjVkYTU5Njg4YzU2NDU3NTE3MDA5MTU5YTE4ZWQ1MWM3NzFjZjRlMGViNmMwYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhYTE5N2VhZWVkZDFmYjUxMTM4MTUxMjdiODU2ZGE3Y2VlY2ViMWI2NjY4NmRkMGMwODBjYTYwYmFjZmQyOTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkYWU4NWFiODdiMjQwNmMxNmJjM2ZiMzJiNzJmZTg4NDI3YzA0NThlZjRhMDY3MWNkODBiZGM2OTQ2YjgwZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4MGNmNTJkYzFmNzllOGFiYjZiMDhjMGQwNmMzM2FiY2NjOWM0ZTA3Zjk1ZTdiNzk5NTU2YzQ4MzZjZTQ4YTAifQ"
+        },
+        {
+          "resource": "repo://docs/reference/environment-variables.md#L9-L39",
+          "version": "repo-lines-v1:sha256:b861fc2138aa586f51ab7d15ecd1a5536758de3f6a0f8632094f205345917a77:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYzhiNDU3MGVhYWE1NzhiMDEyMDc0ZGI4NjU4YjZhNWZjNjk2ZGUwOWE3YTYxOWMzNjg1YzNiOTdmNmZhZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwMjIyODRkMTRjMmI3OWQyOGY4OWM1YmFkM2E5OWYxNDNkNjAzNGYwMzlmMDczMzk4MDZmOGY1YzdhZDFjOTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0ZjgzZTBmOGI3Njc4MjAxYWY3MzQwYjkwMTYzMTczZTE1MzI4MWYxOGEwNDFlOGE5YzVmYmMzNmVlYjliMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZDFhMmI0YWE1NjUyMGJkMzg5Mjg1MzBhNzc2MmQ3ZTVkN2YxZDJlNzcyM2FiNWRmZTMxZDNiZDY4NjkwZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_24461c15f884429a9baba6211d79b0a1",
+      "statement": "Real-field operation needs LOFARBeam (or BeamModel=None), catalogue files via DDF_PIPELINE_CATALOGS, sufficient shared memory (/dev/shm) and RAM, and optional helper packages such as reproject==0.14.1, radio-beam, photutils, astroquery and astropy-healpix.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/install.md#L64-L94",
+          "version": "repo-lines-v1:sha256:966c472af4cf760116b6e1789de1c19d2eda72ae2d9bdf10f8b66e17613c2241:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZWRlMmMxYTdmZjQwODlkMDFkZTU3NGNmOWQ4MTU0NDY2YzE4YWExY2Y5NjRjZDk4ZTA1Y2QxM2E4ZTk1NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwNzVjM2QyOTZlN2MyMTEzM2FhMTE4YWFhOTY3ZDU0Y2QzZWMyZDVhYzY3NzRmNmIwMTgwMDE1ZGNkMzQ4YWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ODMzZjJmNjNkOGY0ZmMxMzIzNzBlZmYwMzk1Y2I0N2E1NDJlZTBhMzFjY2Q0YmFkZjFhYWMwNjQxOTZhZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkODQyZjMyMWEzNmQyZTJjNGYzNjMzODE3YWE3Yjk2N2M3NTcyNmNjMDgwZjhmNDU0Mjc0YTBjOWI5NTBmNGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26d7765e54ff47c3800d6a642d267d4f",
+      "statement": "A legacy Singularity recipe ddf-py3.singularity exists, based on debian:bullseye, exporting DDF_PIPELINE_CATALOGS=/CATALOGS and paths to killMS and DDFacet.",
+      "evidence": [
+        {
+          "resource": "repo://ddf-py3.singularity#L1-L32",
+          "version": "repo-lines-v1:sha256:0c922fae4befd25e3dd1515de01075342fc9bcc456376699787eff93a145fbac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NGNmMzJmMjVlZTE0M2Y2MDU4ZGFlNjI5NjA4MmJhYWZkMDdkZjI4ZWE0OWMwYzI2ZjFmNWE3MGY2ODhmYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1YmFjMmY1NzNiNTNkOTU4YjM0MjBmMmY1ZDEwYTg2NjJlM2MyYjVhMzcxMzNjMmUzNzEwY2Q0YzgzNjkzYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5ZGQ3MzU5NmEyMGE4OTg2OThhYWZjYzhjNzA5ZTlkYTk3MmU5MWY4Y2U3YzNmNmQwN2YyODkxZDZlOWI5NTQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:36f8db65bea14b681713c69f5bd79ca3897d1070f246e871a83a89895d3ad594",
+  "claims": [
+    {
+      "id": "claim_b690b4bd581240eaa25e537fc76a9cae",
+      "statement": "All recognised pipeline options are declared in utils/parset.py as (section, name, type, default, help) tuples; NCPU_DDF and NCPU_killms default to getcpus() evaluated at module load.",
+      "evidence": [
+        {
+          "resource": "repo://utils/parset.py#L10-L18",
+          "version": "repo-lines-v1:sha256:86c00bfc3680f0fae680356dbb248806633e9255c6464b3838d9d387d56bf1d6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZThkODRiMGRiYmI3YzIyZTVhODdlYmM5YjFmMzYxNjNiOTg3NmY2NTU3Y2EzODViNWYyYWVjNDY1YzNiMzcyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ4MjViZTI3ZGI3ZmNjNjRhNzEwYTA5MjM0ZWYyN2I2YTIzMDAyZDI3N2MzYzA4ZWM0YThiZDhlNDJiNDM0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2I3YTdlOTM2ZWIyOTg5Yzg4MjFjYmFlZDhhMzM2ZWYwOGU0ZDc0MzQ2MWMwMzE3YjYxODEwOTljMDVhNmJjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdhNTNiMmNlOWZlNGU0YjlkZGJjMTcxYzhhNzU2Nzg3ZmRiY2MxYWIyMzZhNGRlNmRmZjk3ODZmZTlmMDgxMSJ9"
+        },
+        {
+          "resource": "repo://utils/parset.py#L105-L146",
+          "version": "repo-lines-v1:sha256:c2898cf33d5e061d41a1e650fb3b4c504ba6266f7c5a17a0fa5688ab13153145:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjNWQ2ZmQxMDRlMzlhNTg2MjA1YmI4OTM3Y2FmYzAzYTc5ZjNiOTllMDJjMjQ1MzgwZTc5ZWE4MTUyMDUxYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmOWQ1NDcwMzE5M2UzNjdhNTg4NzZlY2I2ZGM3M2YyYWNmYWY0ZDk4MWY5NmFhMDg4Y2UyMDAxMWRlMWRhZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cbde5aec59b3434787321ace06f958d4",
+      "statement": "utils/options.py splits arguments into parset files and --section-name=value overrides, reads files in order with ConfigParser, then applies command-line values with config.set so precedence is defaults < files in order < command line; absent options take defaults and duplicate option names across sections are returned as section_name keys.",
+      "evidence": [
+        {
+          "resource": "repo://utils/options.py#L22-L88",
+          "version": "repo-lines-v1:sha256:3dc30e68f26b73b51aa89d96dd1238efdb3ac1af8805eac053ad46830aebf521:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MDViMmU3YTU1NDExZmFlZmU0OTllY2I5MTEyMzgwMjUxZmU4YTQ3ZDMxZTMwOWE5NTllNmYxNTE0ZmZmZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyYmFlZWYxMjJlNTAwOWUyZGFhNWVmMDY3NjRhNDEyMmZkZTcwNmM1MGFiNDU4OWFmODdlNTYwNGJhMzU0MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5MTI2YmU5ZDk1MDRmMjA3M2UyODlkZDI0ZjQwMDU3NzdmNTQ0NTdlOGNkYjJmMWE0Nzk0MmVkYTg0ZTBjYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0MjNhYjAxZGFkNDgyY2Y1ZmI5MWIzOWZlMGUxNzkxNGNkYmQzY2FlYjExYTAwMjFkYWMxOGMxNDc3ZGQ1NTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac5a3c5590cd4788b7e6a4dd466a582f",
+      "statement": "Unknown command-line options exit with status 2, malformed command-line options print Cannot parse option and are skipped, missing parset files exit 1, unknown file options are ignored, lists are evaluated with Python eval, booleans use ConfigParser.getboolean, and string None becomes Python None.",
+      "evidence": [
+        {
+          "resource": "repo://docs/reference/options.md#L31-L56",
+          "version": "repo-lines-v1:sha256:f4731ca8a4a0ebfd12e4f1b1024548ce751d58a3c7a4ef8f1a5c81a97fb4c6c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNjM4NDE1MTg1YTIzODEzYmQyZGU0YTY1MzA0NWJkOTcyZDEwYWMxNTM2NjYxY2Y3MmNlOGZiMWQ0ZjhmZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MDA0NjllMTk5Mjc3NDljMDQ3NmM2NmQzYjNjYjNkZmY4NGMzNDYyNWNmNWE1M2E3OGZiNDE2MTEwMDNlZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYWIxMGNlNmNkN2ZhYmM0ZjYyYWQyZTkzMDBhMGM2OGJmMTI0MjZkODI4NjJiMmRkN2U3ZjlkMDYwMzVhYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5MjdjZDE4OWFmNTEwOWQ1N2VkMTdhMzY4NTM2MGE2YWJhMGRiZTBjYTE5ODRmOTFhMGJmMzcxMzg0NzNjN2QifQ"
+        },
+        {
+          "resource": "repo://utils/options.py#L34-L88",
+          "version": "repo-lines-v1:sha256:acea88bcf9816a60e15ad9bad3d8432bc57c5b12e2955af70d62e186e867eedc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNjMzZTY5NDZmMzYyNDg5MzkxMTA1MjBhNjJmYWVhYTRlNDZmNzllMjViMWY5NDAzZWE5YjcxZDlhOTdiZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyYmFlZWYxMjJlNTAwOWUyZGFhNWVmMDY3NjRhNDEyMmZkZTcwNmM1MGFiNDU4OWFmODdlNTYwNGJhMzU0MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4MzAwNGI2YjE2ZmVmZDYxNjE4MGMyMzY4NDQ5ODE0Y2Y0Y2JjYmE4MTQ4YThiNjNhOGYzY2FkNWUxZDk1YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0MjNhYjAxZGFkNDgyY2Y1ZmI5MWIzOWZlMGUxNzkxNGNkYmQzY2FlYjExYTAwMjFkYWMxOGMxNDc3ZGQ1NTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e56f019f7e2b4afcb92eb6b058a6130e",
+      "statement": "At startup main(o) validates that mslist and full_mslist contain at least one entry per MPI rank via check_mslist_ranks, exits/aborts with status 2 on failure, expands $$ catalogue paths from DDF_PIPELINE_CATALOGS, checks every referenced catalogue file exists even for disabled stages, and dies if mslist is missing.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline.py#L1421-L1455",
+          "version": "repo-lines-v1:sha256:a485441ecaeb80babdf5b5fa72661412d493b260960daac016c2141dd6b8ceea:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMmVkMjk4YjEyNzA1MTk5YTE1MWNjMTFhNGNiYjYyMjM0MzYwZGQyZTdhNWFjZmFjYmViNGJhYzFlYWQyNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YmYwOTM0NjRlZDg1MjUyY2Q4ZTVjNGNmZTZkYTgwOTU3ZDM0NzkxMDZkZTM2ZGE3OGNmOWQ0NzJlMjg0NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMTczZTFjMjNjYjQwMjI1MjgzMGI0Y2I0NDdhYmUxMmQ5OTAzNGRkODY0OThkNTA3MzJiZjdlMTFjNGRmYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3ZTY2NmRlZjAxYTBmZjMyMmUyYjUyYTQxYmUzMTA2OWFlNTMzNTY5M2FiYTRhNTJjMjRjNjM5ZTAwYmJiNzEifQ"
+        },
+        {
+          "resource": "repo://scripts/pipeline.py#L1471-L1472",
+          "version": "repo-lines-v1:sha256:f3950b83c719a08d86cdf8139b46a50566f94da1103af9b265635d242bb3c472:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGVhYTc2ZjdmMjM3YmY1OWZjYTkxMWI4NTk2ZTQxYmI0NjlmZmU5ZGMxZTEzNzBhZDljY2EwZDEzMWJmYWMzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIyNWI3ZDU3M2VkMzFlNjRjNTk5YzNjMTVkYTMxZTFlZGYzOTFiYTk0ZDY4M2QwNTYxMjA0ZTk3MjdlOGFmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjMxMTJkMzRkMGVlN2E4MTVkZjg0OGJkODYyYTJiODIzNGY1ZTkzYjA2NDQ0NTI0YmY4ZWJkMzAyZDk0ZDFmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmEzY2Y1MTkyMzU0ZjcxNjE1YWM1MTAzNGIzZTk3YzIwZWRhOTk2NDNmY2FmNWJiZTZkNDFhZDU5YmQxMjE2NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ced319fe75604b6caf094d566789eae1",
+      "statement": "[control] monitor_dir is resolved to an absolute path, created if needed, and exported as DDF_MONITOR_DIR for monitors and child processes.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pipeline.py#L1519-L1526",
+          "version": "repo-lines-v1:sha256:ca6575102b8aed4e61057ba2788700f02f26d8867a0559b2a8703f3ffc9ec8c7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk4YjFhMjY2ODM2NTQzZTcwZmFhMjQwZjJjM2YzM2M5NmQwZGJlYTAxZWM2YTk5YmZjY2IwYTc0NGNmZmVlOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNkNzVjMWJkZTVkMjE1ZDg5MjRmNTNiYzc2NjY3MmUwMzY3ZTQyYmE2OGEwMjZjNDhlOTBhYTg0N2FlNGE5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjcyYjVkZjcyZDFmMTBjODFjMWJjMTA0ZDBhMDhjYzFmOTI2MDMzZDcxY2JiZmE0N2Q0OWE3NmU0YWZhZDNiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjFkNzE3YTMyNjA1MDc1MGM1OTJhNGFhZTBkMjAwYWEyOGYxMTVjYWE5ZDdmZjc0NDkxNTMwNDUzODdiYjE4MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_94799768c7ca4befaf0550b3630980ad",
+      "statement": "The options reference classifies options as active, no effect, raises or noWriteCol for this branch, and several LoTSS strategy options accepted by the parser raise NotImplementedError later in the run rather than being rejected at parse time.",
+      "evidence": [
+        {
+          "resource": "repo://docs/README.md#L46-L62",
+          "version": "repo-lines-v1:sha256:5bd70df48ab9b4a61b2cb998246958fdb7099b83d259a6c130bff7f927c9664f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjN2M5NWY1NDdmMWYyZWY1OTEyMTdhNmI3MzdkMjRiYjA3ODBhYzA4MjY2M2QwMWM1NjE2OGQ0NjM2NWNlNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwNzZkNmNkZTViODJiYWI3ZjMzYjcwNWU4NjJkMWQzZGNkNTM5N2U5MTNhOWMwYWE2YTYxNDllMGJiZTRkNmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkODdkYzM1ZjcxYmQwNTBjZGJhYzM5ZjViOGJjMzg0MDIzMmJkZWRhMWFmZjE3NDNkMDM2MDM4MGYzNTRhMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjM2M2MDUyM2JlMTA2ZDlmMzlkYTg0ZGY4NWE4N2UxMDVjOTZhNGJkMjJhNWQ4YjcwMjUwZDYzMjNkZDg1ZjkifQ"
+        },
+        {
+          "resource": "repo://docs/reference/options.md#L5-L23",
+          "version": "repo-lines-v1:sha256:92132db2964937655814349c3c045889ec5848793ddf166eddb26a2806ee17a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YmRmOTMzMjQyZWExMTIxOWU0MGVkMGEyZjcwODY5ZjEyYzZmYzEzODNkNzMzZWM3MzEyNTAzZDdlZmY5NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkZTlmMjE3NDhiNmM1ZGYxZjBhMzdmODA5MjdmMDFiMTRhZmE2MDlhZjJmYjQwZThhOTdkNGI2ZjA0NThlODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlNTkwYzE0NmIzY2U3NDg3YzZlZmNlZmM4Y2JiYmNjMWM4MDM2MmMyNWE0ZjY1M2QyMzk5MWNlNjE4NjAzNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwMTBkZmZlMDQ3MjQzNGExNGQyNmVjOGMyMGNkY2MyMzRhNDNkZDAwODU4ODk2ZDEyN2YxNDE5OTk0OGRmMGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_461392d664774c7c8b3b998b70224dc7",
+      "statement": "examples/lotss_mpi-no_low.cfg is the validated LoTSS big configuration on this branch, while many tier1 example parsets stop at unsupported stages or invalid values; options.py can be used to print the effective options dictionary without running the pipeline.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/write-a-parset.md#L174-L183",
+          "version": "repo-lines-v1:sha256:5f0e926a81ff27017f19dd15702bd969e1124d2b903604b2f8a3830665463f8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYTI2ZDIwNTVmM2QxZDc4NTJlYmM2MTRiZDBjNGIwNjNhNTkxZDVlOGM5Y2I2ODJhN2Y3NzRlNmUyZGQ2NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0Mjc4NDFlODcyMzkzYThkMTAzZTEzZmI2NTBlOTk0NDViYmU3ZjE2NTQzMmQzY2MxNzBjYmVmNGVlNDI1NjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5MmZiZjZjNjIxNWRlOTk1MmIxNTcwZDRmNmE2NTI4ZTZkZGUzN2EzYTQyMGRkN2IyOTIyNjM1ZDFmYWFhZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5MzRmYzI3NDY4MjdiMjNmZWI1NDA3OGEwMDlmNWVlM2IxNmYzZDhlYWRkNWVjNzkwZmMxMzY0ZmY1YzhkYWUifQ"
+        },
+        {
+          "resource": "repo://docs/reference/example-parsets.md#L39-L64",
+          "version": "repo-lines-v1:sha256:7118c6ec4961a8f3142f3358515436d04eb53bc3a739d5194daacaf64383838e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhOWQwNWMyNzBlNjE5YmMxNDdlYWFiNWI2MmEyZWY0ZjAwNWI5MmNlNjA3YmQ4MDVlOTllNTZjNmQzMjMwOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2Yjg5MDE0YmZlMmM3N2Q5Y2VjY2EyZTMzYzlhMmUwNzBkMjZkY2VhODA3N2U2YTkwZWI4MWFkMjEwMzA2M2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzZjIxODQ2ZDMxZTIwNTIwYmM2NGE3OGU2ZTFiNjcwMmM5OTViYTgzNTQ3ZjBlOWM0ZDg1OGU3YTAxNjAxZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlZGY2NWE1ODA0MjJlYWZmYTI1YTIzODE4NTk1OWFiZWY4ZDc5ZTU0OWNiMWYxZTY0YTk4MTgyZjVmZDFhOTQifQ"
+        },
+        {
+          "resource": "repo://examples/lotss_mpi-no_low.cfg#L1-L67",
+          "version": "repo-lines-v1:sha256:c0e5f3be6cda17abe696a42fea2c3f2cb102bace9a0e5186e7643d3c58a3967f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZTcyMzk1OTJhMzNiZDkzODM0NjkyM2M1ZDk1NDJkMDhmMWFjM2VjODVjMzM0ZTk5MGE0Njk5NGJiYjc3MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNjFkOGQ2NDhjMmU3MjViOGYyMTFlNTRlMDE4YmU1ZmEwMjU3NmNhMDYyZTA4ZjNlMjAyNWVkYjhkNzdjOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}

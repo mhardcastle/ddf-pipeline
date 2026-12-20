@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:15caa4f9e77798f1dbaa511bd12470a64a14e16dcd20502b01504bcc142cc75b",
+  "claims": [
+    {
+      "id": "claim_d57241e03e484b41a42c6e272d202a0e",
+      "statement": "slurm/env.sh resolves REPO_DIR from its own location and SRC as the parent directory of sibling checkouts, selects DATA_DIR and CFG from environment variables with defaults, activates the repository .venv, and exports DDF_LOCAL_DEV=1, catalog paths, single-threaded BLAS/OpenMP and sibling PYTHONPATH/LD_LIBRARY_PATH/PATH entries.",
+      "evidence": [
+        {
+          "resource": "repo://slurm/env.sh#L23-L58",
+          "version": "repo-lines-v1:sha256:8b89b555fe68565171c5aa77c138ce29fde477770753985f28acdcc74cbfd674:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyM2MxMTRkNThlYzRiODA4NmEwZjk2ZDFkYzBmMjgzMzk5ZWYyMjM4YjA0Mjc0ODA2ZWU3N2E0NjM3MTgzODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhYzFjYTI3OWNiMmFjOTcyMmFmNDc0ZjExMjRjMzlkN2I3YTdiNzEzMTI0ZTZmNDdjNzNlYzJkZGQ4NDQxNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwZWZiYWY3NDk0MmRkNGU0YzQ3ZDRjMTk4YzI2YTU1ZDYzOWI2MDU2ZjczZDllNGM2ZDEzMTQ0Y2Q4NDQ5YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMzM4ODI5ZTQxZmE1YTcxZTc0ZGFlMjY1ODBmMWQzYTUyYWRjZjhlNzdmMDM3ZjNiMjNkMmQ5MzhhOWFkOTAifQ"
+        },
+        {
+          "resource": "repo://slurm/env.sh#L6-L21",
+          "version": "repo-lines-v1:sha256:f257f4e7861d62da09534fef983e89c1906fe6359423a518c7deb5dc36ac6950:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlOWU1OTg1YmM5YTc2ZmY3N2EyYmU4MWFiYmQyMGMwMDIxMWM2OGI0YTJhYmNhOTc4MjdiOGY3YTQ5NTFiOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0NzFlZmVhMGE0ZjkwOGIxYWU3OWMwZGE3MjMyZjM5NzNiODAzZTkyNzNjM2FlNmMyYTUyMWViOGI0YzlkNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiYzBlOWZhOGEzZDkzNGFiNzFjZWQ5OWJlYmU3MTFiZDI3Nzc4ZjQ3YTNhOTVjZDViZDU3MzVjM2Q5ZmZjMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3MTcyNDcyNGI4YTlhYWQxNDg4OTc0NTNjNGY3YzI3YThkMTk5Zjk4YWQxNzg1ODIwNWJkYTNjMDNiNGFjMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_314e674ee3c74e91be9319bbe9793c91",
+      "statement": "The Adastra and Jean Zay launchers resolve REPO_DIR from SLURM_SUBMIT_DIR, abort when slurm/env.sh cannot be found, source env.sh, change into DATA_DIR, and run srun with pipeline.py and CFG; a non-zero pipeline exit skips the smoke check and exits with that status.",
+      "evidence": [
+        {
+          "resource": "repo://slurm/adastra.slurm#L32-L55",
+          "version": "repo-lines-v1:sha256:8653780f515be0f5fb1d0d2efdac130282185e76c5aafbdb5648d355b416bf36:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNDcwMjIzODk2ZDcyMDUyZTQxZWZlZWExNzJiNmQwYTlhNDdjY2I4NDlkNDY2MThiMTIwOGFmOWZlMTQ1MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ZDMwYTVhN2JiNTVmYmFjYzM5N2JmMDgzMGM1NjZjZTc0ZDZhNWQzZWM4ZTY5ZmY5MjAyMGVmZGQ5MDBiODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5ZTJhMGY2ZjVjZTEwYTNiMGJiM2NlN2IzMDE2MzU1MzY2MGIyM2YzZTI3M2QwMmJhZDEzYTNmNTI1NjEwN2QifQ"
+        },
+        {
+          "resource": "repo://slurm/jean-zay-big.slurm#L48-L62",
+          "version": "repo-lines-v1:sha256:304b5ee6ae95e03abca988902a8dbc446178dbdb0a7bf39c11da6080e62e0b26:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYjkwYjMyZWQ3ODcyYjRlMTdmMDQyNmZlNTU1YjEzOGVhNzRkODIxZWE1ODQ0ZjU4ODAyMGU3YjczNWIxNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ZDMwYTVhN2JiNTVmYmFjYzM5N2JmMDgzMGM1NjZjZTc0ZDZhNWQzZWM4ZTY5ZmY5MjAyMGVmZGQ5MDBiODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxMjU5N2E1Y2ZkMGZhOWQ3NTJlNmViMmY5YzRhNDcyNTFjN2JkMTZhZDZkNmM0NWE5ZWI3Yzg3ODhmZWYwMmEifQ"
+        },
+        {
+          "resource": "repo://slurm/jean-zay.slurm#L26-L43",
+          "version": "repo-lines-v1:sha256:68b2c73ab475762020cddab3f0a710e11ebbeb422f6333a1572a563233e6dc6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNDcwMjIzODk2ZDcyMDUyZTQxZWZlZWExNzJiNmQwYTlhNDdjY2I4NDlkNDY2MThiMTIwOGFmOWZlMTQ1MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0ZDMwYTVhN2JiNTVmYmFjYzM5N2JmMDgzMGM1NjZjZTc0ZDZhNWQzZWM4ZTY5ZmY5MjAyMGVmZGQ5MDBiODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhZWFkN2ViNGI1NDg3ZTc4MjAyNDg3NDQ4NjkxY2I4NzFjOTA5OTAwNTUzNTRmZmM0OGUzNzFiMGU4Yzg0NzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0ad5f8b519d4d7dbd252d33e5a292c3",
+      "statement": "Default launcher layouts are one MPI rank per node with 192 threads on an exclusive GENOA node (Adastra) or 40 threads on cpu_p1 (Jean Zay), 40 minutes for the small launchers, and 12 nodes/13 hours for jean-zay-big; adastra.slurm, jean-zay-big.slurm and adastra-stream.slurm ship no account line, while jean-zay.slurm defaults to --account=doz@cpu.",
+      "evidence": [
+        {
+          "resource": "repo://docs/how-to/batch-scheduler.md#L18-L25",
+          "version": "repo-lines-v1:sha256:4d71f2c2227f4fb2ef3695373f94e7b2094293ac635098e05121d63194093a09:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE1ODNlMjE5ZDU4ZWE5MTk0ODAyYjE4ZjZkOGFkZTZmNDUwODQ4NmEyYTViMzdjMjcwYmFkYWVhYjk2ODIwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzM2OWQyMjZiYjdlYzcwZmQ1N2E1NTA2MmY4YmM5NDMxYmE2YmE1NjlhOTdhM2M2MDg4ZGU4MjBjYTNmNTdhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFjMzY1YzFhZjY5NmMxZGNmNWViMGIxYTkyZTM0NTM0YTY1NDE2MmZiOWQ4NTAyMzc5M2MxZjJkMTZkYmM1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzY0OTk0MGE1OTIyNmJlNzIyMTgyMTIzY2I0ZGMyNjVkNGY3OTQwNGZiYzE3NjI5M2RkZjJiYmY5ODc1N2E5ZiJ9"
+        },
+        {
+          "resource": "repo://slurm/adastra.slurm#L1-L14",
+          "version": "repo-lines-v1:sha256:74eb5653292300ced5bbc1efe10a15e5971925922e10ad89b5da73a110866e5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzVmOTI4NTQ2YWVlNzg1NWNiMWRiOWFmYzhhYjNmMWE4YTM0ZDQzZGU1YmJkNjJmNzA3NmQ3YmE5ZjM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4OWI0OWU1OTFjM2YwYzljMjgzODhiYjNiYjM5YzQ4MmY4MzE5MGRmNzg4NmNjY2RhMzVkM2UyNDBmM2FkOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzYmJhNDE4Y2Q0MzRjYzA5ODljNTRhMTU2MTNmOGQ1ZTJmOGI3OWYyMzkwNTY3MGQ0ZWJmYzE1MGVjZDBlYmUifQ"
+        },
+        {
+          "resource": "repo://slurm/jean-zay-big.slurm#L1-L16",
+          "version": "repo-lines-v1:sha256:a34ec5d2a5b8b5818362dfccd9da60aeedd01537ce18f4925d1711689a218e8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzVmOTI4NTQ2YWVlNzg1NWNiMWRiOWFmYzhhYjNmMWE4YTM0ZDQzZGU1YmJkNjJmNzA3NmQ3YmE5ZjM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYzQ4NThlMjJjYzJjOTY3YjQyMTUwZmE1NTA1NjJhMmM4MzljMmNlYmNhYWI5MWNhYmRmNmY0ZGEwMjAwMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzOGJhNjhmZjcxOTgxMzA0Y2VmOGIyZGYxMGUwNjJkMWZkYjkyNTg3OTFhMjFiY2M4ZmY3ZGU3MmNkNzc5NWQifQ"
+        },
+        {
+          "resource": "repo://slurm/jean-zay.slurm#L1-L13",
+          "version": "repo-lines-v1:sha256:d4078e1179380404796c3da60a5c237d35913fb9e1c794251f9aa91f4f8bdcde:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzVmOTI4NTQ2YWVlNzg1NWNiMWRiOWFmYzhhYjNmMWE4YTM0ZDQzZGU1YmJkNjJmNzA3NmQ3YmE5ZjM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYzQ4NThlMjJjYzJjOTY3YjQyMTUwZmE1NTA1NjJhMmM4MzljMmNlYmNhYWI5MWNhYmRmNmY0ZGEwMjAwMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5YWJjYTgwOWU0YWUyZTRhZjE1MmYwZGMxYTRkYTc4MGRkZTk0NzQ1ZWY2MzJmZDg1OWY5NDA2ZWI4YjViZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc582a9ce1c8445796cc17b7afd22064",
+      "statement": "smoke_check.py reads a JSON reference, verifies each listed artifact exists, scans logs/ for 'Traceback', and compares restored-image mean/std/p1/p99/max statistics within per-statistic relative tolerances and optional absolute floors, printing PASS or FAIL and exiting 0 or 1.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/smoke_check.py#L28-L62",
+          "version": "repo-lines-v1:sha256:16e5c88ca30ffa63bf5b14043c33c08550dae1a67f37a3724dea25144d26f997:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNTBiMzNiZmI3YWU1ZTViODAwNTU0ZmM3NDY5MDFmOTE5NTI2NGU2OGE3MjAyZTE2NDdmNTBhZDg0YTBkMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NjU1MDMxODdjNzdlNDgzMzU4M2Y4MDc3YjYwYzU1OGZjMzE2MDc3ODViZjljMWY0MjhhYmUwMWVhNjIwMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmZjhiNjI4MTA2YmQ0MWVmMTQ5NWNiZmM5OGNiZDViMjFjZjkxMDU4M2I2M2IwOWFhMjA0YzBkYmUxYzgyZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlZWEzYjZlNzEyMjMxOWJlMDcxMTlmZTBhNjZlOTM5YzI1MTY0YTZhNDMzODU4ZWRlY2U3ZTUyOTIwNzM1M2EifQ"
+        },
+        {
+          "resource": "repo://scripts/smoke_check.py#L65-L110",
+          "version": "repo-lines-v1:sha256:84a9b93c37cf383f597f91163751192c1e4214e7ff9fab1aed8b72cc7ea093a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZjIxMTE1ZGExNWQ3YjE2ZjI3MGYwYWI3MTU2ZWQyNWZkNWZhZWUzNzY3YzIxYjU4OGY3MGQ4YjgwNTc3NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNWIyOWRhNjZiODFkOWUzYjgzMzIwZWM3NDg4MmI5NWEzMzIzMmRiOTU3YjZjZDk0NWZiNDg4NTNhM2ZlNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0NTJhOGYxNmFjOWFiOWMxMDYyMDgzNGFlMTBmMWU1OTQzMmQ2YTAzYjk0MzdkMmI5NDVjNGZiZDZmNTU5MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNDEzNDBjYzIzOWExNTljZTliNjAyMmU5ZjYzMjI4MzJlMmVhZDc2Y2FlOWU0NzU0ZDIxMGViOGZiNmQ1ZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ef4ee28872346228f1c0b8dd2b47336",
+      "statement": "The small launchers default the smoke reference to tests/data/smoke_reference_june26.json with smoke_reference.json as fallback; jean-zay-big defaults to smoke_reference_lotss.json with the June26 file as fallback; DDF_SMOKE_REFERENCE overrides the reference and DDF_SMOKE_CHECK=1 enables the check.",
+      "evidence": [
+        {
+          "resource": "repo://slurm/adastra.slurm#L56-L62",
+          "version": "repo-lines-v1:sha256:9f7460da63358cbd899c5ff62446d6a6c8fe42abe51c100214d74f17a3bd3860:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU4MDliYWZiNmJmYTUyYjc0MWRhOTUwOTdhYzVjMTQ4YjNhOTFlNGU2MGZjYThjODkzOTc4NmEwYzI0M2MwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NmYzYwMGViZWQ3NDI3MzE2NDkwMzhlMDhkMzNlNzU4NjM5M2RkZjM1Zjg3ZTAwMDg0OWU2ZjBhMDk4ZGY3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY0NWIyMmVlZmNiZTM3OGQyYTUwMGRhNTdmNzhkOWY5ZmMzNWE5NGE0OTA2ZDMxMDFmYTI5MjQ0YjgyODMxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiJ9"
+        },
+        {
+          "resource": "repo://slurm/jean-zay-big.slurm#L63-L68",
+          "version": "repo-lines-v1:sha256:5e85608a7a0f9f88c453ec378164d793ccea705277987515a07d2bae2541ad73:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU4MDliYWZiNmJmYTUyYjc0MWRhOTUwOTdhYzVjMTQ4YjNhOTFlNGU2MGZjYThjODkzOTc4NmEwYzI0M2MwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NmYzYwMGViZWQ3NDI3MzE2NDkwMzhlMDhkMzNlNzU4NjM5M2RkZjM1Zjg3ZTAwMDg0OWU2ZjBhMDk4ZGY3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY0NWIyMmVlZmNiZTM3OGQyYTUwMGRhNTdmNzhkOWY5ZmMzNWE5NGE0OTA2ZDMxMDFmYTI5MjQ0YjgyODMxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiJ9"
+        },
+        {
+          "resource": "repo://slurm/jean-zay.slurm#L44-L49",
+          "version": "repo-lines-v1:sha256:6e3238492f95344175a0236e7a77af635a2022fc20daf52650c0037093f6deca:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU4MDliYWZiNmJmYTUyYjc0MWRhOTUwOTdhYzVjMTQ4YjNhOTFlNGU2MGZjYThjODkzOTc4NmEwYzI0M2MwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NmYzYwMGViZWQ3NDI3MzE2NDkwMzhlMDhkMzNlNzU4NjM5M2RkZjM1Zjg3ZTAwMDg0OWU2ZjBhMDk4ZGY3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmY0NWIyMmVlZmNiZTM3OGQyYTUwMGRhNTdmNzhkOWY5ZmMzNWE5NGE0OTA2ZDMxMDFmYTI5MjQ0YjgyODMxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8646e76fd60d47c3b0ccb7e76c1b33f1",
+      "statement": "slurm/adastra-stream.slurm runs pipeline_noWriteCol.py with two 96-thread ranks per GENOA node, stages the Python stack through scripts/ddf-pystage, removes /pe/cce/ from LD_LIBRARY_PATH, sets CXI fork-safety and single-threaded BLAS/OpenMP variables, and runs srun with --kill-on-bad-exit=1.",
+      "evidence": [
+        {
+          "resource": "repo://slurm/adastra-stream.slurm#L1-L15",
+          "version": "repo-lines-v1:sha256:0832d26e9430943442dbe855c8c81c76b672affd89e43df47ba7180985548c3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzVmOTI4NTQ2YWVlNzg1NWNiMWRiOWFmYzhhYjNmMWE4YTM0ZDQzZGU1YmJkNjJmNzA3NmQ3YmE5ZjM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1NGE1OWJhMTI3YjFjYTlmNWU3ZmE1ZmY0ZGE5OTExMDY1ZDYzZWUzNTM5NzUyODI5N2M5ZTFiYzUwMDU5YWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkOGIyYTY4YTIzMjk0OGZhZjg5M2Y1ZjA2NGIzYTMzZTlkYWZjMThiMmRlMzFmNzdkZTU1Mzg1NjkwYTMyMTgifQ"
+        },
+        {
+          "resource": "repo://slurm/adastra-stream.slurm#L46-L86",
+          "version": "repo-lines-v1:sha256:89844cb7630d1e0ccc096717d00ed0c6aa7ec8e8f06bb2d534796c6367d37a7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhOGMwMjMwYTY4ZjdjNjkwYjUxN2JhOTAxMjk1ZDJmOGE0M2I0MTRiN2RlMjI5NGE3NGNhMTRiMWYwZWU2MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZjM4ZjJmNjE5MDBmY2JiNWYzYjU3NWY1ZmJhOTQyYWExNTg4MTUxNjFiZjFhN2IwMzI2MzI0NjJmYzM2YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiMWVkZWUyYmE5YWRhMTM3NmI4YWQ3NmY3NjA3MWQzNGZmYzU2ZTM2OTMyMWZlOGNiNGZmYzU4NDIxZmUyOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5YWYxYjFjNGNiYWUxNmMxMTQyZmJkNTY1Y2U0NDZiZWFkZGYxZWY2MmY4ZDFmMDhlMzhjZTMzNDAxMWIxMjcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.10.1",
+    "at": "2026-12-20T16:54:20.325Z"
+  }
+}
