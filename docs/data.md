@@ -4,9 +4,9 @@ The DDF Pipeline experiments use three datasets plus a shared set of catalogs. A
 downloads are public shares on the CNRS sdrive. Keep code and compressed data on `WORK`;
 decompress into `SCRATCH` for each experiment.
 
-> **Restart caveat.** The pipeline's restart mechanism is unreliable. If a run is
-> interrupted, clear the execution directory and decompress a fresh dataset before
-> re-running.
+> **Restart caveat.** `pipeline.py` skips a step whose product exists, without checking
+> whether the file is complete. After a kill, repair the last step first
+> ([Restart a run](how-to/restart.md)); a fresh decompressed copy is the safe fallback.
 >
 > **Stale locks.** The archived Measurement Sets contain `table.lock` files; remove them from
 > each copy before a run (`find <dir> -name table.lock -delete`) or casacore can deadlock on
@@ -31,14 +31,14 @@ decompress into `SCRATCH` for each experiment.
 - Configuration `skalow_aastar_mini.cfg`: <https://sdrive.cnrs.fr/s/Rn6sdE5n85K8SjY>
 
 ### SKA-LOW AA* streaming test set — `LoTSS_example_field.tgz`
-Inputs of the column-free pipeline (`docs/ddf-stream.md`): a real LoTSS field predicted
+Inputs of the column-free pipeline ([ddf-stream](ddf-stream.md)): a real LoTSS field predicted
 into empty SKA-LOW AA4 MSs. **2.1 GB** (2,235,597,094 bytes).
 - Archive: <https://share.obspm.fr/s/CtiqSbsdcFDXKPM> (DAV:
   `/public.php/dav/files/CtiqSbsdcFDXKPM/?accept=zip`)
 
 | File in `LoTSS_example_field/` | What it is | Used by |
 | --- | --- | --- |
-| `ska1_low_aa4_telescope.tm/` | OSKAR telescope model: array position, 512 station layouts, element layouts | `generate_ms_set_simms.py`, EveryBeam |
+| `ska1_low_aa4_telescope.tm/` | telescope model directory: array position, 512 station layouts, element layouts | `generate_ms_set_simms.py`, EveryBeam |
 | `image_full_ampphase_di_m.NS.DicoModel` | Deconvolved sky model of the LoTSS field | `--Predict-InitDicoModel` |
 | `DDS3_full_4912062204.01_smoothed.zarr` | LoTSS DD solutions, 24 frequency domains, zarr | `--DDESolutions-DDSols` |
 | `DDS3_full_4912062204.01_smoothed.npz` | Same solutions, killMS format | reference |
@@ -89,12 +89,13 @@ already-extracted dataset on `SCRATCH`.
 
 ## First run (simulated "small")
 
-1. **Install** the software on Jean Zay with `install/install_uv_jean_zay.sh` (loads the modules,
-   clones DDFacet + KillMS at the pinned commits, `uv sync --extra mpi-support`).
+1. **Install** the software with `install/install_uv_jean_zay.sh` (loads the modules,
+   clones DDFacet + killMS on `HackathonRennes_June26_Adastra`, builds the Python 3.12
+   `mpi-support` venv; set `DDFACET_REF`/`KILLMS_REF` to pin commits).
 2. **Install the data** with `install/install_data_jean_zay.sh` — it downloads and SHA256-verifies
    `CATALOGS.zip`, `Sim.tgz` and `Simul-Hackaton.cfg`.
 3. **Prepare** — code and compressed data on `WORK`; decompress to `SCRATCH` per experiment.
-   If interrupted, clear the directory and re-decompress.
+   After a kill, repair the last step ([Restart a run](how-to/restart.md)).
 4. **Run** — `pipeline.py <config.cfg>`, or on a cluster `sbatch slurm/<platform>.slurm`
    from the repo root.
 5. **Verify** — the run succeeded if `image_full_ampphase_di_m.NS.app.restored.fits` exists.
@@ -107,8 +108,10 @@ already-extracted dataset on `SCRATCH`.
 Run the simulated dataset with the smoke check enabled; the job then calls
 `scripts/smoke_check.py`, which asserts the final artefacts exist, scans the logs for a
 `Traceback`, and checks the restored image's global statistics against
-`tests/data/smoke_reference.json` within tolerance. The pipeline is not pixel-reproducible,
-but these statistics are stable run-to-run.
+`tests/data/smoke_reference_june26.json` (simulated 12-MS config) or
+`tests/data/smoke_reference_lotss.json` (LoTSS big) within tolerance, with the
+reference chosen by the launcher (`DDF_SMOKE_REFERENCE` overrides). The pipeline
+is not pixel-reproducible, but the statistics are stable run-to-run.
 
 ```bash
 DDF_SMOKE_CHECK=1 DDF_SIM_DIR=... sbatch --time=00:40:00 slurm/jean-zay.slurm
@@ -119,8 +122,8 @@ DDF_SMOKE_CHECK=1 DDF_SIM_DIR=... sbatch --time=00:40:00 slurm/jean-zay.slurm
 - `install/install_uv_adastra.sh` — Adastra GENOA environment (CrayPE modules + `uv sync`,
   Python 3.12, Cray MPICH). DDFacet/killMS follow the branch head unless `DDFACET_REF` /
   `KILLMS_REF` pin them.
-- `install/install_uv_jean_zay.sh` — Jean Zay environment (modules + `uv sync`), kept for the
-  astra lineage: it pins Python 3.10 and does not apply to this branch.
+- `install/install_uv_jean_zay.sh` — Jean Zay cpu_p1 environment (modules + `uv sync`, Python 3.12);
+  shared copy under `/lustre/fswork/projects/rech/doz/commun/astra/continuum/ddf-pipeline/install/`.
 - `install/install_data_jean_zay.sh` — the simulated "small" dataset + catalogs, SHA256-pinned.
 - `install/install_data_big.sh` — the LoTSS "big" dataset (lists, config, catalogs; SHA256-pinned)
   for a realistic run. Not used by CI: it needs the multi-GB Measurement Sets.

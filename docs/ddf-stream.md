@@ -80,7 +80,7 @@ written as J=1 and excluded from smoothing.
 **Beam and band.** EveryBeam array factor kept complex (only the real part was used, wrong
 in the sidelobes); astropy's automatic IERS download disabled (it was triggered by the
 sky-to-station transforms in every process); telescope loaded once per MS; directions
-converted in one vectorised astropy call; OSKAR telescopes use the `skala40_wave` element
+converted in one vectorised astropy call; telescopes use the `skala40_wave` element
 model. Restore and SSD3 island models built per band (`GiveModelImageBands`); MFS masks
 (`mask_from_mfs`).
 
@@ -112,7 +112,7 @@ to load.
 
 ### Data
 
-The test set is built from `LoTSS_example_field.tgz` (2.1 GB, see `docs/data.md`): a real
+The test set is built from `LoTSS_example_field.tgz` (2.1 GB, see [Datasets and data access](data.md)): a real
 LoTSS field predicted into empty SKA-LOW AA4 MSs.
 
 ```bash

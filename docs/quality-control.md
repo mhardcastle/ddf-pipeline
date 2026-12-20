@@ -30,8 +30,8 @@ its solutions and residuals can only be checked for *stability*, not absolutes.
 The residual is the master quantity: the difference between the corrected visibilities and
 the model. In this pipeline the corrected column is `o['colname']` (normally
 `DATA_DI_CORRECTED`; `DATA_SUB` when `do_wide`, `SCALED_DATA` when `bootstrap` — see
-`docs/colname.txt`) and the model column is `DD_PREDICT`. `ClipCal.py` already forms
-`DATA_DI_CORRECTED − DD_PREDICT`.
+`docs/colname.txt`) and the model column is `DD_PREDICT`. killMS applies residual
+clipping inside each solve (`--ClipTh 10`); `ClipCal.py` remains a standalone helper.
 
 | # | Metric | Definition | Initial threshold | Detects / cannot detect |
 | --- | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ Most of these are already implemented in `scripts/quality_pipeline.py` and its h
 
 | # | Metric | Definition | Initial threshold | Source |
 | --- | --- | --- | --- | --- |
-| 1 | Central RMS noise | std in source-free regions with outlier rejection (`utils/auxcodes.get_rms`). | ≤ ~100 µJy/beam for a full pointing; sim vs `tests/data/smoke_reference.json` | Shimwell et al. 2022 |
+| 1 | Central RMS noise | std in source-free regions with outlier rejection (`utils/auxcodes.get_rms`). | ≤ ~100 µJy/beam for a full pointing; sim vs `tests/data/smoke_reference_june26.json` | Shimwell et al. 2022 |
 | 2 | Flux scale | median `S_LOFAR / S_ref` over compact isolated sources; sim: recovered/injected ratio. | `∈ [0.8, 1.2]` (sim truth), `∈ [0.7, 1.3]` (catalogue) | Scaife & Heald 2012; Shimwell et al. 2022 |
 | 3 | Astrometry | median RA/Dec offset vs reference or injected positions. | `< 0.2″` (survey), `< 1.5″` (smoke bound) | Shimwell et al. 2022 |
 | 4 | Dynamic range | peak flux / near-source noise (`utils/dr_checker.py`). | median > 50 (source/field dependent) | Shimwell et al. 2022, 2025 |
@@ -117,7 +117,7 @@ Extend `smoke_check.py`'s artefact/log/image-stat checks with, in value-per-effo
 3. Flag fraction: no channel > 90 % (report, don't score).
 4. Flux scale vs injected truth `∈ [0.8, 1.2]`.
 5. Astrometry vs injected truth `< 1.5″`.
-6. Central RMS vs `smoke_reference.json` (already wired).
+6. Central RMS vs `smoke_reference_june26.json` (already wired).
 7. Dynamic range median > 50.
 8. Closure-phase stability across iterations (optional, cheap).
 
