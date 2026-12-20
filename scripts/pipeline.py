@@ -457,6 +457,7 @@ def ddf_image(
     noise_catalog=None,
     noise_catalog_min_flux=None,
     noise_background_subtract=None,
+    previous_image=None,
 
     # GAClean
     HMPsize=None,
@@ -761,6 +762,7 @@ def ddf_image(
         runcommand += f" --Noise-CatalogPath='{noise_catalog}'"
         runcommand += f" --Noise-CatalogMinFlux='[{float(noise_catalog_min_flux[0])},{float(noise_catalog_min_flux[1])}]'"
         if noise_background_subtract: runcommand += ' --Noise-BackgroundSubtract=True'
+    if previous_image: runcommand += f" --Noise-FitImage='{previous_image}'"
 
     # Mask
     if cleanmask is not None: runcommand += f' --Mask-External={cleanmask}'
@@ -1731,6 +1733,7 @@ def subtractOuterSquare(o, mpiManager=None):
             beamsize=o['wide_psf_arcsec'],
             phasecenter=o['phasecenter'],
             majorcycles=1,
+            previous_image='image_full_wide.app.restored.fits',
             peakfactor=0.001,
             cleanmask='image_full_wide.app.restored.fits.mask.fits',
             use_dicomodel=True,
@@ -1813,6 +1816,7 @@ def subtractOuterSquare(o, mpiManager=None):
               beamsize=o['wide_psf_arcsec'],
               phasecenter=o['phasecenter'],
               majorcycles=1,
+              previous_image='image_full_wide_im.app.restored.fits',
               peakfactor=0.001,
               cleanmask='image_full_wide.app.restored.fits.mask.fits',
               use_dicomodel=False,
@@ -2223,6 +2227,7 @@ def main(o):
                   robust=o['image_robust'],
                   phasecenter=o['phasecenter'],
                   majorcycles=2,
+                  previous_image='image_dirin_SSD.app.restored.fits',
                   peakfactor=0.001,
                   rms_factor=0,
                   cleanmask=CurrentMaskName,
@@ -2280,6 +2285,7 @@ def main(o):
                   #reuse_dirty=True,
                   phasecenter=o['phasecenter'],
                   majorcycles=1,
+                  previous_image='image_dirin_SSD_m.app.restored.fits',
                   peakfactor=0.001,
                   rms_factor=0,
                   cleanmask=CurrentMaskName,
@@ -2332,6 +2338,7 @@ def main(o):
                     #reuse_psf=True,
                     phasecenter=o['phasecenter'],
                     majorcycles=0,
+                    previous_image='image_dirin_SSD_m_c.app.restored.fits',
                     peakfactor=0.001,
                     rms_factor=0,
                     cleanmask=CurrentMaskName,
@@ -2362,6 +2369,7 @@ def main(o):
                       robust=o['image_robust'],
                       phasecenter=o['phasecenter'],
                       majorcycles=1,
+                      previous_image='image_dirin_SSD_m_c_di.app.restored.fits',
                       peakfactor=0.001,
                       rms_factor=0,
                       cleanmask=CurrentMaskName,
@@ -2440,6 +2448,7 @@ def main(o):
                   robust=o['image_robust'],
                   phasecenter=o['phasecenter'],
                   majorcycles=2,
+                  previous_image='image_dirin_SSD_m_c_di_m.app.restored.fits',
                   peakfactor=0.001,
                   cleanmask=CurrentMaskName,
                   ddsols=CurrentDDkMSSolName,
@@ -2487,6 +2496,7 @@ def main(o):
                   robust=o['image_robust'],
                   phasecenter=o['phasecenter'],
                   majorcycles=1,
+                  previous_image='image_phase1.app.restored.fits',
                   peakfactor=0.001,
                   cleanmask=CurrentMaskName,
                   ddsols=CurrentDDkMSSolName,
@@ -2574,6 +2584,7 @@ def main(o):
                       robust=o['image_robust'],
                       phasecenter=o['phasecenter'],
                       majorcycles=1,
+                      previous_image='image_ampphase1.app.restored.fits',
                       peakfactor=0.001,
                       cleanmask=CurrentMaskName,
                       ddsols=CurrentDDkMSSolName,
@@ -2758,6 +2769,7 @@ def main(o):
             robust=o['final_robust'],
             phasecenter=o['phasecenter'],
             majorcycles=0,
+            previous_image=('image_ampphase1_di.app.restored.fits' if not o['skip_di'] else 'image_ampphase1.app.restored.fits'),
             peakfactor=0.001,
             cleanmask=CurrentMaskName,
             ddsols=CurrentDDkMSSolName,
@@ -2803,6 +2815,7 @@ def main(o):
               use_dicomodel=True,
               dicomodel_base=CurrentBaseDicoModelName,
               reuse_psf=True,
+              previous_image=('image_full_ampphase_di.app.restored.fits' if not o['skip_di'] else 'image_full_ampphase.app.restored.fits'),
               reuse_dirty=True,
               normalization=o['normalize'][1],
               uvrange=uvrange,
@@ -2927,6 +2940,7 @@ def main(o):
                   robust=o['low_robust'],
                   phasecenter=o['phasecenter'],
                   majorcycles=1,
+                  previous_image='image_full_low.app.restored.fits',
                   peakfactor=0.001,
                   cleanmask='image_full_low.app.restored.fits.mask.fits',
                   ddsols=CurrentDDkMSSolName,
@@ -2979,6 +2993,7 @@ def main(o):
                 robust=o['low_robust'],
                 phasecenter=o['phasecenter'],
                 majorcycles=1,
+                previous_image='image_full_low_im.app.restored.fits',
                 peakfactor=0.001,
                 rms_factor=o['final_rmsfactor'],
                 cleanmask='image_full_low_im.app.restored.fits.mask.fits',
@@ -3048,6 +3063,7 @@ def main(o):
             robust=o['final_robust'],
             phasecenter=o['phasecenter'],
             majorcycles=1,
+            previous_image='image_full_ampphase_di_m.app.restored.fits',
             peakfactor=0.001,
             cleanmask=CurrentMaskName,
             ddsols=CurrentDDkMSSolName,

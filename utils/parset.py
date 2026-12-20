@@ -109,7 +109,7 @@ option_list = (
 
     ( 'noise',      'source_aware',              bool,  False,        "Source-aware noise map (noise prior for known sources), used by WSCMS2 for peakfinding/masking, and by SSD for automasking"),
     ( 'noise',      'catalog',                   str,   None,         "Catalog path for the source-aware noise map"),
-    ( 'noise',      'catalog_min_flux',          list,  [10.0, 20.0], "Catalog Peak_flux cuts for the source-aware noise map (mJy), [S, M/C]-type components"),
+    ( 'noise',      'catalog_min_flux',          list,  [5.0, 10.0], "Catalog Peak_flux cuts for the source-aware noise map (mJy), [S, M/C]-type components"),
     ( 'noise',      'background_subtract',       bool,  False,        "Measure the noise on a large-scale-background-subtracted image (only in source_aware mode)"),
 
     ( 'masking',    'wscms_automask_rms_factor', list,  [10, 7, 5, 3], 'WSCMS2 automask freeze sigma per (self)cal step'),
