@@ -12,10 +12,14 @@ and the installer here target the GENOA scalar partition.
 | MPI | Cray MPICH 9.0.1 (`cray-mpich`), PMI over OFI |
 | Scheduler | SLURM |
 
-The pipeline runs **one MPI rank per node** and takes its thread count from the
-process affinity, so a full node gives `NCPU_DDF = NCPU_killms = 192`. Extra
-ranks on one node would replay the same work. This differs from Jean Zay, where
-a node has 40 cores (see `jean-zay.md`).
+The pipeline runs one MPI rank per task and takes its thread count from the
+process affinity: on a full GENOA node that is 192 threads for one rank, 96 for
+two ranks per node or 64 for three ranks per node (`NCPU_DDF = NCPU_killms` must
+match the per-rank thread count). The number of MPI ranks must not exceed the
+number of MS in both `mslist` and `full_mslist`: an idle rank without an MS
+deadlocks in the collective imaging/calibration barriers. The pipeline checks
+this at startup and aborts with a configuration error. This differs from Jean
+Zay, where a node has 40 cores (see `jean-zay.md`).
 
 The `mpi4py` wheel is built against an ABI-compatible MPICH; `slurm/adastra.slurm`
 adds `$CRAY_MPICH_DIR/lib-abi-mpich` to `LD_LIBRARY_PATH` so the loader finds it.
@@ -154,6 +158,24 @@ DDFacet `9342496d`, killMS `eb27de4`); the 3/6/12-node rows used the previous he
 (`8413e4d5`, `7fc09327`). At 1 node the smoke check agrees with
 `tests/data/smoke_reference_june26.json` to 0.40–3.17 % (mean 3.17 %, std 0.40 %, p1
 0.70 %, p99 1.08 %, max 1.63 %).
+
+Multi-rank layouts were validated on the same simulated dataset (12 MS) with the
+new heads; all `COMPLETED 0:0` and smoke `PASS` (12 MS in both lists):
+
+| layout | job | elapsed | smoke |
+| --- | --- | --- | --- |
+| 1 node × 2 ranks × 96 threads | 6323862 | 00:15:27 | PASS |
+| 3 nodes × 2 ranks × 96 threads | 6323897 | 00:08:40 | PASS |
+| 3 nodes × 3 ranks × 64 threads | 6323899 | 00:07:44 | PASS |
+| 6 nodes × 2 ranks × 96 threads | 6323454 | 00:07:16 | PASS |
+| 12 nodes × 2 ranks | 6323898 | deadlock (24 ranks > 12 MS) | cancelled |
+
+The 12-node × 2-rank test with only 12 MS deadlocked in
+`mpi_manager.callParallel` (`MPI.COMM_WORLD.Barrier`) because half the ranks had no
+MS; that configuration is now rejected before the pipeline starts. The realistic
+LoTSS big 6 nodes × 2 ranks run (job `6324418`, 24 MS, 96 threads/rank) completed
+`05:12:43` with smoke `PASS` against `tests/data/smoke_reference_lotss.json`
+(see `docs/runs.md`).
 
 Run-to-run spread over the three pairs: mean 2.3 / 0.4 / 3.1 %, std 0.7 / 1.0 / 0.7 %,
 max 1.6 / 1.9 / 2.0 % (3 / 6 / 12 nodes). Pixel difference stays at `rms_ratio`

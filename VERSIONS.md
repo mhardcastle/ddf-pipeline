@@ -31,6 +31,14 @@ The new heads were first re-run on the cluster for the 1-node simulated smoke on
 `tests/data/smoke_reference_june26.json` (mean 3.17 %, std 0.40 %, p1 0.70 %, p99
 1.08 %, max 1.63 %). The 12-node pair with the new heads is still the pending check.
 
+The same heads were used for the multi-rank simulated smoke matrix on Adastra: 1 node ×
+2 ranks (job `6323862`), 3 nodes × 2 ranks (`6323897`), 3 nodes × 3 ranks (`6323899`) and
+6 nodes × 2 ranks (`6323454`) all completed with smoke `PASS`. The 12 nodes × 2 ranks
+run (`6323898`) deadlocked because it had 24 MPI ranks for 12 MS; the pipeline now
+rejects that configuration at startup (`59ba68a`). The realistic LoTSS big 6 nodes × 2
+ranks run (`6324418`, 24 MS) completed in `05:12:43` and passed the LoTSS smoke
+reference (see `docs/runs.md`).
+
 ## Status
 
 **Adastra (GENOA)** — validated on this branch, two runs at each size, on the simulated

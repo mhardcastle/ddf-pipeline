@@ -41,7 +41,7 @@ Configuration `examples/lotss_mpi-no_low.cfg`; key parameters:
 | `masking` | `tgss = $$/TGSSADR1_7sigma_catalog.fits`, `extended_size = 2000`, `thresholds = [15, 5, 5, 5]`, `rmsfacet = True`, `force_disable_extmask = True` |
 | `control` | `restart = True`, `bootstrap = False`, `polcubes = False`, `spectral_restored = False`, `clearcache = False`, `monitor_dir = .` |
 | `machine` | cfg sets `NCPU_DDF = NCPU_killms = 40`; overridden per run below |
-| code versions | ddf-pipeline `e2c37cc`, DDFacet `9342496d`, killMS `eb27de4` |
+| code versions | ddf-pipeline `e2c37cc` (Run 1) / `468df91` (Run 2, same pipeline code), DDFacet `9342496d`, killMS `eb27de4` |
 
 ## Run 1 — Adastra, 6 nodes, 1 MPI rank/node
 
@@ -108,3 +108,73 @@ Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des
 monitoring (hôtes remplacés par `node0`…`node5` ; les CSV bruts restent dans le
 répertoire de run). De haut en bas : CPU par nœud (rang 0, médiane et bande 10–90 %
 des autres), mémoire par nœud et I/O agrégé.
+
+## Run 2 — Adastra, 6 nodes, 2 MPI ranks/node
+
+### Input — Configuration SLURM
+
+| Field | Value |
+| --- | --- |
+| machine | Adastra (GENOA) |
+| partition | genoa |
+| date | 2026-12-20 |
+| jobid | 6324418 |
+| launcher | `slurm/adastra.slurm` |
+| nodes | 6 |
+| ntasks_per_node | 2 |
+| cpus_per_task | 96 |
+| threads_per_core | 1 |
+| exclusive | true |
+| time_limit | 10:00:00 |
+| node CPUs | 192 physical (`NCPU_DDF = NCPU_killms = 96` per rank in the run cfg) |
+
+### Output — sacct
+
+| Field | Value |
+| --- | --- |
+| state | `COMPLETED` |
+| exit_code | `0:0` |
+| elapsed | `05:12:43` |
+| elapsed_s | 18 763 |
+| maxrss_gib | 139.21 GiB per rank |
+| averss_gib | 129.79 GiB per rank |
+| total_cpu_s | 6 120 374 s |
+| cpu_capacity_threads | 1 152 (6 × 2 × 96) |
+| cpu_cores_avg | 326.2 (54.37 per node) |
+| cpu_efficiency_pct | 28.32 % |
+| energy_j | 48 662 850 J (48.66 MJ, 13.52 kWh; 2.59 kW average over 18 763 s) |
+
+The two final restored images are present (392 MiB each), no `Traceback` appears in
+`logs/`, and the manual smoke check against `tests/data/smoke_reference_lotss.json`
+is `PASS` (mean 6.3313e-06 vs 6.2951e-06, abs 3.62e-08; std rel 1.93 %; p1/p99 abs
+1.12e-06; max rel 3.28 %).
+
+### Output — Taille du répertoire de données
+
+`du -sb` total: **1 310.31 GiB** (`1 406 930 020 794` bytes; `du -sh` rounds to 1.3T).
+
+| Poste | Taille | Détail |
+| --- | ---: | --- |
+| MS après run | 472.13 GiB | 24 répertoires `.ms` |
+| Cache DDFacet | 516.47 GiB | 60 répertoires `*.ddfcache` |
+| `SOLSDIR` | 172.76 GiB | solutions et produits de calibration |
+| Images FITS intermédiaires | 133.68 GiB | 339 fichiers `*.fits` hors images restaurées finales |
+| Images restaurées finales | 0.76 GiB | 2 fichiers (392 MiB chacun) |
+| Solutions `.npz` | 13.98 GiB | `DDS*_merged.npz` / `*_smoothed.npz` |
+| CSV monitoring | 0.06 GiB | 24 fichiers : 6 `DDF_monitor`, 6 `DDF_io_monitor`, 12 `DDF_register` |
+| Logs | 0.13 GiB | `logs/` |
+| Autres | 0.34 GiB | DicoModel, parset, fichiers de contrôle |
+
+### Output — Profil mémoire et I/O
+
+![Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds × 2 rangs](figures/lotss-big-adastra-6nodes-2rank.png)
+
+Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
+monitoring (hôtes remplacés par `node0`…`node5`).
+
+## Comparaison 6×1 vs 6×2 (LoTSS big)
+
+| Run | Elapsed | CPU efficiency | CPU cores avg | MaxRSS/rank | Energy |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 6 nœuds × 1 rang | 07:38:36 | 21.27 % | 245.1 | 209.15 GiB | 66.90 MJ |
+| 6 nœuds × 2 rangs | 05:12:43 | 28.32 % | 326.2 | 139.21 GiB | 48.66 MJ |
