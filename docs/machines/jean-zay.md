@@ -13,7 +13,10 @@ MPI work on this branch.
 | MPI | OpenMPI 4.1.6 |
 | Scheduler | SLURM |
 
-One MPI rank per node, 40 threads inside it. `scripts/perf_report.py` defaults to
+One MPI rank per node uses 40 threads; two ranks per node use 20 threads each
+(`NCPU_DDF = NCPU_killms` must match the per-rank thread count). The number of MPI
+ranks must not exceed the number of MS in both lists; the startup check rejects that
+configuration before any MPI collective runs. `scripts/perf_report.py` defaults to
 40 CPUs per node, which is this machine; on Adastra pass `--cpus-per-node 192`.
 
 ## Modules
@@ -65,6 +68,8 @@ Both verify every download against a pinned SHA256 before extracting it.
 
 ## Validation
 
+### Previous heads (three pairs, 3, 6 and 12 nodes)
+
 Three pairs, 3, 6 and 12 nodes, on the simulated dataset (12 MS in both lists,
 `NCPU_DDF = NCPU_killms = 40`), one MPI rank per node:
 
@@ -92,6 +97,29 @@ nodes warmed by the first, which explains 10:52 against 28:32 and 10:32 against 
 The smoke statistics are checked against `tests/data/smoke_reference_june26.json`, shared
 with Adastra, with `mean` at 10 %: the 3-node runs agree to 0.3–1.0 %, the 6-node runs to
 2.5–3.1 %, the 12-node runs to 0.7–2.9 %.
+
+### New heads and multi-rank smoke (2026-12-20)
+
+Validated with ddf-pipeline `28400a9`, DDFacet `9342496d` and killMS `eb27de4` on the
+simulated dataset (12 MS in both lists, fresh copies of `Sim` with no `table.lock`).
+All jobs `COMPLETED 0:0`, no `Traceback`, final restored images present and smoke
+check `PASS` against `tests/data/smoke_reference_june26.json`:
+
+| Layout | Job | Elapsed | MaxRSS/rank | smoke |
+| --- | --- | --- | --- | --- |
+| 1 node × 1 rank × 40 threads | `48573` | 00:27:09 | 31.4 GiB | PASS |
+| 1 node × 2 ranks × 20 threads | `48574` | 00:15:56 | 16.2 GiB | PASS |
+| 3 nodes × 2 ranks × 20 threads | `48575` | 00:09:48 | 6.9 GiB | PASS |
+| 12 nodes × 1 rank × 40 threads (a) | `48576` | 00:07:38 | 0.37 GiB | PASS |
+| 12 nodes × 1 rank × 40 threads (b) | `48577` | 00:08:03 | 0.57 GiB | PASS |
+
+`48577` ran after `48576` succeeded (`--dependency=afterok`). The two 12-node runs
+agree with the June26 reference to ≤2.35 % on all five statistics; `48574`/`48575`
+confirm that 2 MPI ranks per node work on Jean Zay (40 cores split as 2 × 20 threads),
+and `48573` closes the missing 1-node simulated run on this machine. Note that on
+Jean Zay `sacct` does not expose the `Exclusive` field and `ConsumedEnergyRaw` is
+meaningful only at job level (the pipeline-step field reads 1–3 J on multi-rank jobs);
+pass `--exclusive` to `perf_report.py` and read `energy_j` from the job row.
 
 ## Tests
 

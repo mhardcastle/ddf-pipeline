@@ -63,6 +63,13 @@ def test_build_report_matches_the_6node_lotss_run():
     assert r["energy_j"] == 66902190
 
 
+def test_build_report_exclusive_override_when_field_missing():
+    job = list(_job_row())
+    job[16] = ""
+    r = build_report(job, _step_row(), cpus_per_node=40, exclusive=True)
+    assert r["exclusive"] is True
+
+
 def test_build_report_two_ranks_per_node():
     step = list(_step_row())
     step[0] = "6323454.0"

@@ -9,7 +9,7 @@ commit when a run has to be reproduced.
 
 | Repository | Reference | Notes |
 | --- | --- | --- |
-| `mhardcastle/ddf-pipeline` | `HackathonRennes_June26_Adastra_CI` (`e2c37cc`) | pipeline + CI/CD |
+| `mhardcastle/ddf-pipeline` | `HackathonRennes_June26_Adastra_CI` (`28400a9`) | pipeline + CI/CD |
 | `cyriltasse/DDFacet` | `HackathonRennes_June26_Adastra` (`9342496d` = `97b61e46` + atomic writes) | imaging |
 | `cyriltasse/killMS` | `HackathonRennes_June26_Adastra` (`eb27de4`) | calibration |
 
@@ -29,7 +29,7 @@ The new heads were first re-run on the cluster for the 1-node simulated smoke on
 (job `6299249`, 2026-12-18, `e2c37cc` / DDFacet `9342496d` / killMS `eb27de4`):
 `COMPLETED 0:0`, elapsed `00:35:21`, MaxRSS/rank 3.0 GB, smoke `PASS` against
 `tests/data/smoke_reference_june26.json` (mean 3.17 %, std 0.40 %, p1 0.70 %, p99
-1.08 %, max 1.63 %). The 12-node pair with the new heads is still the pending check.
+1.08 %, max 1.63 %). The Adastra 12-node pair with the new heads is still the pending check.
 
 The same heads were used for the multi-rank simulated smoke matrix on Adastra: 1 node ×
 2 ranks (job `6323862`), 3 nodes × 2 ranks (`6323897`), 3 nodes × 3 ranks (`6323899`) and
@@ -98,8 +98,24 @@ The smoke statistics are checked against `tests/data/smoke_reference_june26.json
 with Adastra, with `mean` at 10 %: the 3-node runs agree to 0.3–1.0 %, the 6-node runs to
 2.5–3.1 %, the 12-node runs to 0.7–2.9 %.
 
+**Jean Zay new heads and multi-rank smoke (2026-12-20)** — ddf-pipeline `28400a9`,
+DDFacet `9342496d`, killMS `eb27de4`, simulated dataset (12 MS in both lists):
+
+| layout | job | elapsed | MaxRSS/rank | smoke |
+| --- | --- | --- | --- | --- |
+| 1 node × 1 rank × 40 threads | `48573` | 00:27:09 | 31.4 GiB | PASS |
+| 1 node × 2 ranks × 20 threads | `48574` | 00:15:56 | 16.2 GiB | PASS |
+| 3 nodes × 2 ranks × 20 threads | `48575` | 00:09:48 | 6.9 GiB | PASS |
+| 12 nodes × 1 rank × 40 threads (a) | `48576` | 00:07:38 | 0.37 GiB | PASS |
+| 12 nodes × 1 rank × 40 threads (b) | `48577` | 00:08:03 | 0.57 GiB | PASS |
+
+All five `COMPLETED 0:0`, no `Traceback`, final images present; the 12-node pair with
+the new heads completes the Jean Zay revalidation (worst deviation from the June26
+reference 2.35 %). The 1-node and 2-rank-per-node layouts were previously untested on
+Jean Zay.
+
 ## Checks
 
-- `pytest -q`: 35 unit tests (utils modules, tools and comparison helpers).
+- `pytest -q`: 55 unit tests (utils modules, tools and comparison helpers).
 - `slurm/adastra.slurm` runs `scripts/smoke_check.py` when `DDF_SMOKE_CHECK=1`, with
   `tests/data/smoke_reference_june26.json` (override with `DDF_SMOKE_REFERENCE`).

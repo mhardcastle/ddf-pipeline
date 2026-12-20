@@ -57,10 +57,32 @@ def size_to_bytes(value):
     return int(float(value))
 
 
+def _available_fields():
+    """Return the field names this Slurm version accepts, or None if unknown."""
+    try:
+        out = subprocess.check_output(["sacct", "--helpformat"], text=True)
+    except Exception:
+        return None
+    fields = {token for token in out.split() if token and token[0].isalpha()}
+    return fields or None
+
+
 def sacct_rows(jobids):
-    cmd = ["sacct", "-P", "-n", "-j", str(jobids), "--format=" + ",".join(FIELDS)]
+    available = _available_fields()
+    wanted = [f for f in FIELDS if available is None or f in available]
+    cmd = ["sacct", "-P", "-n", "-j", str(jobids), "--format=" + ",".join(wanted)]
     out = subprocess.check_output(cmd, text=True)
-    return [line.split("|") for line in out.splitlines() if line.strip()]
+    indices = [FIELDS.index(f) for f in wanted]
+    rows = []
+    for line in out.splitlines():
+        if not line.strip():
+            continue
+        values = line.split("|")
+        row = [""] * len(FIELDS)
+        for index, value in zip(indices, values):
+            row[index] = value
+        rows.append(row)
+    return rows
 
 
 def metrics(row, cpus_per_node=40):
@@ -92,7 +114,7 @@ def _extra(row):
 
 
 def build_report(job_row, step_row, cpus_per_node=40, threads_per_core=1,
-                 machine="", dataset="", config="", launcher=""):
+                 machine="", dataset="", config="", launcher="", exclusive=None):
     """Return one sanitised report row from the job row and the pipeline step row.
 
     The job row supplies elapsed/state/exit code/partition/time limit/energy; the
@@ -114,6 +136,8 @@ def build_report(job_row, step_row, cpus_per_node=40, threads_per_core=1,
     cores_avg = cpu_s / elapsed_s if elapsed_s else 0.0
     eff = cores_avg / capacity if capacity else 0.0
     exclusive_raw = je.get("Exclusive", "").strip().upper()
+    if exclusive is None:
+        exclusive = bool(exclusive_raw and exclusive_raw != "NO")
     start = je.get("Start", "") or se.get("Start", "")
     jobid = job_row[0].split(".")[0]
     return {
@@ -128,7 +152,7 @@ def build_report(job_row, step_row, cpus_per_node=40, threads_per_core=1,
         "ntasks_per_node": ntasks_per_node,
         "cpus_per_task": cpus_per_task,
         "threads_per_core": threads_per_core,
-        "exclusive": bool(exclusive_raw and exclusive_raw != "NO"),
+        "exclusive": bool(exclusive),
         "time_limit": je.get("Timelimit", "") or se.get("Timelimit", ""),
         "state": jm["state"],
         "exit_code": je.get("ExitCode", "") or se.get("ExitCode", ""),
@@ -170,6 +194,8 @@ def main(argv=None):
     p.add_argument("--launcher", default="", help="launcher label for --json")
     p.add_argument("--json", action="store_true",
                    help="print sanitised JSON report rows instead of the table")
+    p.add_argument("--exclusive", action="store_true",
+                   help="mark the job exclusive when sacct does not expose the Exclusive field")
     args = p.parse_args(argv)
 
     ids = args.jobs
@@ -194,7 +220,8 @@ def main(argv=None):
                                     cpus_per_node=args.cpus_per_node,
                                     threads_per_core=args.threads_per_core,
                                     machine=args.machine, dataset=args.dataset,
-                                    config=args.config, launcher=args.launcher))
+                                    config=args.config, launcher=args.launcher,
+                                    exclusive=True if args.exclusive else None))
         print(json.dumps(out, indent=2))
         return 0
 
