@@ -41,7 +41,7 @@ Read in this order; each page rests on the one before.
 - [How-to guides](../how-to/README.md), [Reference](../reference/README.md),
   [Data](../data.md), and machine notes for
   [Adastra](../machines/adastra.md) and [Jean Zay](../machines/jean-zay.md).
-- [Quality control](../quality-control.md), [Testing](../testing.md) and
+- [Quality control](../quality-control.md) and
   [Run reports](../runs.md) for checking a run.
 - [Bibliography](bibliography.md) lists the cited papers.
 - The [glossary](../glossary.md) defines the terms used here.

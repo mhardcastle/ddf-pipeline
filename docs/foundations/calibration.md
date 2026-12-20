@@ -293,8 +293,7 @@ its effects:
   subset of the data, show whether real flux has been absorbed.
 
 A successful exit proves little. A program that finishes has only shown that it
-could compute; see [Quality control](../quality-control.md) and
-[Testing](../testing.md).
+could compute; see [Quality control](../quality-control.md).
 
 ## What this means in practice
 

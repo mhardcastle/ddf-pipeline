@@ -92,8 +92,7 @@ note (killMS's C code uses an x86-only header).
 - `python -m compileall -q utils scripts` is what CI runs as well.
 - `scripts/smoke_check.py <run-dir> --reference <file>` checks the final
   artefacts, scans the logs for a `Traceback`, and compares the restored
-  image's statistics with a reference. See [Testing](../testing.md) and
-  [Quality control](../quality-control.md).
+  image's statistics with a reference. See [Quality control](../quality-control.md).
 
 ## See also
 
