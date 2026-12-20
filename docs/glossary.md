@@ -104,6 +104,9 @@ A set of visibilities that DDFacet's gridder treats as one. All its rows belong 
 ### azimuth
 The direction of a point along the horizon, as an angle measured from north. Together with the elevation, it locates a point of the sky for an observer on the ground.
 
+### Application Microservices (AM)
+In the SC26 service-access model, the component that executes scientific jobs on users' behalf under a community maintainer (maintainer-mediated job execution). See [Scientific applications as a service](foundations/computing-for-astronomers.md#scientific-applications-as-a-service-on-french-supercomputers).
+
 ## B
 
 ### band
@@ -506,6 +509,9 @@ The ratio of the brightest source of an image to its noise. It serves as a measu
 ### Dysco
 A compression method for visibilities, and the storage manager of Casacore that implements it. Reading a compressed column needs the Dysco library. ddf-pipeline's manual lists it for compressing a Measurement Set.
 
+### data logistics
+The movement, staging and lifecycle of scientific data between storage, compute and users. In the SC26 work, Ephemeral Buffers (EB) provide transient data logistics for applications exposed as a service.
+
 ## E
 
 ### ECEF
@@ -546,6 +552,12 @@ In DDFacet, any FITS mask given with `--Mask-External`, in contrast with an auto
 
 ### extraction
 Subtracting everything outside a small box around a target from the visibilities, shifting the phase centre to the target, and averaging the data. The result is a small data set for further self-calibration of that target.
+
+### Ephemeral Buffers (EB)
+Temporary data buffers used in the application-as-a-service framework to move transient inputs and outputs without a permanent shared storage area.
+
+### exascale data volumes
+The data scale expected from next-generation radio telescopes such as SKA, motivating execution on national supercomputing infrastructure and the service-access model.
 
 ## F
 
@@ -792,6 +804,9 @@ Describes a field over which the phase of the ionosphere is the same. One gain p
 ### ITU
 The International Telecommunication Union.
 
+### individual accountability
+The French ZRR/PPST requirement that named individuals be responsible for access to and use of national supercomputers; it conflicts with a shared-account model in which a community maintainer runs jobs for many users.
+
 ## J
 
 ### J2000
@@ -1022,6 +1037,9 @@ Using a wide band to fill the uv plane, since one baseline falls at a different 
 ### multi-scale
 Describes a deconvolution that models the sky with shapes of several sizes, not with points alone. HMP and WSCMS are of this kind.
 
+### maintainer
+A community member who manages an application and assumes operational responsibility for executing jobs submitted by users in the service-access model of the SC26 work.
+
 ## N
 
 ### NaN
@@ -1068,6 +1086,9 @@ The Python package for numerical arrays, on which the three tools rest. See [Ver
 
 ### NVIDIA
 A maker of GPUs, and the owner of the interface CUDA.
+
+### named service account
+A service account owned by a community maintainer and held operationally responsible for jobs submitted by users, proposed in the SC26 work to reconcile ZRR accountability with radio astronomy's shared workflow. See also [maintainer](#maintainer) and [ZRR](#zrr).
 
 ## O
 
@@ -1243,6 +1264,9 @@ The Python interface to Casacore, through which DDFacet, killMS and ddf-pipeline
 
 ### Python Package Index
 The public repository from which `pip` installs by default. See [Versions](foundations/versions.md).
+
+### PPST
+Protection of the Nation's scientific and technical potential: the French framework under which national supercomputing centres apply ZRR access and accountability restrictions.
 
 ## R
 
@@ -1560,6 +1584,12 @@ Another name for the [point spread function](#point-spread-function). It is the 
 ### system temperature
 The noise of a receiving system, expressed as a temperature, written $`T_\mathrm{sys}`$. With the effective area, it gives the SEFD.
 
+### service-access model
+A model that decouples the identity of the scientist requesting a computation from the identity of the executor, exposing a scientific application as a service. The SC26 paper proposes this model for radio astronomy under French ZRR/PPST rules.
+
+### shared-account model
+The traditional scientific-community practice of running jobs on infrastructure maintained by one or a few maintainers using a common account, which conflicts with the ZRR requirement of individual accountability.
+
 ## T
 
 ### table
@@ -1739,6 +1769,9 @@ The point of the sky straight above an observer.
 
 ### ZIP
 An archive file format. A NumPy `.npz` file is a ZIP file that holds one array per field, and a killMS solution file is one of those.
+
+### ZRR
+Zone à Régime Restrictif, the French restrictive-access regime applied to national strategic computing centres; it enforces individual accountability for computing resources. See [Scientific applications as a service on French supercomputers](foundations/computing-for-astronomers.md#scientific-applications-as-a-service-on-french-supercomputers).
 
 ## _
 

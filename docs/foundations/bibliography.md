@@ -201,6 +201,16 @@ for.
 - van Diepen, G. (2022). Table Query Language. Casacore note 199.
   <https://github.com/casacore/casacore-notes>. The definition of TaQL.
 
+## Courses and open textbooks
+
+- Smirnov, O., Foster, G., Bester, L., Deane, R., Tasse, C., et al.
+  *Fundamentals of Radio Interferometry*: a community notebook-based book and
+  course used for the NASSP 2016 Masters course. Repository:
+  <https://github.com/o-smirnov/fundamentals_of_interferometry>; course pages:
+  <https://griffinfoster.github.io/fundamentals_of_interferometry/>. The
+  chapter map to these foundations pages is in
+  [Fundamentals of Radio Interferometry](fundamentals-of-interferometry.md).
+
 ## See also
 
 - [Radio interferometry](radio-interferometry.md),

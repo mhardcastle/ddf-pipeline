@@ -27,6 +27,12 @@ Read in this order; each page rests on the one before.
   memory, Python environments, containers, batch schedulers, MPI and library
   threads, for readers who come from astronomy.
 
+## Course reference
+
+- [Fundamentals of Radio Interferometry](fundamentals-of-interferometry.md) — an
+  external open notebook-based course/textbook by O. Smirnov, G. Foster and
+  contributors, with a chapter map to these pages.
+
 ## The software as a whole
 
 - [How the tools fit together](how-the-tools-fit-together.md) — the data flow

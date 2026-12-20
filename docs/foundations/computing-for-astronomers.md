@@ -278,6 +278,42 @@ When `mpi4py` is missing, or the program runs as one process, the tools work on
 one node. The [run reports](../runs.md) record the multi-node and multi-rank
 runs of this branch.
 
+## Scientific applications as a service on French supercomputers
+
+French national supercomputing centres are classified as **Zone à Régime
+Restrictif (ZRR)** under the **PPST** framework for protecting the nation's
+scientific and technical potential. The rules require **individual
+accountability** and nominative access, which conflicts with the traditional
+**shared-account model** in which a scientific community runs jobs on
+infrastructure maintained by one or a few maintainers. Next-generation radio
+telescopes such as SKA will produce **exascale data volumes**, so the radio
+astronomy community needs access to these systems without weakening their
+security model.
+
+The SC26 Workshops paper *Enabling Radio Astronomy to Use French
+Supercomputers* (Certenais, Bodin and De Zordo, 2026,
+<https://doi.org/10.1109/SCW72768.2026.00093>) studies a **service-access
+model** that decouples the identity of the user from the identity of the
+executor. It builds on two components:
+
+- **Ephemeral Buffers (EB)** for transient data logistics, moving input and
+  output data through temporary storage; and
+- **Application Microservices (AM)** for maintainer-mediated job execution.
+
+The operational model is completed by a **named service account** owned by a
+community **maintainer**, who assumes operational responsibility for executing
+jobs submitted by users; this arrangement is under discussion with French HPC
+security stakeholders. The framework was validated independently of that
+proposal by deploying a parallel **DDF Pipeline** — a direction-dependent
+self-calibration imaging pipeline for the LOFAR radio telescope (an SKA
+pathfinder), co-developed with the ECLAT joint laboratory and NumPEx — as a
+service on the Jean Zay supercomputer. The download/run/upload workflow reached
+137.9 MB/s for download and 28.73 MB/s for upload with submission overhead under
+one second, and the pipeline scaled from 68.8 hours on 1 node to 8.7 hours on
+24 nodes (about 7.9× speed-up). Cross-center executions between Jean Zay and
+Adastra were also validated, motivating future **cross-facility deployment**
+within the EB/AM framework.
+
 ## GPUs
 
 A *graphics processing unit* or GPU is a processor with thousands of simple
