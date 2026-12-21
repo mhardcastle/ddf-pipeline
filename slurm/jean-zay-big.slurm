@@ -45,6 +45,8 @@ module load gsl/2.7.1
 
 module list
 
+ulimit -c 0
+
 REPO_DIR="${SLURM_SUBMIT_DIR:-$PWD}"
 [ -f "$REPO_DIR/env.sh" ] && REPO_DIR="$(realpath -- "$REPO_DIR/..")"
 if [ ! -f "$REPO_DIR/slurm/env.sh" ]; then
@@ -54,7 +56,7 @@ fi
 source "$REPO_DIR/slurm/env.sh"
 
 cd "$DATA_DIR"
-srun --verbose "$REPO_DIR/scripts/pipeline.py" "$CFG"
+srun --kill-on-bad-exit=1 --verbose "$REPO_DIR/scripts/pipeline.py" "$CFG"
 rc=$?
 if [ "$rc" -ne 0 ]; then
     echo "pipeline exited $rc; skipping smoke check" >&2
