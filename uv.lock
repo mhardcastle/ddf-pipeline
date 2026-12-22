@@ -653,6 +653,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "astropy" },
+    { name = "astropy-iers-data" },
     { name = "bcrypt" },
     { name = "cffi" },
     { name = "cryptography" },
@@ -695,6 +696,7 @@ mpi-support = [
 [package.metadata]
 requires-dist = [
     { name = "astropy", specifier = "==7.2.0" },
+    { name = "astropy-iers-data" },
     { name = "bcrypt", specifier = "==4.3.0" },
     { name = "cffi", specifier = "==1.17.1" },
     { name = "cryptography", specifier = "==45.0.5" },

@@ -444,7 +444,6 @@ def ddf_image(
     wscms_neg_model_mode=None,
     wscms_flux_threshold=None,
     wscms_neg_max_scale=None,
-    wscms_compact_margin=None,
     wscms_rescue_rms_factor=None,
     wscms_use_local_rms=None,
     wscms_local_rms_strength=None,
@@ -478,6 +477,7 @@ def ddf_image(
     noise_catalog=None,
     noise_catalog_min_flux=None,
     noise_background_subtract=None,
+    previous_image=None,
 
     # GAClean
     HMPsize=None,
@@ -539,7 +539,6 @@ def ddf_image(
     if wscms_neg_model_mode      is None: wscms_neg_model_mode      = options['wscms_neg_model_mode'][STEP]
     if wscms_flux_threshold      is None: wscms_flux_threshold      = options['wscms_flux_threshold'][STEP]
     if wscms_neg_max_scale       is None: wscms_neg_max_scale       = options['wscms_neg_max_scale']
-    if wscms_compact_margin      is None: wscms_compact_margin      = options['wscms_compact_margin']
     if wscms_rescue_rms_factor   is None: wscms_rescue_rms_factor   = options['wscms_rescue_rms_factor']
     if wscms_use_local_rms       is None: wscms_use_local_rms       = options['wscms_use_local_rms']
     if wscms_local_rms_strength  is None: wscms_local_rms_strength  = options['wscms_local_rms_strength']
@@ -723,35 +722,37 @@ def ddf_image(
     ###########################
     if cleanmode in ('SSD', 'SSD2', 'SSD3'):
         # parameters shared between SSD versions
-        runcommand += ' --SSDClean-SSDSolvePars [S,Alpha] --SSDClean-BICFactor 0 --SSDClean-NEnlargeData 0  --SSDClean-ConvFFTSwitch 10000'
-        if automask:                   runcommand += f' --Mask-Auto=1 --Mask-SigTh={automask_threshold:.2f}'
+        runcommand += ' --SSDClean-SSDSolvePars [S,Alpha] --SSDClean-BICFactor 0 --SSDClean-NEnlargeData 0'
+        if automask: runcommand += f' --Mask-Auto=1 --Mask-SigTh={automask_threshold:.2f}'
         if automask and options['residual_thresholds'][STEP]:
             runcommand += f" --Mask-ResidualSigTh={float(options['residual_thresholds'][STEP]):.2f}"
-        if options['use_splitisland']: runcommand += f' --SSDClean-MaxIslandSize={options["splitisland_size"]}'
 
-        # SSD2 specific parameters
-        if cleanmode == 'SSD2':
-            runcommand += ''
+        # SSD and SSD2 specific parameters
+        if cleanmode in ('SSD', 'SSD2'):
+            runcommand += ' --SSDClean-ConvFFTSwitch 10000'
+            if options['use_splitisland']: runcommand += f' --SSDClean-MaxIslandSize={options["splitisland_size"]}'
 
         # SSD3 specific parameters
         if cleanmode == 'SSD3':
-             runcommand += ' --SSD3-InitType ["WSCMS2","MultiSlice:Orieux"]'
-             runcommand += ' --SSD3-NLookBackModels 0'
-             runcommand += ' --SSD3-NLastCyclesDeconvAll 0'
-             runcommand += ' --SSD3-AllowFacetOverlap 0'
-             runcommand += ' --SSD3-RunSimpleClean 0'
-             runcommand += ' --SSD3-PropagatePrevGen 1'
-             runcommand += ' --SSD3-AlphaScaleModel 1'
-             runcommand += ' --SSDClean-SSDCostFunc ["Chi2"]'
-             runcommand += ' --GAClean-NMaxGen 30'
-             runcommand += ' --GAClean-NSourceKin 30'
-             runcommand += ' --MultiSliceDeconv-HyperSmooth 3.5'
-             # GA only on islands within this size range (pixels across); the others keep their initial model
-             if options['ga_island_size'] not in (None, "", "None") and 'SSD3-GAIslSize' in keywords:
-                 runcommand += f' --SSD3-GAIslSize={str(options["ga_island_size"]).replace(" ", "")}'
-             # noise map for the WSCMS2 init (feeds its asinh normalization)
-             # islands are bounded by SSD3's automask threshold, so LocalRMSSig is left out
-             runcommand += f' --WSCMS-LocalRMS=1 --WSCMS-LocalRMSStrength={float(wscms_local_rms_strength)}'
+            runcommand += ' --SSDClean-ConvFFTSwitch 500'
+            if options['use_splitisland']: runcommand += f' --SSD3-MaxIslandSize={options["splitisland_size"]}'
+            runcommand += f" --SSD3-InitType {options['ssd3_init_type'].replace(' ', '')}"
+            runcommand += ' --SSD3-NLookBackModels 0'
+            runcommand += ' --SSD3-NLastCyclesDeconvAll 1'
+            runcommand += ' --SSD3-AllowFacetOverlap 0'
+            runcommand += ' --SSD3-RunSimpleClean 0'
+            runcommand += ' --SSD3-PropagatePrevGen 1'
+            runcommand += ' --SSD3-AlphaScaleModel 1'
+            runcommand += ' --SSDClean-SSDCostFunc ["Chi2"]'
+            runcommand += ' --GAClean-NMaxGen 30'
+            runcommand += ' --GAClean-NSourceKin 30'
+            runcommand += ' --MultiSliceDeconv-HyperSmooth 3.5'
+            # GA only on islands within this size range (pixels across); the others keep their initial model
+            if options['ga_island_size'] not in (None, "", "None") and 'SSD3-GAIslSize' in keywords:
+                runcommand += f' --SSD3-GAIslSize={str(options["ga_island_size"]).replace(" ", "")}'
+            # noise map for the WSCMS2 init (feeds its asinh normalization)
+            # islands are bounded by SSD3's automask threshold, so LocalRMSSig is left out
+            runcommand += f' --WSCMS-LocalRMS=1 --WSCMS-LocalRMSStrength={float(wscms_local_rms_strength)}'
              
     ########################
     #### WSCMS / WSCMS2 ####
@@ -772,7 +773,6 @@ def ddf_image(
             # if majorcycles is 0 or 1, disable forcelast, since that would fire freeze instantly.
             if majorcycles <= 1:
                 runcommand += ' --WSCMS-AutoMaskForceLast=False'
-        if wscms_compact_margin is not None:    runcommand += f' --WSCMS-CompactMargin={float(wscms_compact_margin)}'
         if wscms_rescue_rms_factor is not None: runcommand += f' --WSCMS-RescueRMSFactor={float(wscms_rescue_rms_factor)}'
 
         runcommand += f' --WSCMS-NegModelMode={int(wscms_neg_model_mode)}'
@@ -831,6 +831,7 @@ def ddf_image(
         runcommand += f" --Noise-CatalogPath='{noise_catalog}'"
         runcommand += f" --Noise-CatalogMinFlux='[{float(noise_catalog_min_flux[0])},{float(noise_catalog_min_flux[1])}]'"
         if noise_background_subtract: runcommand += ' --Noise-BackgroundSubtract=True'
+    if previous_image: runcommand += f" --Noise-FitImage='{previous_image}'"
 
     # Mask
     if cleanmask is not None: runcommand += f' --Mask-External={cleanmask}'
@@ -1801,6 +1802,7 @@ def subtractOuterSquare(o, mpiManager=None):
             beamsize=o['wide_psf_arcsec'],
             phasecenter=o['phasecenter'],
             majorcycles=1,
+            previous_image='image_full_wide.app.restored.fits',
             peakfactor=0.001,
             cleanmask='image_full_wide.app.restored.fits.mask.fits',
             use_dicomodel=True,
@@ -1883,6 +1885,7 @@ def subtractOuterSquare(o, mpiManager=None):
               beamsize=o['wide_psf_arcsec'],
               phasecenter=o['phasecenter'],
               majorcycles=1,
+              previous_image='image_full_wide_im.app.restored.fits',
               peakfactor=0.001,
               cleanmask='image_full_wide.app.restored.fits.mask.fits',
               use_dicomodel=False,
@@ -2293,6 +2296,7 @@ def main(o):
                   robust=o['image_robust'],
                   phasecenter=o['phasecenter'],
                   majorcycles=2,
+                  previous_image='image_dirin_SSD.app.restored.fits',
                   peakfactor=0.001,
                   rms_factor=0,
                   cleanmask=CurrentMaskName,
@@ -2350,6 +2354,7 @@ def main(o):
                   #reuse_dirty=True,
                   phasecenter=o['phasecenter'],
                   majorcycles=1,
+                  previous_image='image_dirin_SSD_m.app.restored.fits',
                   peakfactor=0.001,
                   rms_factor=0,
                   cleanmask=CurrentMaskName,
@@ -2402,6 +2407,7 @@ def main(o):
                     #reuse_psf=True,
                     phasecenter=o['phasecenter'],
                     majorcycles=0,
+                    previous_image='image_dirin_SSD_m_c.app.restored.fits',
                     peakfactor=0.001,
                     rms_factor=0,
                     cleanmask=CurrentMaskName,
@@ -2432,6 +2438,7 @@ def main(o):
                       robust=o['image_robust'],
                       phasecenter=o['phasecenter'],
                       majorcycles=1,
+                      previous_image='image_dirin_SSD_m_c_di.app.restored.fits',
                       peakfactor=0.001,
                       rms_factor=0,
                       cleanmask=CurrentMaskName,
@@ -2510,6 +2517,7 @@ def main(o):
                   robust=o['image_robust'],
                   phasecenter=o['phasecenter'],
                   majorcycles=2,
+                  previous_image='image_dirin_SSD_m_c_di_m.app.restored.fits',
                   peakfactor=0.001,
                   cleanmask=CurrentMaskName,
                   ddsols=CurrentDDkMSSolName,
@@ -2557,6 +2565,7 @@ def main(o):
                   robust=o['image_robust'],
                   phasecenter=o['phasecenter'],
                   majorcycles=1,
+                  previous_image='image_phase1.app.restored.fits',
                   peakfactor=0.001,
                   cleanmask=CurrentMaskName,
                   ddsols=CurrentDDkMSSolName,
@@ -2644,6 +2653,7 @@ def main(o):
                       robust=o['image_robust'],
                       phasecenter=o['phasecenter'],
                       majorcycles=1,
+                      previous_image='image_ampphase1.app.restored.fits',
                       peakfactor=0.001,
                       cleanmask=CurrentMaskName,
                       ddsols=CurrentDDkMSSolName,
@@ -2828,6 +2838,7 @@ def main(o):
             robust=o['final_robust'],
             phasecenter=o['phasecenter'],
             majorcycles=0,
+            previous_image=('image_ampphase1_di.app.restored.fits' if not o['skip_di'] else 'image_ampphase1.app.restored.fits'),
             peakfactor=0.001,
             cleanmask=CurrentMaskName,
             ddsols=CurrentDDkMSSolName,
@@ -2873,6 +2884,7 @@ def main(o):
               use_dicomodel=True,
               dicomodel_base=CurrentBaseDicoModelName,
               reuse_psf=True,
+              previous_image=('image_full_ampphase_di.app.restored.fits' if not o['skip_di'] else 'image_full_ampphase.app.restored.fits'),
               reuse_dirty=True,
               normalization=o['normalize'][1],
               uvrange=uvrange,
@@ -2997,6 +3009,7 @@ def main(o):
                   robust=o['low_robust'],
                   phasecenter=o['phasecenter'],
                   majorcycles=1,
+                  previous_image='image_full_low.app.restored.fits',
                   peakfactor=0.001,
                   cleanmask='image_full_low.app.restored.fits.mask.fits',
                   ddsols=CurrentDDkMSSolName,
@@ -3049,6 +3062,7 @@ def main(o):
                 robust=o['low_robust'],
                 phasecenter=o['phasecenter'],
                 majorcycles=1,
+                previous_image='image_full_low_im.app.restored.fits',
                 peakfactor=0.001,
                 rms_factor=o['final_rmsfactor'],
                 cleanmask='image_full_low_im.app.restored.fits.mask.fits',
@@ -3118,6 +3132,7 @@ def main(o):
             robust=o['final_robust'],
             phasecenter=o['phasecenter'],
             majorcycles=1,
+            previous_image='image_full_ampphase_di_m.app.restored.fits',
             peakfactor=0.001,
             cleanmask=CurrentMaskName,
             ddsols=CurrentDDkMSSolName,

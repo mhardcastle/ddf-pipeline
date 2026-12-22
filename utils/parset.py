@@ -84,6 +84,7 @@ option_list = (
     ( 'image',      'centralfreqs',           list,  [128.0, 143.7, 160.2],'Central frequencies to use for channel images (MHz)'),
     ( 'image',      'use_splitisland',        bool,  False,  'Use the SSDClean-MaxIslandSize option in DDFacet'),
     ( 'image',      'splitisland_size',       float, 100,    'Size to use for SSDClean-MaxIslandSize option in DDFacet'),
+    ( 'image',      'ssd3_init_type',         str,   '["WSCMS2","MultiSlice:Orieux"]', 'SSD3: init machines for the GA (DDFacet --SSD3-InitType), e.g. ["NNLS_0-80","WSCMS2","MultiSlice:Orieux"]'),
     ( 'image',      'ga_island_size',         str,   None,   'SSD3: run the GA only on islands of this size range in pixels across, e.g. [0,50] (DDFacet --SSD3-GAIslSize); larger islands keep their initial model. Empty: DDFacet default (GA on all islands)'),
     ( 'image',      'BeamModel',              str,   "LOFAR", 'Beam model' ),
     ( 'image',      'AutoFlagNyquist',        bool,  False,  'AutoFlagNyquist' ),
@@ -108,7 +109,7 @@ option_list = (
 
     ( 'noise',      'source_aware',              bool,  False,        "Source-aware noise map (noise prior for known sources), used by WSCMS2 for peakfinding/masking, and by SSD for automasking"),
     ( 'noise',      'catalog',                   str,   None,         "Catalog path for the source-aware noise map"),
-    ( 'noise',      'catalog_min_flux',          list,  [10.0, 20.0], "Catalog Peak_flux cuts for the source-aware noise map (mJy), [S, M/C]-type components"),
+    ( 'noise',      'catalog_min_flux',          list,  [5.0, 10.0], "Catalog Peak_flux cuts for the source-aware noise map (mJy), [S, M/C]-type components"),
     ( 'noise',      'background_subtract',       bool,  False,        "Measure the noise on a large-scale-background-subtracted image (only in source_aware mode)"),
 
     # DDMSC (fast-deconv) cleanmode. Mirrors the [DDMSC] section that the
@@ -133,8 +134,7 @@ option_list = (
     ( 'image',      'ddmsc_device',                 int,   0,      'DDMSC execution device: 0 = CPU/host backend; >0 = GPU device index (GPU support not wired yet)'),
 
     ( 'masking',    'wscms_automask_rms_factor', list,  [10, 7, 5, 3], 'WSCMS2 automask freeze sigma per (self)cal step'),
-    ( 'masking',    'wscms_compact_margin',      float, None, 'WSCMS2 history margin: min ratio of biased scale-0 to scale-s response for compact-test (default: 1.0 if unset)'),
-    ( 'masking',    'wscms_rescue_rms_factor',   float, None, 'WSCMS2 rescue threshold at the automask freeze (default: same as automask_rms_factor)'),
+    ( 'masking',    'wscms_rescue_rms_factor',   float, None, 'WSCMS2 rescue threshold at the automask freeze (default: off)'),
     ( 'masking',    'use_external_mask',         list,  [True, True, True, True], 'Use the external/step mask as cleanmask and calibration-model clip, per pipeline step (default: True)'),
     ( 'masking',    'thresholds',                list,  [15, 10, 10, 5], 'sigmas to use in (auto)masking for initial clean and 3 self-cals'),
     ( 'masking',    'residual_thresholds',       list,  [20, 15, 10, 5], 'SSD automask: also mask residual pixels above this many sigma, per pipeline step (DDFacet --Mask-ResidualSigTh; catches extended emission the brutal HMP model misses). 0 = off'),
@@ -195,7 +195,7 @@ option_list = (
     ( 'bootstrap',  'bootstrap_imsize',      int,   None,      'Bootstrap image size' ),
     ( 'bootstrap',  'bootstrap_uvmin',       float, 0.3,       'Bootstrap UV minimum in km' ),
     ( 'bootstrap',  'bootstrap_robust',      float, -0.4,      'Bootstrap image robustness' ),
-    ( 'bootstrap',  'bootstrap_inner_taper', list,  [.1,.3],   'Bootstrap inner taper' ),
+    ( 'bootstrap',  'bootstrap_inner_taper', list,  [.3,.5],   'Bootstrap inner taper' ),
     ( 'bootstrap',  'bootstrap_outer_taper', list,  None,      'Bootstrap outer taper' ),
     ( 'bootstrap',  'bootstrap_cleanmode',   str,   None,      'Cleanmode override for the bootstrap images, DEBUG ONLY. None uses [image] cleanmode' ),
 

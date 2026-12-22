@@ -10,7 +10,7 @@ authors = [ ]
 requires-python = ">=3.11"
 dependencies = [
     "astropy==7.2.0",
-    "astropy-iers-data==0.2025.6.30.0.39.40",
+    "astropy-iers-data",
     "bcrypt==4.3.0",
     "cffi==1.17.1",
     "cryptography==45.0.5",

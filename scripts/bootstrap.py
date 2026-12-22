@@ -288,7 +288,7 @@ def run_bootstrap(o):
                     result = np.load(path)
                 except Exception:
                     return None
-                if result.shape == (1,2) and np.all(np.isfinite(result)) and result[0,0] > 0:
+                if result.shape == (1,2) and np.isfinite(result[0,0]) and result[0,0] > 0:
                     return result
                 return None
 
@@ -319,7 +319,7 @@ def run_bootstrap(o):
                 warn(f'Running RFS for {band} ({freq/1e6:.6g} MHz)')
                 cmd = (f'"{sys.executable}" -m flux_calibrator_cli "{planefile}" '
                      f'--freq {float(freq)!r} --freq-unit Hz '
-                     f'--catalogs {o["rfs_preset"]} '
+                     f'--references {o["rfs_preset"]} '
                      f'--anchor-name {band} --output-dir "{outdir}" '
                      f'--save-correction-factors --save-csv --output-name {band} '
                      f'--seed 0 --minimum-position-error 1.5 '
@@ -327,7 +327,7 @@ def run_bootstrap(o):
                      f'--unit-fallback --spatial-filter')
 
                 if o['rfs_catalog_dir'] is not None:
-                    cmd += f' --reference-catalog-dir "{os.path.abspath(o["rfs_catalog_dir"])}"'
+                    cmd += f' --reference-dir "{os.path.abspath(o["rfs_catalog_dir"])}"'
 
                 if not o['dryrun']:
                     os.makedirs(outdir, exist_ok=True)
@@ -351,7 +351,7 @@ def run_bootstrap(o):
                 if not reassemble:
                     saved = np.load(resfile)
                     reassemble = (saved.shape != (len(freqs), 2)
-                                or not np.all(np.isfinite(saved))
+                                or not np.all(np.isfinite(saved[:, 0]))
                                 or not np.all(saved[:, 0] > 0))
                 if reassemble:
                     np.save(resfile, np.vstack(corrections))

@@ -395,7 +395,7 @@ def ddf_image(imagename,mslist,cleanmask=None,cleanmode='HMP',
     if PredictSettings is not None and PredictSettings[0]=="Predict":
         fname="_has_predicted_OK.%s.info"%imagename
 
-    runcommand = "DDF.py --Misc-ConserveMemory=1 --Output-Name=%s --Deconv-PeakFactor %f --Data-ColName %s --Parallel-NCPU=%i --Beam-CenterNorm=1 --Deconv-CycleFactor=0 --Deconv-MaxMinorIter=1000000 --Deconv-MaxMajorIter=%s --Deconv-Mode %s  --Deconv-FluxThreshold %f --Beam-Model=%s --Weight-Robust %f --Image-NPix=%i --CF-wmax %f --CF-Nw 100 --Output-Also %s --Image-Cell %f --Facets-NFacets=%i --SSDClean-NEnlargeData 0 --Freq-NDegridBand 1 --Beam-NBand 1 --Facets-DiamMax %f --Facets-DiamMin 0.1 --Deconv-RMSFactor=%f --SSDClean-ConvFFTSwitch 10000 --Data-Sort 1 --Cache-Dir=%s --Cache-DirWisdomFFTW=%s --Debug-Pdb=never --Log-Memory 0 --Cache-VisData 0 --Cache-CF 0"%(imagename,peakfactor,colname,options['NCPU_DDF'],majorcycles,cleanmode,options['flux_threshold'],options['BeamModel'],robust,imsize,options['wmax'],saveimages,float(cellsize),options['nfacets_di'],options['facets_diammax'],rms_factor,cache_dir,cache_dir)
+    runcommand = "DDF.py --Misc-ConserveMemory=1 --Output-Name=%s --Deconv-PeakFactor %f --Data-ColName %s --Parallel-NCPU=%i --Beam-CenterNorm=1 --Deconv-CycleFactor=0 --Deconv-MaxMinorIter=1000000 --Deconv-MaxMajorIter=%s --Deconv-Mode %s  --Deconv-FluxThreshold %f --Beam-Model=%s --Weight-Robust %f --Image-NPix=%i --CF-wmax %f --CF-Nw 100 --Output-Also %s --Image-Cell %f --Facets-NFacets=%i --SSDClean-NEnlargeData 0 --Freq-NDegridBand 1 --Beam-NBand 1 --Facets-DiamMax %f --Facets-DiamMin 0.1 --Deconv-RMSFactor=%f --Data-Sort 1 --Cache-Dir=%s --Cache-DirWisdomFFTW=%s --Debug-Pdb=never --Log-Memory 0 --Cache-VisData 0 --Cache-CF 0"%(imagename,peakfactor,colname,options['NCPU_DDF'],majorcycles,cleanmode,options['flux_threshold'],options['BeamModel'],robust,imsize,options['wmax'],saveimages,float(cellsize),options['nfacets_di'],options['facets_diammax'],rms_factor,cache_dir,cache_dir)
     runcommand += " --Data-MS=%s"%mslist
     
 
@@ -409,8 +409,10 @@ def ddf_image(imagename,mslist,cleanmask=None,cleanmode='HMP',
         runcommand += " --GAClean-AllowNegativeInitHMP True"
     if OuterSpaceTh is not None:
         runcommand += " --HMP-OuterSpaceTh %f"%OuterSpaceTh
+    # SSD/SSD2 also deconvolve islands above this size (pixels) one at a time, SSD3 only uses it to choose matrix or FFT convolution
+    runcommand += " --SSDClean-ConvFFTSwitch %i"%(500 if cleanmode=="SSD3" else 10000)
     if options['use_splitisland']:
-       runcommand += " --SSDClean-MaxIslandSize %s"%options['splitisland_size']
+       runcommand += " --%s-MaxIslandSize %s"%("SSD3" if cleanmode=="SSD3" else "SSDClean",options['splitisland_size'])
     # SSD3: GA only on islands within this size range (pixels across); the others keep their initial model
     if options['ga_island_size'] not in (None,"","None") and 'SSD3-GAIslSize' in keywords:
        runcommand += " --SSD3-GAIslSize=%s"%str(options['ga_island_size']).replace(" ","")
