@@ -1242,6 +1242,10 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
                     runcommand += f' --dt {dt}'
             else:
                 runcommand += f" --SolverType {DISettings[0]} --PolMode {DISettings[1]} --SkyModelCol {DISettings[2]} --OutCol {DISettings[3]} --ApplyToDir 0"
+
+                # we need this to have kMS use the correct weights in the _di to prevent it from exploding
+                runcommand += " --ForceDISolve 1"
+
                 _,_,ModelColName,_=DISettings
 
                 if not options['dryrun'] or os.path.isfile(f):
@@ -1267,6 +1271,11 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
             # for the visibilities whose residual, from killMS' free predict, is above KMS_CLIP_TH sigma
             runcommand+=" --ClipTh %f"%KMS_CLIP_TH
             run(runcommand,dryrun=options['dryrun'],log=logfilename('KillMS-'+f_+'_'+rootfilename+'.log',options=options),quiet=options['quiet'])
+
+            # not per-se 100% needed, since its now also in kMS, but for now we re-add it till proven otherwise
+            if DISettings is not None:
+                ClipCol=f"{DISettings[-1]}-{DISettings[-2]}"
+                run(f"ClipCal.py --MSName {f} --ColName {ClipCol} --Th 20 --WeightCol IMAGING_WEIGHT --ReinitWeights 0 --InFlagCol FLAG",dryrun=options['dryrun'],log=logfilename('ClipCal-'+f_+'_'+rootfilename+'.log',options=options),quiet=options['quiet'])
 
             try:
                 Register.register("[killMS ms%i] %s"%(iFile,outsols),"Stop")
