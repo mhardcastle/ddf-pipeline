@@ -456,6 +456,7 @@ def ddf_image(
     # DDMSC (fast-deconv) settings. Mirrors the [DDMSC] section the DDFacet
     # DDMSC hook reads; ddmsc_device is a stub for a later GPU switch (0 = CPU).
     ddmsc_num_freq_basis_funcs=None,
+    ddmsc_signed_log_basis=None,
     ddmsc_multiscale_bias=None,
     ddmsc_scales=None,
     ddmsc_max_scale=None,
@@ -548,6 +549,7 @@ def ddf_image(
 
     # pull default DDMSC settings from options if not specified
     if ddmsc_num_freq_basis_funcs  is None: ddmsc_num_freq_basis_funcs  = options['ddmsc_num_freq_basis_funcs']
+    if ddmsc_signed_log_basis      is None: ddmsc_signed_log_basis      = options['ddmsc_signed_log_basis']
     if ddmsc_multiscale_bias       is None: ddmsc_multiscale_bias       = options['ddmsc_multiscale_bias']
     if ddmsc_scales                is None: ddmsc_scales                = options['ddmsc_scales']
     if ddmsc_max_scale             is None: ddmsc_max_scale             = options['ddmsc_max_scale'][STEP]
@@ -800,7 +802,7 @@ def ddf_image(
         # Flags the DDFacet DDMSC hook reads from GD['DDMSC'] and GD['Deconv'].
         # Base command already covers Deconv-{Mode,MaxMajorIter,MaxMinorIter,
         # PeakFactor,FluxThreshold,RMSFactor,CycleFactor}; Gain/AllowNegative added here.
-        runcommand += f' --DDMSC-NumFreqBasisFuncs={int(ddmsc_num_freq_basis_funcs)}'
+        runcommand += f' --DDMSC-NumFreqBasisFuncs={int(ddmsc_num_freq_basis_funcs)} --DDMSC-SignedLogBasis={int(ddmsc_signed_log_basis)}'
         runcommand += f' --DDMSC-MultiScaleBias={ddmsc_multiscale_bias}'
 
         # scalebank: same ladder logic as WSCMS; forces to 2 for now for testing
