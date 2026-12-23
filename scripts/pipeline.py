@@ -242,6 +242,8 @@ def check_imaging_weight(mslist_name):
                 warn('Table '+ms+' already has imaging weights')
             else:
                 pt.addImagingColumns(ms)
+                # casacore does not initialise new columns, and killMS diverges on zero weights
+                pt.taql("UPDATE $ms SET IMAGING_WEIGHT=1")
                 result=True
     if error:
         raise RuntimeError('One or more tables failed to open')
