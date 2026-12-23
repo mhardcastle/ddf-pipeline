@@ -420,6 +420,7 @@ def ddf_image(
     cleanmask=None,
     automask=True,
     automask_threshold=None,
+    rfi_filter_th=10,
 
     # Cache
     reuse_psf=False,
@@ -746,7 +747,7 @@ def ddf_image(
             runcommand += ' --SSDClean-SSDCostFunc ["Chi2"]'
             runcommand += ' --GAClean-NMaxGen 30'
             runcommand += ' --GAClean-NSourceKin 30'
-            runcommand += ' --MultiSliceDeconv-HyperSmooth 3.5'
+            runcommand += ' --MultiSliceDeconv-HyperSmooth 3.0'
             # GA only on islands within this size range (pixels across); the others keep their initial model
             if options['ga_island_size'] not in (None, "", "None") and 'SSD3-GAIslSize' in keywords:
                 runcommand += f' --SSD3-GAIslSize={str(options["ga_island_size"]).replace(" ", "")}'
@@ -835,7 +836,7 @@ def ddf_image(
 
     # Mask
     if cleanmask is not None: runcommand += f' --Mask-External={cleanmask}'
-    runcommand += ' --Mask-ThFilterRFI 7'
+    if rfi_filter_th: runcommand += f' --Mask-ThFilterRFI {rfi_filter_th}'
 
     # Parallel
     runcommand += f" --Parallel-NCPU={options['NCPU_DDF']}"
@@ -2222,6 +2223,7 @@ def main(o):
                   majorcycles=0,
                   peakfactor=0.05,
                   cleanmask=None,
+                  rfi_filter_th=None,
                   uvrange=uvrange,
                   apply_weights=o['apply_weights'][0],
                   use_weightspectrum=o['use_weightspectrum'],
