@@ -710,7 +710,7 @@ def ddf_image(
             runcommand += ' --SSDClean-SSDCostFunc ["Chi2"]'
             runcommand += ' --GAClean-NMaxGen 30'
             runcommand += ' --GAClean-NSourceKin 30'
-            runcommand += ' --MultiSliceDeconv-HyperSmooth 3.5'
+            runcommand += ' --MultiSliceDeconv-HyperSmooth 3.0'
             # GA only on islands within this size range (pixels across); the others keep their initial model
             if options['ga_island_size'] not in (None, "", "None") and 'SSD3-GAIslSize' in keywords:
                 runcommand += f' --SSD3-GAIslSize={str(options["ga_island_size"]).replace(" ", "")}'
