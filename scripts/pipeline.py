@@ -768,7 +768,7 @@ def ddf_image(
 
     # Mask
     if cleanmask is not None: runcommand += f' --Mask-External={cleanmask}'
-    runcommand += ' --Mask-ThFilterRFI 7'
+    runcommand += ' --Mask-ThFilterRFI 10'
 
     # Parallel
     runcommand += f" --Parallel-NCPU={options['NCPU_DDF']}"
