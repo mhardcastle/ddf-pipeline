@@ -420,6 +420,7 @@ def ddf_image(
     cleanmask=None,
     automask=True,
     automask_threshold=None,
+    rfi_filter_th=10,
 
     # Cache
     reuse_psf=False,
@@ -768,7 +769,7 @@ def ddf_image(
 
     # Mask
     if cleanmask is not None: runcommand += f' --Mask-External={cleanmask}'
-    runcommand += ' --Mask-ThFilterRFI 10'
+    if rfi_filter_th: runcommand += f' --Mask-ThFilterRFI {rfi_filter_th}'
 
     # Parallel
     runcommand += f" --Parallel-NCPU={options['NCPU_DDF']}"
@@ -2155,6 +2156,7 @@ def main(o):
                   majorcycles=0,
                   peakfactor=0.05,
                   cleanmask=None,
+                  rfi_filter_th=None,
                   uvrange=uvrange,
                   apply_weights=o['apply_weights'][0],
                   use_weightspectrum=o['use_weightspectrum'],
