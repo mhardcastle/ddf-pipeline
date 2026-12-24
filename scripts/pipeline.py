@@ -630,7 +630,7 @@ def ddf_image(
 
     # CF: one w-plane per ~500 m
     runcommand += f" --CF-wmax {options['wmax']}"
-    runcommand += f" --CF-Nw {options['wmax']//500 or 200}"
+    runcommand += f" --CF-Nw {int(options['wmax']//500) or 200}"
 
     # Beam (version-compat shims live with the Beam flag they guard)
     runcommand +=  " --Beam-CenterNorm=1"
