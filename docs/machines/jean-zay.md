@@ -121,6 +121,16 @@ Jean Zay `sacct` does not expose the `Exclusive` field and `ConsumedEnergyRaw` i
 meaningful only at job level (the pipeline-step field reads 1–3 J on multi-rank jobs);
 pass `--exclusive` to `perf_report.py` and read `energy_j` from the job row.
 
+### LoTSS big (2026-12-22)
+
+On the real LoTSS big dataset (24 MS, `examples/lotss_mpi-no_low.cfg`), job `219573`
+ran 6 nodes × 1 rank × 40 threads with ddf-pipeline `5ad6460`, DDFacet `9342496d` and
+killMS `58fa22b`: `COMPLETED 0:0`, elapsed `14:43:24`, final images present and smoke
+`PASS` against `tests/data/smoke_reference_lotss.json`. At `DDS3_full_slow` the
+`AsyncPredict` fallback switched to per-antenna prediction (39.7–40.1 GB requested
+against 63–64 GB available) without `SIGBUS`; see [Run reports — LoTSS
+big](../runs.md).
+
 ## Tests
 
 ```bash

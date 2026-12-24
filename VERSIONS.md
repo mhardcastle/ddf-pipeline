@@ -9,9 +9,9 @@ commit when a run has to be reproduced.
 
 | Repository | Reference | Notes |
 | --- | --- | --- |
-| `mhardcastle/ddf-pipeline` | `HackathonRennes_June26_Adastra_CI` (`28400a9`) | pipeline + CI/CD |
-| `cyriltasse/DDFacet` | `HackathonRennes_June26_Adastra` (`9342496d` = `97b61e46` + atomic writes) | imaging |
-| `cyriltasse/killMS` | `HackathonRennes_June26_Adastra` (`eb27de4`) | calibration |
+| `mhardcastle/ddf-pipeline` | `HackathonRennes_June26_Adastra_CI` (`5ad6460`) | pipeline + CI/CD |
+| `cyriltasse/DDFacet` | `HackathonRennes_June26_Adastra_CI` (`58543529`; code identical to `9342496d`) | imaging |
+| `cyriltasse/killMS` | `HackathonRennes_June26_Adastra_CI` (`58fa22b`; adds `/dev/shm` guard and `AsyncPredict` fallback) | calibration |
 
 The cluster runs recorded below used the previous heads (`8413e4d5`, `7fc09327`). Both
 Adastra branches have since been **rewritten** by the main developer: those commits now
@@ -113,6 +113,14 @@ All five `COMPLETED 0:0`, no `Traceback`, final images present; the 12-node pair
 the new heads completes the Jean Zay revalidation (worst deviation from the June26
 reference 2.35 %). The 1-node and 2-rank-per-node layouts were previously untested on
 Jean Zay.
+
+**Jean Zay LoTSS big (2026-12-22)** — ddf-pipeline `5ad6460`, DDFacet `9342496d`
+(`58543529` docs-only CI commit), killMS `58fa22b`, real 24-MS dataset with
+`imsize = 10000`, `cellsize = 3`: 6 nodes × 1 rank × 40 threads (job `219573`)
+`COMPLETED 0:0`, elapsed `14:43:24`, final restored images present, smoke `PASS`
+against `tests/data/smoke_reference_lotss.json`. At `DDS3_full_slow` the `AsyncPredict`
+fallback switched to per-antenna prediction without `SIGBUS`; run directory total
+1 147.04 GiB. See `docs/runs.md` and `docs/machines/jean-zay.md`.
 
 ## Checks
 

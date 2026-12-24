@@ -41,7 +41,7 @@ Configuration `examples/lotss_mpi-no_low.cfg`; key parameters:
 | `masking` | `tgss = $$/TGSSADR1_7sigma_catalog.fits`, `extended_size = 2000`, `thresholds = [15, 5, 5, 5]`, `rmsfacet = True`, `force_disable_extmask = True` |
 | `control` | `restart = True`, `bootstrap = False`, `polcubes = False`, `spectral_restored = False`, `clearcache = False`, `monitor_dir = .` |
 | `machine` | cfg sets `NCPU_DDF = NCPU_killms = 40`; overridden per run below |
-| code versions | ddf-pipeline `e2c37cc` (Run 1) / `468df91` (Run 2, same pipeline code), DDFacet `9342496d`, killMS `eb27de4` |
+| code versions | ddf-pipeline `e2c37cc` (Run 1) / `468df91` (Run 2, same pipeline code) / `5ad6460` (Run 3); DDFacet `9342496d` (`58543529` docs-only CI commit in Run 3), killMS `eb27de4` (Runs 1–2) / `58fa22b` (Run 3) |
 
 ## Run 1 — Adastra, 6 nodes, 1 MPI rank/node
 
@@ -171,6 +171,74 @@ is `PASS` (mean 6.3313e-06 vs 6.2951e-06, abs 3.62e-08; std rel 1.93 %; p1/p99 a
 
 Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
 monitoring (hôtes remplacés par `node0`…`node5`).
+
+## Run 3 — Jean Zay, 6 nodes, 1 MPI rank/node
+
+### Input — Configuration SLURM
+
+| Field | Value |
+| --- | --- |
+| machine | Jean Zay (cpu_p1) |
+| partition | cpu_p1 |
+| date | 2026-12-22 |
+| jobid | 219573 |
+| launcher | `slurm/jean-zay-big.slurm` |
+| nodes | 6 |
+| ntasks_per_node | 1 |
+| cpus_per_task | 40 |
+| threads_per_core | 1 |
+| exclusive | true |
+| time_limit | 20:00:00 |
+| node CPUs | 40 physical (`NCPU_DDF = NCPU_killms = 40` in the run cfg) |
+
+### Output — sacct
+
+| Field | Value |
+| --- | --- |
+| state | `COMPLETED` |
+| exit_code | `0:0` |
+| elapsed | `14:43:24` |
+| elapsed_s | 53 004 |
+| maxrss_gib | 675.66 GiB (step value over 6 ranks; ~112.6 GiB per rank/node) |
+| averss_gib | 672.86 GiB (~112.1 GiB per rank/node) |
+| total_cpu_s | 6 781 181 s |
+| cpu_capacity_threads | 240 (6 × 1 × 40) |
+| cpu_cores_avg | 127.94 (21.32 per node) |
+| cpu_efficiency_pct | 53.31 % |
+| energy_j | 70 600 607 J (70.60 MJ, 19.61 kWh; 1.33 kW average over 53 004 s) |
+
+The two final restored images are `image_full_ampphase_di_m.NS.app.restored.fits` and
+`image_full_ampphase_di_m.NS.int.restored.fits` (392 MiB each); no `Traceback` appears in
+`logs/`, and the smoke check against `tests/data/smoke_reference_lotss.json` is `PASS`
+(mean 6.3395e-06 vs 6.2951e-06; std rel 3.59 %; p1/p99 abs 1.35e-08/1.11e-07; max rel
+1.22 %). The `AsyncPredict` fallback of killMS `58fa22b` triggered at `DDS3_full_slow`
+(39.7–40.1 GB requested against 63–64 GB available) and switched to per-antenna
+prediction without `SIGBUS`.
+
+### Output — Taille du répertoire de données
+
+`du -sb` total: **1 147.04 GiB** (`1 231 629 497 415` bytes; `du -sh` rounds to 1.2T).
+
+| Poste | Taille | Détail |
+| --- | ---: | --- |
+| MS après run | 472.13 GiB | 24 répertoires `.ms` (133 GiB à l'extraction ; colonnes/solutions ajoutées par le pipeline) |
+| Cache DDFacet | 352.75 GiB | 54 répertoires `*.ddfcache` |
+| `SOLSDIR` | 173.13 GiB | solutions et produits de calibration |
+| Images FITS intermédiaires | 133.68 GiB | 339 fichiers `*.fits` hors images restaurées finales |
+| Images restaurées finales | 0.76 GiB | 2 fichiers (392 MiB chacun) |
+| Solutions `.npz` | 13.98 GiB | `DDS*_merged.npz` / `*_smoothed.npz` |
+| CSV monitoring | 0.16 GiB | 18 fichiers : 6 `DDF_monitor`, 6 `DDF_io_monitor`, 6 `DDF_register` |
+| Logs | 0.12 GiB | `logs/` |
+| Autres | 0.34 GiB | DicoModel, parset, fichiers de contrôle |
+
+### Output — Profil mémoire et I/O
+
+![Monitoring CPU, mémoire et I/O du run LoTSS 6 nœuds sur Jean Zay](figures/lotss-big-jean-zay-6nodes.png)
+
+Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
+monitoring (hôtes remplacés par `node0`…`node5` ; les CSV bruts restent dans le
+répertoire de run). De haut en bas : CPU par nœud (rang 0, médiane et bande 10–90 %
+des autres), mémoire par nœud et I/O agrégé.
 
 ## Comparaison 6×1 vs 6×2 (LoTSS big)
 
