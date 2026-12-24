@@ -628,9 +628,9 @@ def ddf_image(
     # RIME
     if do_decorr: runcommand +=  ' --RIME-DecorrMode=FT'
 
-    # CF
+    # CF: one w-plane per ~500 m
     runcommand += f" --CF-wmax {options['wmax']}"
-    runcommand +=  " --CF-Nw 100"
+    runcommand += f" --CF-Nw {options['wmax']//500 or 200}"
 
     # Beam (version-compat shims live with the Beam flag they guard)
     runcommand +=  " --Beam-CenterNorm=1"

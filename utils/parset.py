@@ -49,7 +49,7 @@ option_list = (
     ( 'image',      'imsize',                 int,   20000,  'Image size in pixels' ),
     ( 'image',      'cellsize',               float, 1.5,    'Pixel size in arcsec' ),
     ( 'image',      'robust',                 float, -0.15,  'Imaging robustness' ),
-    ( 'image',      'wmax',                   float, 50000., 'maximum w to be used for imaging' ),
+    ( 'image',      'wmax',                   float, 0.,     'maximum w (in m) to be used for imaging and killMS (0: use all)' ),
     ( 'image',      'final_robust',           float, -0.5,   'Final imaging robustness' ),
     ( 'image',      'psf_arcsec',             float, 12.0,   'Force restore with this PSF size in arcsec if set, otherwise use default' ),
     ( 'image',      'final_psf_arcsec',       float, 6.0,    'Final image restored with this PSF size in arcsec' ),
