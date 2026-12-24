@@ -41,8 +41,8 @@ def merge_mask(in1,in2,outfile):
     hdu1[0].data = (map1 | map2).astype(np.float32)
     hdu1.writeto(outfile,overwrite=True)
 
-def make_extended_mask(infile,fullresfile,rmsthresh=3.0,sizethresh=2500,maxsize=25000,rootname=None,verbose=False,rmsfacet=False,ds9region='image_dirin_SSD_m_c.tessel.reg'):
-    ''' infile is the input low-res image, fullresfile is the full-resolution template image, sizethresh the minimum island size in pixels '''
+def make_extended_mask(infile,fullresfile,rmsthresh=3.0,sizethresh=2500,maxsize=None,rootname=None,verbose=False,rmsfacet=False,ds9region='image_dirin_SSD_m_c.tessel.reg'):
+    ''' infile is the input low-res image, fullresfile is the full-resolution template image, sizethresh the minimum island size in pixels, maxsize the maximum (None: no limit) '''
 
     try:
         from mpi4py import MPI
@@ -73,7 +73,10 @@ def make_extended_mask(infile,fullresfile,rmsthresh=3.0,sizethresh=2500,maxsize=
     label=np.unique(labels)
     counts=np.bincount(labels.flatten())
 
-    big=(counts>sizethresh) & (counts<maxsize)
+    big=counts>sizethresh
+    big[0]=False # background
+    if maxsize is not None:
+        big&=counts<maxsize
     big_regions=label[big]
 
     print('Found',len(big_regions),'large islands')
