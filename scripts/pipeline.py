@@ -606,8 +606,8 @@ def ddf_image(
 
     # Weight
     runcommand += f" --Weight-Robust {robust}"
-    if options['weight_beam_power'] and 'Weight-BeamPower' in keywords:
-        runcommand += ' --Weight-BeamPower=1'
+    if options['weight_beam_power'] and 'Weight-JonesPowerReweight' in keywords:
+        runcommand += ' --Weight-JonesPowerReweight=1'
     weight_col = "IMAGING_WEIGHT" if apply_weights else ("WEIGHT_SPECTRUM" if use_weightspectrum else "None")
     runcommand += f' --Weight-ColName="{weight_col}"'
 
@@ -703,6 +703,7 @@ def ddf_image(
         if cleanmode == 'SSD3':
             runcommand += ' --SSDClean-ConvFFTSwitch 500'
             if options['use_splitisland']: runcommand += f' --SSD3-MaxIslandSize={options["splitisland_size"]}'
+            runcommand += ' --SSD3-NPixEnlargeIslands auto' # overlap between split islands
             runcommand += f" --SSD3-InitType {options['ssd3_init_type'].replace(' ', '')}"
             runcommand += ' --SSD3-NLookBackModels 0'
             runcommand += ' --SSD3-NLastCyclesDeconvAll 1'
@@ -715,7 +716,7 @@ def ddf_image(
             runcommand += ' --GAClean-NSourceKin 30'
             runcommand += ' --MultiSliceDeconv-HyperSmooth 3.0'
             # GA only on islands within this size range (pixels across); the others keep their initial model
-            if options['ga_island_size'] not in (None, "", "None") and 'SSD3-GAIslSize' in keywords:
+            if options['ga_island_size'] not in (None, "", "None"):
                 runcommand += f' --SSD3-GAIslSize={str(options["ga_island_size"]).replace(" ", "")}'
             # noise map for the WSCMS2 init (feeds its asinh normalization)
             # islands are bounded by SSD3's automask threshold, so LocalRMSSig is left out
@@ -1113,7 +1114,7 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
 
             # check for option to stop pdb call and use it if present
 
-            if 'DebugPdb' in keywords:
+            if 'Actions-DebugPdb' in keywords:
                 runcommand+=' --DebugPdb=0'
 
             if "Actions-NChains" in keywords:
@@ -1158,7 +1159,7 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
                 else:
                     runcommand += ' --LOFARBeamMode=A'
                 runcommand += ' --DDFCacheDir='+cache_dir
-                if 'BeamAt' in keywords:
+                if 'Beam-BeamAt' in keywords:
                     runcommand += f' --BeamAt={options["beam_at"]}'
 
                 if clusterfile is not None:
