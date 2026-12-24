@@ -1179,20 +1179,22 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
 
                 _,_,ModelColName,_=DISettings
 
+                # solution intervals of this MS only: do not overwrite dt and NChanSols, the next MSs would reuse them
+                dt_ms, NChanSols_ms = dt, NChanSols
                 if not options['dryrun'] or os.path.isfile(f):
                     print(socket.gethostname(),f,colname,ModelColName)
                     _,dt_give,_,n_df_give=give_dt_dnu(f,
                                             DataCol=colname,
                                             ModelCol=ModelColName,
                                             T=10.)
-                    if dt is None:
-                        dt=dt_give
-                    if NChanSols is None:
-                        NChanSols=n_df_give
+                    if dt_ms is None:
+                        dt_ms=dt_give
+                    if NChanSols_ms is None:
+                        NChanSols_ms=n_df_give
                 else:
-                    if dt is None: dt=1.0
-                    if NChanSols is None: NChanSols=1
-                runcommand += f" --dt {dt+1e-4} --NChanSols {NChanSols}"
+                    if dt_ms is None: dt_ms=1.0
+                    if NChanSols_ms is None: NChanSols_ms=1
+                runcommand += f" --dt {dt_ms+1e-4} --NChanSols {NChanSols_ms}"
 
             try:
                 Register.register("[killMS ms%i] %s"%(iFile,outsols),"Calibration")
