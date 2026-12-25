@@ -205,7 +205,8 @@ def run_bootstrap(o):
         if boot_cleanmode in ('WSCMS', 'WSCMS2', 'HMP'):
             external_mask=None
         else:
-            external_mask='bootstrap_external_mask.fits'
+            # one mask per pointing
+            external_mask='bootstrap_external_mask_'+obsid+'.fits'
             make_external_mask(external_mask,'image_bootstrap_'+obsid+'_init.dirty.fits',use_tgss=True,clobber=False,cellsize='bootstrap_cell' if o['bootstrap_psf_arcsec'] is not None else 'low_cell',options=o)
 
         # Deep clean with the external mask (if any) and automasking
