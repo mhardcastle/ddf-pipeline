@@ -1744,7 +1744,7 @@ def subtractOuterSquare(o, mpiManager=None):
 
     external_mask='wide_external_mask.fits'
     make_external_mask(external_mask,'image_full_wide.dirty.fits',use_tgss=True,clobber=False)
-    wide_mask_name = make_mask('image_full_wide.app.restored.fits',o['wide_threshold'],external_mask=external_mask,catcher=catcher)
+    wide_mask_name = make_mask('image_full_wide.app.restored.fits',o['wide_threshold'],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][0] else None
     scatter_if_set(mpiManager, wide_mask_name)
     
     ddf_image('image_full_wide_im', o['mslist'],
@@ -1758,7 +1758,7 @@ def subtractOuterSquare(o, mpiManager=None):
             majorcycles=1,
             previous_image='image_full_wide.app.restored.fits',
             peakfactor=0.001,
-            cleanmask='image_full_wide.app.restored.fits.mask.fits',
+            cleanmask=wide_mask_name,
             use_dicomodel=True,
             dicomodel_base='image_full_wide',
             reuse_psf=True,
@@ -1799,7 +1799,7 @@ def subtractOuterSquare(o, mpiManager=None):
                   #automask_threshold=o['thresholds'][1],
                   #ddsols='wide_killms_p1',
                   #applysols='AP'
-                  cleanmask='image_full_wide.app.restored.fits.mask.fits',
+                  cleanmask=wide_mask_name,
                   use_dicomodel=True,
                   dicomodel_base='image_full_wide_im',
                   #normalization=o['normalize'][0],
@@ -1841,7 +1841,7 @@ def subtractOuterSquare(o, mpiManager=None):
               majorcycles=1,
               previous_image='image_full_wide_im.app.restored.fits',
               peakfactor=0.001,
-              cleanmask='image_full_wide.app.restored.fits.mask.fits',
+              cleanmask=wide_mask_name,
               use_dicomodel=False,
               reuse_psf=True,
               normalization=o['normalize'][2],
