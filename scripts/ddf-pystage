@@ -1,0 +1,306 @@
+#!/usr/bin/env bash
+# ===========================================================================
+# ddf-pystage - run ddf-pipeline from a node-local copy of its Python stack
+#
+# On clusters where the code and venv live on a parallel/network filesystem
+# (Lustre, GPFS, NFS, BeeGFS...), every Python start does thousands of
+# metadata operations there, which can take minutes. ddf-pystage packs the
+# venv + base interpreter + DDFacet/killMS/ddf-pipeline sources into ONE tar,
+# and each node extracts it to local storage (tmpfs or local disk) before
+# running. Data files are not affected: only the Python code and libraries.
+#
+#   ddf-pystage build [TAR]     pack the Python stack (login node)
+#   ddf-pystage check           is the tar up to date? (exit 0 yes / 1 no; says what changed)
+#   ddf-pystage ensure [TAR]    rebuild only if missing or out of date
+#   ddf-pystage run CMD [ARGS]  stage if useful, then exec CMD in the staged stack
+#                               (use as the srun/mpirun target; safe with N ranks/node)
+#   ddf-pystage status          show what 'run' would do on this node, and why
+#   ddf-pystage clean           remove this job's staged copy on this node
+#
+# sbatch_log calls 'check'/'build' automatically before submitting a job
+# whose sbatch file uses ddf-pystage.
+#
+# Environment:
+#   DDF_PYSTAGE            auto (default): stage only if sources are on a non-local fs
+#                          1: always stage (fail if impossible)   0: never stage
+#   DDF_PYSTAGE_TAR        tar path (default: <source root>/ddf-pystage.tar)
+#   DDF_PYSTAGE_LOCALDIR   where to stage (default: first local fs among
+#                          $SLURM_TMPDIR $TMPDIR /tmp /dev/shm with enough space)
+#   DDF_PYSTAGE_QUICKCHECK=1  compare git HEADs only (ignore uncommitted edits)
+#
+# If the tar is missing or out of date, 'run' warns and falls back to the
+# original (non-staged) code: slower, but never the wrong code.
+# ===========================================================================
+set -o pipefail
+
+NAME=ddf-pystage
+SELF=$(realpath "${BASH_SOURCE[0]}")
+DDFP_DIR=$(dirname "$(dirname "$SELF")")          # .../ddf-pipeline
+SRC_ROOT=$(dirname "$DDFP_DIR")                   # dir holding ddf-pipeline, DDFacet, killMS...
+INIT=$DDFP_DIR/init_dev_venv.sh
+TAR=${DDF_PYSTAGE_TAR:-$SRC_ROOT/$NAME.tar}
+META=$TAR.meta
+MODE=${DDF_PYSTAGE:-auto}
+COMPONENTS="ddf-pipeline DDFacet killMS lotss-query DynSpecMS FindCluster"
+LOCAL_FS="tmpfs ramfs ext2/ext3 xfs btrfs zfs overlayfs f2fs"
+HOST=$(hostname -s)
+USER=${USER:-$(id -un)}
+
+log()  { echo "[$NAME $HOST] $*" >&2; }
+die()  { log "ERROR: $*"; exit 1; }
+fstype() { stat -f -c %T "$1" 2>/dev/null || echo unknown; }
+is_local_fs() { local t; t=$(fstype "$1"); [[ " $LOCAL_FS " == *" $t "* ]]; }
+meta_get() { sed -n "s/^$1=//p" "$META" 2>/dev/null | tr -d '"'; }
+
+components() { for d in $COMPONENTS; do [ -d "$SRC_ROOT/$d" ] && echo "$d"; done; }
+
+# Per-part fingerprints, one "name hash" line each: every code component
+# (git HEAD + uncommitted diff of tracked files) and the venv (mtime of
+# site-packages, which changes on any install/removal).
+fingerprints() {
+    local d
+    for d in $(components); do
+        {
+            if [ -e "$SRC_ROOT/$d/.git" ]; then
+                git -C "$SRC_ROOT/$d" rev-parse HEAD 2>/dev/null
+                [ "${DDF_PYSTAGE_QUICKCHECK:-0}" = 1 ] || git -C "$SRC_ROOT/$d" diff HEAD 2>/dev/null
+            else
+                echo nogit
+            fi
+        } | sha1sum | cut -c1-12 | sed "s/^/$d /"
+    done
+    stat -c '%n %Y' "$DDFP_DIR"/.venv/lib/python*/site-packages "$DDFP_DIR/.venv/pyvenv.cfg" 2>/dev/null \
+        | sha1sum | cut -c1-12 | sed 's/^/venv /'
+}
+stamp_of() { sha1sum | cut -c1-16; }      # fingerprints -> single stamp
+
+# Print the parts that differ between the tar and the current tree
+changed_parts() {
+    local now; now=$(fingerprints)
+    local name h old
+    while read -r name h; do
+        old=$(meta_get "FP_${name//-/_}")
+        [ "$h" = "$old" ] || echo "$name"
+    done <<< "$now"
+}
+
+# Remove the original tree (and its venv) from PATH-like variables, so the
+# staged copy does not keep falling through to the network filesystem.
+strip_src_paths() {
+    local var val out p
+    for var in PATH PYTHONPATH LD_LIBRARY_PATH; do
+        val=${!var}; out=
+        IFS=: read -ra parts <<< "$val"
+        for p in "${parts[@]}"; do
+            [ -z "$p" ] && continue
+            case "$p" in "$SRC_ROOT"/*|"$SRC_ROOT") continue ;; esac
+            out=${out:+$out:}$p
+        done
+        export "$var=$out"
+    done
+    unset VIRTUAL_ENV
+}
+
+# Source an init_dev_venv.sh while keeping the caller's settings it would clobber
+source_init() {
+    local keep_cat=${DDF_PIPELINE_CATALOGS-__unset__}
+    set +u
+    # shellcheck disable=SC1090
+    source "$1" >/dev/null
+    [ "$keep_cat" != __unset__ ] && export DDF_PIPELINE_CATALOGS=$keep_cat
+}
+
+# Explain a fallback, except the normal "nothing to do on a local disk" case
+report_nostage() {
+    [ "$MODE" = 1 ] && return 0          # cmd_run dies with the reason instead
+    [ "$MODE" = auto ] && [[ "$1" == *"already on local fs"* ]] && return 0
+    log "${1#nostage:} -> running Python from $SRC_ROOT (slower imports)"
+}
+
+pick_localdir() {
+    local need=$1 c avail
+    for c in ${DDF_PYSTAGE_LOCALDIR:-} ${SLURM_TMPDIR:-} ${TMPDIR:-} /tmp /dev/shm; do
+        [ -d "$c" ] && [ -w "$c" ] || continue
+        is_local_fs "$c" || continue
+        avail=$(df -Pk "$c" | awk 'NR==2{print $4}')
+        [ "${avail:-0}" -ge "$need" ] && { echo "$c"; return 0; }
+    done
+    return 1
+}
+
+# ---------------------------------------------------------------------------
+cmd_build() {
+    local out=${1:-$TAR} t0; t0=$(date +%s)
+    local venv=$DDFP_DIR/.venv
+    [ -f "$INIT" ] || die "missing $INIT"
+    [ -x "$venv/bin/python" ] || die "no venv at $venv"
+    source_init "$INIT"
+    [ "$(realpath "$(command -v python)")" = "$(realpath "$venv/bin/python")" ] \
+        || die "'python' is $(command -v python), not the venv's after sourcing $INIT"
+    local base; base=$(python -c 'import sys; print(sys.base_prefix)')
+    local pyexe; pyexe=$(basename "$(readlink -f "$venv/bin/python")")
+    local comps; comps=$(components | tr '\n' ' ')
+    local ship_base=1
+    case "$base" in /usr|/usr/*|/opt/*) ship_base=0 ;; esac
+
+    log "source root : $SRC_ROOT ($(fstype "$SRC_ROOT"))"
+    log "components  : $comps"
+    log "base python : $base (exe $pyexe, shipped=$ship_base)"
+    for d in $comps; do
+        [ -e "$SRC_ROOT/$d/.git" ] && [ -n "$(git -C "$SRC_ROOT/$d" status --porcelain -uno 2>/dev/null)" ] \
+            && log "note: $d has uncommitted changes (packed as they are now)"
+    done
+
+    log "precompiling..."
+    for d in $comps; do python -m compileall -q -j 16 "$SRC_ROOT/$d" >/dev/null 2>&1; done
+    [ $ship_base = 1 ] && python -m compileall -q -j 16 "$base/lib" >/dev/null 2>&1
+
+    local fps; fps=$(fingerprints)
+    local st; st=$(stamp_of <<< "$fps")
+    local tmpd; tmpd=$(mktemp -d)
+    {
+        echo "STAMP=$st"
+        echo "OLD_SRC=$SRC_ROOT"
+        echo "OLD_BASE=$base"
+        echo "PYEXE=$pyexe"
+        echo "SHIP_BASE=$ship_base"
+        echo "BUILT=\"$(date '+%F %T') on $HOST\""
+        while read -r name h; do echo "FP_${name//-/_}=$h"; done <<< "$fps"
+    } > "$tmpd/.${NAME}_meta"
+    local targs=(-C "$SRC_ROOT" $comps -C "$tmpd" ".${NAME}_meta") xform=()
+    if [ $ship_base = 1 ]; then
+        targs+=(-C "$(dirname "$base")" "$(basename "$base")")
+        xform=(--transform "s,^$(basename "$base"),python-base,")
+    fi
+    log "writing $out ..."
+    tar cf "$out.tmp.$$" --exclude=.git --exclude='*.ddfcache' "${xform[@]}" "${targs[@]}" \
+        || { rm -f "$out.tmp.$$"; rm -rf "$tmpd"; die "tar failed"; }
+    mv -f "$out.tmp.$$" "$out"               # atomic: running jobs keep reading the old one
+    cp "$tmpd/.${NAME}_meta" "$out.meta.tmp.$$" && mv -f "$out.meta.tmp.$$" "$out.meta"
+    rm -rf "$tmpd"
+    log "done: $(du -h "$out" | cut -f1) in $(( $(date +%s)-t0 ))s"
+}
+
+# Decide whether to stage. Prints "stage" or "nostage:<reason>".
+decide() {
+    case "$MODE" in
+        0|no|false) echo "nostage:DDF_PYSTAGE=$MODE"; return ;;
+        auto) is_local_fs "$SRC_ROOT" && { echo "nostage:sources already on local fs ($(fstype "$SRC_ROOT"))"; return; } ;;
+    esac
+    [ -f "$TAR" ] && [ -f "$META" ] || { echo "nostage:no tar ($TAR) - run '$NAME build'"; return; }
+    local ch; ch=$(changed_parts | tr '\n' ' ')
+    [ -z "$ch" ] || { echo "nostage:tar is OUT OF DATE (changed since build: ${ch% }) - run '$NAME build'"; return; }
+    echo stage
+}
+
+stage_dir_name() { echo "${NAME}_${USER}_${SLURM_JOB_ID:-local}_$(meta_get STAMP)"; }
+
+# Extract + relocate. Called with the node lock held.
+do_stage() {
+    local dest=$1 t0; t0=$(date +%s)
+    rm -rf "$dest"; mkdir -p "$dest"
+    tar xf "$TAR" -C "$dest" || return 1
+    # shellcheck disable=SC1090
+    . "$dest/.${NAME}_meta"
+    local venv=$dest/ddf-pipeline/.venv new_base=$OLD_BASE
+    if [ "$SHIP_BASE" = 1 ]; then
+        new_base=$dest/python-base
+        ln -sfn "$new_base/bin/$PYEXE" "$venv/bin/python"
+        sed -i "s#^home *=.*#home = $new_base/bin#" "$venv/pyvenv.cfg"
+    fi
+    { grep -rlI -e "$OLD_SRC" -e "$OLD_BASE" "$venv/bin" "$venv/pyvenv.cfg" 2>/dev/null
+      grep -lI  -e "$OLD_SRC" -e "$OLD_BASE" "$venv"/lib/python*/site-packages/*.pth 2>/dev/null
+    } | sort -u | xargs -r sed -i -e "s#$OLD_SRC#$dest#g" -e "s#$OLD_BASE#$new_base#g"
+    local prefix; prefix=$("$venv/bin/python" -c 'import sys; print(sys.prefix)') || return 1
+    [ "$(realpath "$prefix")" = "$(realpath "$venv")" ] || { log "bad sys.prefix $prefix"; return 1; }
+    log "Python stack staged: $(du -sh "$dest" | cut -f1) in $dest ($(fstype "$dest")) in $(( $(date +%s)-t0 ))s, built $BUILT"
+}
+
+cmd_run() {
+    [ $# -ge 1 ] || die "usage: $NAME run CMD [ARGS...]"
+    local tarkb localdir dest lock decision
+    tarkb=$( [ -f "$TAR" ] && du -k "$TAR" | cut -f1 || echo 0 )
+    localdir=$(pick_localdir $(( tarkb * 3 / 2 + 1 )))
+
+    if [ -n "$localdir" ] && [ -f "$META" ]; then
+        dest=$localdir/$(stage_dir_name)
+        lock=$localdir/.${NAME}_${USER}.lock
+        # One process per node decides and extracts; the others wait and reuse.
+        exec 9>"$lock"
+        flock 9
+        if [ -f "$dest/.ready" ]; then
+            decision=stage
+        elif [ -f "$dest/.nostage_$MODE" ]; then
+            decision=$(cat "$dest/.nostage_$MODE")
+        else
+            decision=$(decide)
+            if [ "$decision" = stage ]; then
+                if do_stage "$dest"; then touch "$dest/.ready"
+                else decision="nostage:staging failed"; rm -rf "$dest"; fi
+            fi
+            if [ "$decision" != stage ]; then
+                mkdir -p "$dest"; echo "$decision" > "$dest/.nostage_$MODE"
+                report_nostage "$decision"
+            fi
+        fi
+        flock -u 9; exec 9>&-
+    else
+        decision=$(decide)
+        [ "$decision" = stage ] && decision="nostage:no local dir with enough space"
+        report_nostage "$decision"
+    fi
+
+    if [ "$decision" = stage ]; then
+        strip_src_paths
+        source_init "$dest/ddf-pipeline/init_dev_venv.sh"
+        export PYTHONDONTWRITEBYTECODE=1 DDF_PYSTAGE_STAGED=$dest
+    else
+        [ "$MODE" = 1 ] && die "DDF_PYSTAGE=1 but cannot stage: ${decision#nostage:}"
+        source_init "$INIT"
+    fi
+    exec "$@"
+}
+
+cmd_status() {
+    local tarkb; tarkb=$( [ -f "$TAR" ] && du -k "$TAR" | cut -f1 || echo 0 )
+    echo "source root : $SRC_ROOT ($(fstype "$SRC_ROOT"))"
+    echo "tar         : $TAR $( [ -f "$TAR" ] && du -h "$TAR" | cut -f1 || echo '(missing)')"
+    [ -f "$META" ] && echo "built       : $(meta_get BUILT)"
+    echo "local dir   : $(pick_localdir $(( tarkb * 3 / 2 + 1 )) || echo none)"
+    echo "mode        : DDF_PYSTAGE=$MODE"
+    echo "decision    : $(decide)"
+}
+
+# Exit 0 if the tar matches the current code + venv, 1 otherwise.
+# Prints one human-readable line on stdout.
+cmd_check() {
+    if [ ! -f "$TAR" ] || [ ! -f "$META" ]; then
+        echo "no tar yet ($TAR)"; return 1
+    fi
+    local ch; ch=$(changed_parts | tr '\n' ' ')
+    if [ -n "$ch" ]; then
+        echo "out of date, changed since $(meta_get BUILT): ${ch% }"; return 1
+    fi
+    echo "up to date (built $(meta_get BUILT))"
+}
+
+# Rebuild only if needed
+cmd_ensure() { cmd_check || cmd_build "$@"; }
+
+cmd_clean() {
+    local c
+    for c in ${DDF_PYSTAGE_LOCALDIR:-} ${SLURM_TMPDIR:-} ${TMPDIR:-} /tmp /dev/shm; do
+        rm -rf "$c"/"${NAME}"_"${USER}"_"${SLURM_JOB_ID:-local}"_* 2>/dev/null
+    done
+    return 0
+}
+
+case "${1:-}" in
+    build)  shift; cmd_build "$@" ;;
+    check)  cmd_check ;;
+    ensure) shift; cmd_ensure "$@" ;;
+    run)    shift; cmd_run "$@" ;;
+    status) cmd_status ;;
+    clean)  cmd_clean ;;
+    *) sed -n '2,34p' "$SELF" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

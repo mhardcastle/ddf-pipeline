@@ -26,7 +26,7 @@ def make_blank_mask(indata,sizecut=20,verbose=True):
 def blanker(infile,verbose=False):
 
     hdu=fits.open(infile)
-    swapdata = hdu[0].data.byteswap().newbyteorder()
+    swapdata = hdu[0].data.byteswap().view(hdu[0].data.dtype.newbyteorder())
     mask=make_blank_mask(swapdata)
     hdu[0].data[mask]=np.nan
 
