@@ -50,6 +50,13 @@ def options(optlist,option_list):
             sys.exit(1)
 
     config.read(filenames)
+
+    # log that some unknown params were used. probably mistyped or version mismatch
+    known=[(o[0],o[1].lower()) for o in option_list]
+    for section in config.sections():
+        for name in config[section]:
+            if (section,name) not in known: print(f'WARNING: unknown option {section}-{name} in the config file is ignored')
+
     for c in cmdlineset:
         for o in option_list:
             (section, name, otype, default)=o[:4]
@@ -131,4 +138,3 @@ if __name__=='__main__':
     from parset import option_list
     config=sys.argv[1:]
     print(options(config,option_list))
-
