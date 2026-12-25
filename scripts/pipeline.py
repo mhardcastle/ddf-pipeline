@@ -715,13 +715,19 @@ def ddf_image(
             runcommand += ' --GAClean-NMaxGen 30'
             runcommand += ' --GAClean-NSourceKin 30'
             runcommand += ' --MultiSliceDeconv-HyperSmooth 3.0'
+
             # GA only on islands within this size range (pixels across); the others keep their initial model
             if options['ga_island_size'] not in (None, "", "None"):
                 runcommand += f' --SSD3-GAIslSize={str(options["ga_island_size"]).replace(" ", "")}'
-            # noise map for the WSCMS2 init (feeds its asinh normalization)
-            # islands are bounded by SSD3's automask threshold, so LocalRMSSig is left out
-            runcommand += f' --WSCMS-LocalRMS=1 --WSCMS-LocalRMSStrength={float(wscms_local_rms_strength)}'
-             
+
+            # local noise map, used by the WSCMS2 and NNLS inits for asinh scaling
+            if 'WSCMS2' in options['ssd3_init_type'] or 'NNLS' in options['ssd3_init_type']:
+                runcommand += f' --WSCMS-LocalRMS=1 --WSCMS-LocalRMSStrength={float(wscms_local_rms_strength)}'
+
+            # pass other values onto the wscms2-init
+            if 'WSCMS2' in options['ssd3_init_type']:
+                runcommand += f' --WSCMS-MultiScaleBias={wscms_MultiScaleBias}'
+
     ########################
     #### WSCMS / WSCMS2 ####
     ########################
