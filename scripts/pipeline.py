@@ -752,8 +752,8 @@ def ddf_image(
 
         # frequency-axis behaviour
         runcommand += ' --WSCMS-NumFreqBasisFuncs=2'
-        if cleanmode == 'WSCMS2' and wscms_signed_log_basis:
-            runcommand += ' --WSCMS-SignedLogBasis=1'
+        if cleanmode == 'WSCMS2':
+            runcommand += f' --WSCMS-SignedLogBasis={int(wscms_signed_log_basis)}'
 
         # handle refreeze
         if wscms_allow_refreeze:
