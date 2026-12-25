@@ -1612,7 +1612,7 @@ def subtractOuterSquare(o, mpiManager=None):
                   #applysols='AP',#normalization=o['normalize'][0],
                   peakfactor=0.001,
                   apply_weights=False,use_weightspectrum=o['use_weightspectrum'],
-                  #uvrange=wide_uvrange,beamsize=o['wide_psf_arcsec'],
+                  uvrange=wide_uvrange,
                   beamsize=o['wide_psf_arcsec'],
                   imsize=o['wide_imsize'],cellsize=o['wide_cell'],
                   use_dicomodel=True,catcher=catcher,
