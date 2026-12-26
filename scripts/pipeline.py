@@ -433,6 +433,9 @@ def ddf_image(
     # HMP
     OuterSpaceTh=None,
 
+    # SSD3
+    ssd3_NLastCyclesDeconvAll=1, # in the last n cycles, also fit islands below the stopping flux
+
     # WSCMS settings
     # allows the option for per pipeline-step scale adjustments
     wscms_MultiScaleBias=None,
@@ -706,7 +709,7 @@ def ddf_image(
             runcommand += ' --SSD3-NPixEnlargeIslands auto' # overlap between split islands
             runcommand += f" --SSD3-InitType {options['ssd3_init_type'].replace(' ', '')}"
             runcommand += ' --SSD3-NLookBackModels 0'
-            runcommand += ' --SSD3-NLastCyclesDeconvAll 1'
+            runcommand += f' --SSD3-NLastCyclesDeconvAll {ssd3_NLastCyclesDeconvAll}'
             runcommand += ' --SSD3-AllowFacetOverlap 0'
             runcommand += ' --SSD3-RunSimpleClean 0'
             runcommand += ' --SSD3-PropagatePrevGen 1'
@@ -1727,6 +1730,7 @@ def subtractOuterSquare(o, mpiManager=None):
             phasecenter=o['phasecenter'],
             majorcycles=2,
             peakfactor=0.001,
+            ssd3_NLastCyclesDeconvAll=0,
             cleanmask=extmask,
             use_dicomodel=False,
             normalization=o['normalize'][2],
@@ -1758,6 +1762,7 @@ def subtractOuterSquare(o, mpiManager=None):
             majorcycles=1,
             previous_image='image_full_wide.app.restored.fits',
             peakfactor=0.001,
+            ssd3_NLastCyclesDeconvAll=0,
             cleanmask=wide_mask_name,
             use_dicomodel=True,
             dicomodel_base='image_full_wide',
@@ -1841,6 +1846,7 @@ def subtractOuterSquare(o, mpiManager=None):
               majorcycles=1,
               previous_image='image_full_wide_im.app.restored.fits',
               peakfactor=0.001,
+              ssd3_NLastCyclesDeconvAll=0,
               cleanmask=wide_mask_name,
               use_dicomodel=False,
               reuse_psf=True,
