@@ -131,6 +131,11 @@ killMS `58fa22b`: `COMPLETED 0:0`, elapsed `14:43:24`, final images present and 
 against 63–64 GB available) without `SIGBUS`; see [Run reports — LoTSS
 big](../runs.md).
 
+A second run with the same code and configuration on 12 nodes × 1 rank × 40 threads
+(job `314673`, 2026-12-24) completed in `08:59:17` (`COMPLETED 0:0`), with final
+images present and smoke `PASS` against `tests/data/smoke_reference_lotss.json`; see
+[Run reports — LoTSS big](../runs.md).
+
 ## Tests
 
 ```bash
