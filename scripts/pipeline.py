@@ -434,7 +434,7 @@ def ddf_image(
     OuterSpaceTh=None,
 
     # SSD3
-    ssd3_NLastCyclesDeconvAll=1, # in the last n cycles, also fit islands below the stopping flux
+    ssd3_NLastCyclesDeconvAll=None,
 
     # WSCMS settings
     # allows the option for per pipeline-step scale adjustments
@@ -709,6 +709,12 @@ def ddf_image(
             runcommand += ' --SSD3-NPixEnlargeIslands auto' # overlap between split islands
             runcommand += f" --SSD3-InitType {options['ssd3_init_type'].replace(' ', '')}"
             runcommand += ' --SSD3-NLookBackModels 0'
+
+            # This setting deconvs all islands, also those below the stopping flux.
+            # Fine for longer runs, but don't enable if the run only has 1 major cycle.
+            if ssd3_NLastCyclesDeconvAll is None: 
+                ssd3_NLastCyclesDeconvAll = int(majorcycles > 1)
+
             runcommand += f' --SSD3-NLastCyclesDeconvAll {ssd3_NLastCyclesDeconvAll}'
             runcommand += ' --SSD3-AllowFacetOverlap 0'
             runcommand += ' --SSD3-RunSimpleClean 0'
