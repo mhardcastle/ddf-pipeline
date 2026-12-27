@@ -110,13 +110,13 @@ def do_polcubes(colname,
         for ms,f,chan in zip(m.mss,m.freqs,m.channels):
             if f==freq:
                 fmslist.append(ms)
+                n_chan=len(chan)
         mslistname='stokes-mslist-%i.txt' % i
         mslists.append(mslistname)
         with open(mslistname,'w') as file:
             for ms in fmslist:
                 file.write(ms+'\n')
 
-        n_chan = len(chan)
                 
         ThisImageName = '%s_IQU_Cube%s'%(imageoutname,i)
 
