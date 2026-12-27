@@ -392,7 +392,7 @@ def run_bootstrap(o):
                      f'--anchor-name {band} --output-dir "{outdir}" '
                      f'--save-correction-factors --save-csv --output-name {band} '
                      f'--seed 0 --minimum-position-error 1.5 '
-                     f'--minimum-frequency-spacing {2e6:.1f} '
+                     f'--minimum-frequency-spacing {1e6:.1f} '
                      f'--unit-fallback --spatial-filter')
 
                 if o['rfs_catalog_dir'] is not None:
@@ -529,7 +529,7 @@ def run_bootstrap(o):
                 else:
                     # in this version we need to scale both the original data and the data in colname
                     t = pt.table(ms+'::SPECTRAL_WINDOW', readonly=True, ack=False)
-                    frq=t[0]['REF_FREQUENCY']
+                    frq=np.mean(t.getcol('CHAN_FREQ')[0])
                     factor=spl(frq)
                     print(f'{frq/1e6:.1f} MHz: factor {factor:.3f}, for the raw data {rawspl(frq):.3f}')
                     t=pt.table(ms,readonly=False)
