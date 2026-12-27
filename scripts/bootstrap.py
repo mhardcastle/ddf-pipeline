@@ -22,8 +22,12 @@ except ImportError:
 import pyrap.tables as pt
 import numpy as np
 from scipy.interpolate import InterpolatedUnivariateSpline
+from scipy.ndimage import map_coordinates
 import shutil
+import astropy.units as u
+from astropy.coordinates import SkyCoord
 from astropy.io import fits
+from astropy.wcs import WCS
 
 LOCAL_DEV = os.environ.get("DDF_LOCAL_DEV", "0") == "1"
 if not LOCAL_DEV:
@@ -40,6 +44,38 @@ def logfilename(s):
         return o['logging']+'/'+s 
     else:
         return None
+
+def mean_image(filenames,outname,phasecenter=None):
+    # Mean of the images.
+    # In co-deconvolution mode with multiple ms, each bootstrap image is at each ms' own un-rephased phasecenter to lessen beam effect. 
+    # We therefore need to mosaic them onto the phasecenter. For now, we use a simple unweighted average.
+    
+    hdus = fits.open(filenames[0])
+    header = hdus[0].header
+
+    # if phasecenter is given, use it
+    if phasecenter is not None:
+        c = SkyCoord(phasecenter[0], phasecenter[1], unit=(u.hourangle, u.deg))
+        header['CRVAL1'] = c.ra.deg
+        header['CRVAL2'] = c.dec.deg
+
+    wcs = WCS(header).celestial
+    ny, nx = hdus[0].data.shape[-2:]
+    total = np.zeros((ny, nx))
+    count = np.zeros((ny, nx), dtype=int)
+    ra, dec = wcs.pixel_to_world_values(*np.meshgrid(np.arange(nx), np.arange(ny)))
+
+    # loop over all the different files, and align them
+    for filename in filenames:
+        with fits.open(filename) as hdu:
+            x, y = WCS(hdu[0].header).celestial.world_to_pixel_values(ra, dec)
+            image = map_coordinates(hdu[0].data[0, 0], [y, x], order=1, cval=np.nan)
+        inside = np.isfinite(image)
+        total[inside] += image[inside]
+        count[inside] += 1
+
+    hdus[0].data[0, 0] = total / np.maximum(count, 1)
+    hdus.writeto(outname)
 
 def run_bootstrap_mpi(MPI_Manager,o):
     ListJobs=[]
@@ -487,13 +523,7 @@ def run_bootstrap(o):
         warn('Mean bootstrap image exists, not creating it')
     else:
         warn('Creating mean bootstrap image')
-        hdus=[]
-        for obsid in Uobsid:
-            hdus.append(fits.open('image_bootstrap_'+obsid+'.app.restored.fits'))
-        for i in range(1,len(Uobsid)):
-            hdus[0][0].data+=hdus[i][0].data
-        hdus[0][0].data/=len(Uobsid)
-        hdus[0].writeto('image_bootstrap.app.mean.fits')
+        mean_image([f'image_bootstrap_{obsid}.app.restored.fits' for obsid in Uobsid], 'image_bootstrap.app.mean.fits', phasecenter=o['phasecenter'])
                 
 def driver():
     if not LOCAL_DEV:
