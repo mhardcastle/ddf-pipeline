@@ -1944,6 +1944,8 @@ def main(o):
         killms_uvrange[0]=o['solutions_uvmin']
     if o['mslist'] is None:
         die('MS list must be specified')
+    if o['polcubes'] and USE_MPI: # stop here, and not after the whole calibration
+        die('polcubes is not implemented for MPI yet')
 
     # In dryrun mode, create placeholder mslist files so the pipeline doesn't crash
     # They contain a single dummy MS name for command printing.
@@ -3166,8 +3168,6 @@ def main(o):
                                                   catcher=catcher)
 
     if o['polcubes']:
-        # TODO mpi
-        raise NotImplementedError('Pol cubes not implemented yet')
         if o['clearcache_end']:
             full_clearcache(o)
         from do_polcubes import do_polcubes
