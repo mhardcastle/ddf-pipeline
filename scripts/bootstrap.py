@@ -77,6 +77,36 @@ def mean_image(filenames,outname,phasecenter=None):
     hdus[0].data[0, 0] = total / np.maximum(count, 1)
     hdus.writeto(outname)
 
+def di_amplitude_ratio(ms,rawcolname,dicolname,nchunk=20,chunksize=10000):
+    # How much the DI step has changed the amplitudes of this ms; median(|DI corrected| / |raw|)
+    # Reading the full ms is slow, so we only use a couple chunks.
+
+    ratios = []
+    with pt.table(ms, readonly=True, ack=False) as t:
+        nrow = min(chunksize, t.nrows())
+        starts = np.linspace(0, t.nrows() - nrow, nchunk).astype(int)
+
+        # loop over the blocks
+        for start in np.unique(starts):
+            raw = np.abs(t.getcol(rawcolname, start, nrow))
+            di = np.abs(t.getcol(dicolname, start, nrow))
+            flag = t.getcol('FLAG', start, nrow)
+            ant1 = t.getcol('ANTENNA1', start, nrow)
+            ant2 = t.getcol('ANTENNA2', start, nrow)
+
+            # leave out flagged and empty data, autocorrelations, and XY and YX
+            good = ~flag & (raw > 0) & (di > 0)
+            good[ant1 == ant2] = False
+            good[:, :, 1:-1] = False
+
+            ratios.append(di[good] / raw[good])
+
+    ratio = np.median(np.concatenate(ratios))
+    if not np.isfinite(ratio):
+        die(f'No unflagged data to compare {rawcolname} and {dicolname} in {ms}')
+
+    return ratio
+
 def run_bootstrap_mpi(MPI_Manager,o):
     ListJobs=[]
     if o is not None:
@@ -471,6 +501,18 @@ def run_bootstrap(o):
             # InterpolatedUS gives us linear interpolation between points
             # and extrapolation outside it
             spl = InterpolatedUnivariateSpline(freqs, scale, k=1)
+
+            # The factors are measured on the DI corrected data. The DI amplitudes have already changed the flux scale of
+            # each pointing, so the raw data (SCALED_DATA) also need the change made by the DI step
+            rawspl = spl
+            rawcolname = 'DATA_SUB' if o['do_wide'] else o['colname']
+            if colname=='DATA_DI_CORRECTED':
+                ratios = []
+                for ms in omslist:
+                    ratio = di_amplitude_ratio(ms, rawcolname, colname)
+                    warn(f'{ms}: amplitude of DI corrected / raw data = {ratio:.3f}')
+                    ratios.append(ratio)
+                rawspl = InterpolatedUnivariateSpline(freqs, scale*np.array(ratios), k=1)
             
             bigmslist=[s.strip() for s in open(o['full_mslist']).readlines()]
             obigmslist = [ms for ms in bigmslist if obsid in ms]
@@ -489,7 +531,7 @@ def run_bootstrap(o):
                     t = pt.table(ms+'::SPECTRAL_WINDOW', readonly=True, ack=False)
                     frq=t[0]['REF_FREQUENCY']
                     factor=spl(frq)
-                    print(frq,factor)
+                    print(f'{frq/1e6:.1f} MHz: factor {factor:.3f}, for the raw data {rawspl(frq):.3f}')
                     t=pt.table(ms,readonly=False)
                     if o['do_wide']:
                         warn('Using DATA_SUB column in bootstrap')
@@ -503,7 +545,7 @@ def run_bootstrap(o):
                         d=t.getcol('DATA_SUB')
                     else:
                         d=t.getcol(o['colname'])
-                    d*=factor
+                    d*=rawspl(frq)
                     t.putcol('SCALED_DATA',d)
                     try:
                         dummy=t.getcoldesc(colname)
