@@ -395,6 +395,9 @@ def run_bootstrap(o):
                      f'--minimum-frequency-spacing {1e6:.1f} '
                      f'--unit-fallback --spatial-filter')
 
+                # sources that were not cleaned have wrong integrated fluxes, so RFS only gets the ones on the clean model
+                cmd += f' --model-image "{os.path.abspath("image_bootstrap_"+obsid+".int.model.fits")}"'
+
                 if o['rfs_catalog_dir'] is not None:
                     cmd += f' --reference-dir "{os.path.abspath(o["rfs_catalog_dir"])}"'
 
