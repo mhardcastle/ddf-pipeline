@@ -649,7 +649,7 @@ def ddf_image(
     # Freq
     runcommand += " --Freq-NDegridBand 1"
     if cubemode or polcubemode:
-        # number of slices equals number of distinct freqs in data
+        # cubemode: one slice per distinct freq in the data; polcubemode (MSs of a single freq): one slice per channel
         freqs=[]
         mss=[l.rstrip() for l in open(mslist).readlines()]
         for ms in mss:
@@ -658,7 +658,7 @@ def ddf_image(
                 if freq not in freqs:
                     freqs.append(freq)
 
-        n_cube_slices = len(freqs)
+        n_cube_slices = endchan - startchan if polcubemode else len(freqs)
         
         if cubemode:    runcommand += f' --Output-Cubes I --Freq-NBand={n_cube_slices}'
         if polcubemode: runcommand += f' --Output-Cubes=dD --RIME-PolMode=IQU --Output-Mode=Dirty --Freq-NBand={n_cube_slices} --Selection-ChanStart={startchan} --Selection-ChanEnd={endchan}'
