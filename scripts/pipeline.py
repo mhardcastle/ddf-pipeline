@@ -3005,6 +3005,7 @@ def main(o):
                   smooth=True,
                   catcher=catcher,
                   STEP=3,
+                  wscms_automask_rms_factor=o['wscms_automask_rms_factor'][3] or o['low_threshold'],
                   mpiManager=MPI_Manager,
                   **ddf_kw,
         )
@@ -3059,6 +3060,7 @@ def main(o):
                 smooth=True,
                 catcher=catcher,
                 STEP=3,
+                wscms_automask_rms_factor=o['wscms_automask_rms_factor'][3] or o['low_threshold'],
                 mpiManager=MPI_Manager,
                 **ddf_kw,
         )
