@@ -644,7 +644,13 @@ def ddf_image(
     else:
         runcommand += f" --Beam-LOFARBeamMode={options['beam_mode']}"
     if 'Beam-At' in keywords: runcommand += f' --Beam-At={options["beam_at"]}'
-    if smooth: runcommand += ' --Beam-Smooth=1'
+    if smooth:
+        runcommand += ' --Beam-Smooth=1'
+        
+        if 'Beam-SmoothFacetNorm' in keywords:
+            runcommand += ' --Beam-SmoothFacetNorm=1'
+        else:
+            warn('No --Beam-SmoothFacetNorm found, flux-scale likely wrong')
 
     # Freq
     runcommand += " --Freq-NDegridBand 1"
