@@ -640,9 +640,9 @@ def ddf_image(
     runcommand += f" --Beam-Model={options['BeamModel']}"
     runcommand +=  " --Beam-NBand 1"
     if 'Beam-PhasedArrayMode' in keywords: # incompatible change
-        runcommand += ' --Beam-PhasedArrayMode=A'
+        runcommand += f" --Beam-PhasedArrayMode={options['beam_mode']}"
     else:
-        runcommand+=' --Beam-LOFARBeamMode=A'
+        runcommand += f" --Beam-LOFARBeamMode={options['beam_mode']}"
     if 'Beam-At' in keywords: runcommand += f' --Beam-At={options["beam_at"]}'
     if smooth: runcommand += ' --Beam-Smooth=1'
 
@@ -1170,9 +1170,9 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
                     runcommand += f" --BeamModel {options['BeamModel']}"
                 print(f"keywords={keywords}")
                 if 'Beam-PhasedArrayMode' in keywords: # incompatible change
-                    runcommand+=' --PhasedArrayMode=A'
+                    runcommand += f" --PhasedArrayMode={options['beam_mode']}"
                 else:
-                    runcommand += ' --LOFARBeamMode=A'
+                    runcommand += f" --LOFARBeamMode={options['beam_mode']}"
                 runcommand += ' --DDFCacheDir='+cache_dir
                 if 'Beam-BeamAt' in keywords:
                     runcommand += f' --BeamAt={options["beam_at"]}'

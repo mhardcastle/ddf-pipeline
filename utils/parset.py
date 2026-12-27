@@ -87,6 +87,7 @@ option_list = (
     ( 'image',      'ssd3_init_type',         str,   '["WSCMS2","MultiSlice:Orieux"]', 'SSD3: init machines for the GA (DDFacet --SSD3-InitType), e.g. ["NNLS_0-80","WSCMS2","MultiSlice:Orieux"]'),
     ( 'image',      'ga_island_size',         str,   None,   'SSD3: run the GA only on islands of this size range in pixels across, e.g. [0,50] (DDFacet --SSD3-GAIslSize); larger islands keep their initial model. Empty: DDFacet default (GA on all islands)'),
     ( 'image',      'BeamModel',              str,   "LOFAR", 'Beam model' ),
+    ( 'image',      'beam_mode',              str,   "A",    'LOFAR beam mode in DDF and kMS: A or AE.'),
     ( 'image',      'AutoFlagNyquist',        bool,  False,  'AutoFlagNyquist' ),
     ( 'image',      'light_io',               bool,  False,  'Intermediate images (not image_full_*): save only the dirty, dirty.corr and restored FITS images the pipeline needs, keep the PSF/dirty/residual caches in /dev/shm (DDF --Cache-Remnant) and do not write the residual cache at every major cycle' ),
     ( 'image',      'mask_from_mfs',          bool,  True,   'Also save the MFS restored image (DDF [f], model built per band with the per-band beam) and build masks and clustering catalogues from it instead of the RefFreq-based .app.restored.fits' ),
