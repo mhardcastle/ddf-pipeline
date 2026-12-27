@@ -1789,12 +1789,16 @@ def subtractOuterSquare(o, mpiManager=None):
     # predict outside the central rectangle
     NpixMaskSquare = int(np.floor(0.95*o['imsize']*o['cellsize']/o['wide_cell']))
 
+    # DATA_SUB first holds the predicted outer sources (HasPredicted), and then the subtracted data (HasSubtracted)
     FileHasPredicted='image_full_wide_predict.HasPredicted'
-    do_predict = not (o['restart'] and os.path.isfile(FileHasPredicted))
+    FileHasSubtracted='image_full_wide_predict.HasSubtracted'
+    do_subtract = not (o['restart'] and os.path.isfile(FileHasSubtracted))
+    do_predict = do_subtract and not (o['restart'] and os.path.isfile(FileHasPredicted))
     if USE_MPI:
+        do_subtract = MPI.COMM_WORLD.bcast(do_subtract, root=0)
         do_predict = MPI.COMM_WORLD.bcast(do_predict, root=0)
     if not do_predict:
-        warn(f'File {FileHasPredicted} already exists, skipping Predict step')
+        warn(f'File {FileHasPredicted if do_subtract else FileHasSubtracted} already exists, skipping Predict step')
     else:
         ddf_image('image_full_wide_predict', o['full_mslist'],
                   cleanmode=o['cleanmode'],
@@ -1828,13 +1832,12 @@ def subtractOuterSquare(o, mpiManager=None):
 
 
     # subtract predicted visibilities
-    FileHasSubtracted='image_full_wide_predict.HasSubtracted'
-    do_subtract = not (o['restart'] and os.path.isfile(FileHasSubtracted))
-    if USE_MPI:
-        do_subtract = MPI.COMM_WORLD.bcast(do_subtract, root=0)
     if not do_subtract:
         warn(f'File {FileHasSubtracted} already exists, skipping subtract vis step')
     elif not o['dryrun']:
+        # This overwrites the prediction, MS by MS. If it gets interrupted, a restart has to predict again,
+        # otherwise it could subtract twice
+        os.system(f"rm -f {FileHasPredicted} _has_predicted_OK.image_full_wide_predict.info")
         subtract_vis(mslist=o['full_mslist'],colname_a=colname,colname_b="DATA_SUB",out_colname="DATA_SUB",
                      mpiManager=mpiManager, mslist_str='full_mslist')
         os.system(f"touch {FileHasSubtracted}")
