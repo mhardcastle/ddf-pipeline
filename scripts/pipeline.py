@@ -1292,6 +1292,66 @@ def mask_dicomodel(indico,maskname,outdico,catcher=None,filterneg=True):
         comm.bcast(result, root=0)
     return result
 
+def scale_dicomodel(indico,outdico,catcher=None):
+    # The bootstrap changes the flux scale of the data, so a model made before it has to be scaled too.
+    # Components are stored as flux*(freq/RefFreq)**alpha.
+    if catcher: catcher.check()
+
+    result = outdico.split(".")[0]
+    should_run, comm, size, rank = _mpi_rank0_guard()
+    if should_run:
+        # dont overwrite model
+        if o['restart'] and os.path.isfile(outdico):
+            warn('File '+outdico+' already exists, skipping scaling of the model')
+        elif not o['dryrun']:
+            m = MSList(o['mslist'])
+
+            # file depends on if the mode was 'rfs' or 'classic'
+            resfile='crossmatch-results_rfs.npy' if o['bootstrap_method']=='rfs' else 'crossmatch-results-2.npy'
+
+            freqs, factors = [], []
+            for obsid in sorted(set(m.obsids)):
+                # bootstrap.py saves the factors in frequency order
+                freqs += sorted(f for f, ob in zip(m.freqs, m.obsids) if ob == obsid)
+                factors += list(np.load(obsid + resfile)[:, 0])
+
+            # load the dicomodel
+            D = MyPickle.Load(indico)
+            slope, logf0 = np.polyfit(np.log(np.array(freqs)/D['RefFreq']), np.log(factors), 1)
+            f0 = np.exp(logf0)
+
+            # different deconvmodes have slightly different dicomodels
+            # and wscms2 can be linear or asinh
+            if D['Type'] in ('WSCMS','WSCMS2'):
+                comps = [c['SolsArray'] for scale in D['Comp'].values() for key,c in scale.items() if key!='NumComps']
+                if D['Type']=='WSCMS2' and D['GD']['WSCMS'].get('SignedLogBasis',False):
+                    iflux, ialpha = 0, 1
+                else:
+                    # polynomial in frequency: all coefficients scale with the flux, the slope is ignored
+                    iflux, ialpha = slice(None), None
+            else:
+                names = list(D['SolveParam'])
+                iflux = names.index('S' if D['Type']=='SSD' else 'Poly0')
+                alpha = 'Alpha' if D['Type']=='SSD' else 'Poly1'
+                ialpha = names.index(alpha) if alpha in names else None
+                if D['Type']=='SSD3':
+                    comps=[D['Comp']['Vals']] # one array (parameter,x,y)
+                else:
+                    comps=[v for c in D['Comp'].values() for v in c['Vals']]
+
+            for c in comps:
+                c[iflux] *= f0
+                if ialpha is not None and len(c) > ialpha: c[ialpha] += slope * (c[iflux] != 0)
+
+            # write the new dicomodel
+            MyPickle.Save(D,outdico)
+            report(f"Scaled {indico} with the bootstrap factors: flux x {f0:.3f}, spectral index {slope:+.3f}")
+
+    if comm is not None and size > 1:
+        comm.Barrier()
+
+    return result
+
 def rmtglob(path):
     g=glob.glob(path)
     for f in g:
@@ -2485,6 +2545,9 @@ def main(o):
             if o['exitafter'] == 'bootstrap':
                 warn('User specified exit after bootstrap.')
                 stop(2)
+
+            CurrentBaseDicoModelName=scale_dicomodel(f'{CurrentBaseDicoModelName}.DicoModel',f'{CurrentBaseDicoModelName}_scaled.DicoModel',catcher=catcher)
+            MPI_Manager.scpScatter(f"{CurrentBaseDicoModelName}.DicoModel")
 
         separator("PhaseOnly deconv")
         print('Smoothing is',o['smoothing'],'Current DDkMS name is',CurrentDDkMSSolName)
