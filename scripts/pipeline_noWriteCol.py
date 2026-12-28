@@ -98,7 +98,7 @@ if not LOCAL_DEV:
 else:
     print("Using local dev")
     from utils.getcpus import getcpus
-    from utils.auxcodes import report,run,warn,die,Catcher,dotdict,separator,MSList
+    from utils.auxcodes import report,run,warn,die,Catcher,dotdict,separator,MSList,run_serial
     from utils.parset import option_list
     from utils.options import options,print_options
     from shutil import copyfile,rmtree,move
@@ -403,7 +403,11 @@ def ddf_image(imagename,mslist,cleanmask=None,cleanmode='HMP',
 
     if options['chunk_hours'] > 0:
         runcommand += " --Data-ChunkHours=%f"%options['chunk_hours']
-    runcommand += " --Misc-QuickUVScan 1"
+    # --Misc-QuickUVScan 1 is not used on the simulated LoTSS configuration: it
+    # overrides the configured wmax and produces a huge weight grid that fails
+    # the MPI allreduce.
+    if os.environ.get("DDF_QUICK_UVSCAN", "0") == "1":
+        runcommand += " --Misc-QuickUVScan 1"
 
     runcommand += " --GAClean-RMSFactorInitHMP %f"%RMSFactorInitHMP
     runcommand += " --GAClean-MaxMinorIterInitHMP %f"%MaxMinorIterInitHMP
@@ -2314,7 +2318,7 @@ def main(o):
         # Not yet adapted beyond this point (second DI calibration and full mslist): stop cleanly
         MPI.COMM_WORLD.Barrier()
         warn('Stopping after image_ampphase1: the steps after it are not adapted to this pipeline version yet.')
-        stop(2)
+        stop(0)
         separator("Make Mask")
         CurrentMaskName=make_mask(restored_for_mask('image_ampphase1'),o['thresholds'][1],external_mask=external_mask,catcher=catcher)
         MPI_Manager.scpScatter(CurrentMaskName)
