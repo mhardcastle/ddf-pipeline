@@ -9,7 +9,7 @@ commit when a run has to be reproduced.
 
 | Repository | Reference | Notes |
 | --- | --- | --- |
-| `mhardcastle/ddf-pipeline` | `HackathonRennes_June26_Adastra_CI` (`5ad6460`) | pipeline + CI/CD |
+| `mhardcastle/ddf-pipeline` | `HackathonRennes_June26_Adastra_CI` (`638cf7c`; pipeline `5ad6460` + noWriteCol smoke fixes) | pipeline + CI/CD |
 | `cyriltasse/DDFacet` | `HackathonRennes_June26_Adastra_CI` (`58543529`; code identical to `9342496d`) | imaging |
 | `cyriltasse/killMS` | `HackathonRennes_June26_Adastra_CI` (`58fa22b`; adds `/dev/shm` guard and `AsyncPredict` fallback) | calibration |
 
@@ -114,14 +114,17 @@ the new heads completes the Jean Zay revalidation (worst deviation from the June
 reference 2.35 %). The 1-node and 2-rank-per-node layouts were previously untested on
 Jean Zay.
 
-**Jean Zay LoTSS big (2026-12-22/24)** — ddf-pipeline `5ad6460`, DDFacet `9342496d`
+**Jean Zay LoTSS big (2026-12-22/28)** — ddf-pipeline `5ad6460`, DDFacet `9342496d`
 (`58543529` docs-only CI commit), killMS `58fa22b`, real 24-MS dataset with
 `imsize = 10000`, `cellsize = 3`: 6 nodes × 1 rank × 40 threads (job `219573`)
 `COMPLETED 0:0`, elapsed `14:43:24`, final restored images present, smoke `PASS`
 against `tests/data/smoke_reference_lotss.json`; at `DDS3_full_slow` the `AsyncPredict`
 fallback switched to per-antenna prediction without `SIGBUS`, run directory total
 1 147.04 GiB. The 12 nodes × 1 rank run (job `314673`, 2026-12-24) `COMPLETED 0:0`
-in `08:59:17`, smoke `PASS`, run directory 1 315.81 GiB. See `docs/runs.md` and
+in `08:59:17`, smoke `PASS`, run directory 1 315.81 GiB. The 3 nodes × 1 rank
+(job `350208`, 2026-12-26) and 24 nodes × 1 rank (job `492069`, 2026-12-27) runs
+completed in `1-01:58:25` and `06:05:40`, both `COMPLETED 0:0` and smoke `PASS`;
+run directories 1 055.43 GiB and 1 637.15 GiB. See `docs/runs.md` and
 `docs/machines/jean-zay.md`.
 
 ## Checks

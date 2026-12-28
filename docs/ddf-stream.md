@@ -225,6 +225,19 @@ against ~1.8 h at 10 nodes because a single large extended island went through t
 step serially on one node; `ga_island_size` now keeps such islands out of the GA step.
 Local rms after phase1: 16–20 µJy, consistent with 5× more data.
 
+### Jean Zay smoke runs (2026-12-28)
+
+On Jean Zay cpu_p1, on the June26 simulated dataset (12 MS,
+`mslist = full_mslist = big-mslist.txt`, `NCPU_DDF = NCPU_killms = 40`, fresh copies of
+`Sim` with no `table.lock`), `pipeline_noWriteCol.py` reached `image_ampphase1` with
+2 nodes × 1 rank (job `537478`, `COMPLETED 0:0`, `00:09:52`) and 6 nodes × 1 rank
+(job `537643`, `COMPLETED 0:0`, `00:07:12`), with `image_ampphase1.app.restored.fits`
+and `.int.restored.fits` present and no `Traceback`. The driver stops at
+`image_ampphase1`; DIS1 and the second DD round are not yet ported. These runs used
+`DDF_SMOKE_CHECK=0`: the June26 reference targets `image_full_ampphase_di_m.NS.*` and
+its statistics differ from the `image_ampphase1` output; a dedicated noWriteCol
+reference is still to be pinned.
+
 ## Open items
 
 - Add DIS1 and a second DD round, to reach the LoTSS final-image depth.
