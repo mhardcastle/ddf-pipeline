@@ -757,9 +757,6 @@ def ddf_image(
         runcommand += f' --WSCMS-AutoMask={automask}'
         if automask:
             runcommand += f' --WSCMS-AutoMaskRMSFactor={wscms_automask_rms_factor}'
-            # if majorcycles is 0 or 1, disable forcelast, since that would fire freeze instantly.
-            if majorcycles <= 1:
-                runcommand += ' --WSCMS-AutoMaskForceLast=False'
         if wscms_rescue_rms_factor is not None: runcommand += f' --WSCMS-RescueRMSFactor={float(wscms_rescue_rms_factor)}'
 
         runcommand += f' --WSCMS-NegModelMode={int(wscms_neg_model_mode)}'
