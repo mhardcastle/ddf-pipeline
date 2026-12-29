@@ -439,6 +439,7 @@ def ddf_image(
     # WSCMS settings
     # allows the option for per pipeline-step scale adjustments
     wscms_MultiScaleBias=None,
+    wscms_scale_bias_mode=None,
     wscms_scale_density=None,
     wscms_scales=None,
     wscms_max_scale=None,
@@ -514,6 +515,7 @@ def ddf_image(
 
     # pull default WSCMS settings from options if not specified
     if wscms_MultiScaleBias      is None: wscms_MultiScaleBias      = options['wscms_multiscale_bias']
+    if wscms_scale_bias_mode     is None: wscms_scale_bias_mode     = options['wscms_scale_bias_mode']
     if wscms_scale_density       is None: wscms_scale_density       = options['wscms_scale_density']
     if wscms_scales              is None: wscms_scales              = options['wscms_scales']
     if wscms_max_scale           is None: wscms_max_scale           = options['wscms_max_scale'][STEP]
@@ -739,7 +741,7 @@ def ddf_image(
 
             # pass other values onto the wscms2-init
             if 'WSCMS2' in options['ssd3_init_type']:
-                runcommand += f' --WSCMS-MultiScaleBias={wscms_MultiScaleBias}'
+                runcommand += f' --WSCMS-MultiScaleBias={wscms_MultiScaleBias} --WSCMS-ScaleBiasMode={wscms_scale_bias_mode}'
 
     ########################
     #### WSCMS / WSCMS2 ####
@@ -769,7 +771,7 @@ def ddf_image(
         # frequency-axis behaviour
         runcommand += ' --WSCMS-NumFreqBasisFuncs=2'
         if cleanmode == 'WSCMS2':
-            runcommand += f' --WSCMS-SignedLogBasis={int(wscms_signed_log_basis)}'
+            runcommand += f' --WSCMS-SignedLogBasis={int(wscms_signed_log_basis)} --WSCMS-ScaleBiasMode={wscms_scale_bias_mode}'
 
     # Source-aware noise map, shared by SSD3 (automask + WSCMS2 init) and WSCMS2 (local RMS)
     if noise_source_aware:
