@@ -455,8 +455,6 @@ def ddf_image(
     wscms_local_rms_strength=None,
     wscms_local_rms_sig=None,
     wscms_signed_log_basis=None,
-    wscms_allow_refreeze=False,
-    wscms_refreeze_depth=None,
 
     # Noise-mask settings
     noise_source_aware=None,
@@ -775,11 +773,6 @@ def ddf_image(
         runcommand += ' --WSCMS-NumFreqBasisFuncs=2'
         if cleanmode == 'WSCMS2':
             runcommand += f' --WSCMS-SignedLogBasis={int(wscms_signed_log_basis)}'
-
-        # handle refreeze
-        if wscms_allow_refreeze:
-            runcommand += ' --WSCMS-AllowRefreeze=True'
-        if wscms_refreeze_depth is not None: runcommand += f' --WSCMS-RefreezeDepth={wscms_refreeze_depth}'
 
     # Source-aware noise map, shared by SSD3 (automask + WSCMS2 init) and WSCMS2 (local RMS)
     if noise_source_aware:
@@ -3191,7 +3184,6 @@ def main(o):
             smooth=True,
             catcher=catcher,
             STEP=3,
-            wscms_allow_refreeze=True,
             mpiManager=MPI_Manager,
             **ddf_kw
     )
