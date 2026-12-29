@@ -298,6 +298,7 @@ def run_bootstrap(o):
                   rfi_filter_th=None,
                   smooth=True,
                   cubemode=True,
+                  wscms_rms_factor=3.0,
                   wscms_peakfactor=0.01,
                   wscms_rescue_rms_factor=5.0,
                   wscms_max_scale=128,
