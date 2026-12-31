@@ -629,7 +629,7 @@ def ddf_image(
         runcommand += f' --Selection-UVRangeKm=[{uvrange[0]},{uvrange[1]}]'
 
     # RIME
-    if do_decorr: runcommand +=  ' --RIME-DecorrMode=FT --RIME-DecorrLocation=Center'
+    if do_decorr: runcommand +=  ' --RIME-DecorrMode=FT --RIME-DecorrLocation=Edge'
 
     # CF: one w-plane per ~500 m
     runcommand += f" --CF-wmax {options['wmax']}"
