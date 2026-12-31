@@ -2245,6 +2245,24 @@ def main(o):
         #o['ndir']=int(o['ndir']/float(ReduceFactor))
         exit_after('wide')
     
+    def next_mask(image, step, threshold=None):
+        """Make the mask for the next step from image's restored map.
+        step indexes the per-step [masking] lists.
+        """
+
+        # Returns None if use_external_mask[step] is off.
+        if not o['use_external_mask'][step]:
+            return None
+
+        # allow threshold override
+        if threshold is None:
+            threshold = o['thresholds'][step]
+
+        # make the mask
+        mask = make_mask(f'{image}.app.restored.fits', threshold, external_mask=external_mask, catcher=catcher)
+        scatter_if_set(MPI_Manager, mask)
+        return mask
+
     # start of 'Big If' for reducing multiple datasets with a pre-made sky model
     mpi_manager.Print("Start the real stuff")
     if o['basedicomodel'] is None:
@@ -2318,13 +2336,7 @@ def main(o):
         
         # make a mask from the final image
         separator("Make mask for next iteration")
-        CurrentMaskName=make_mask('image_dirin_SSD.app.restored.fits',
-                                  o['thresholds'][0],
-                                  external_mask=external_mask,
-                                  catcher=catcher) if o['use_external_mask'][0] else None
-
-        if MPI_Manager.UseMPI:
-            scatter_if_set(MPI_Manager, CurrentMaskName)
+        CurrentMaskName=next_mask('image_dirin_SSD', step=0)
 
         separator("Continue deconvolution")
         CurrentBaseDicoModelName=ddf_image('image_dirin_SSD_m', o['mslist'],
@@ -2459,11 +2471,7 @@ def main(o):
 
             # From HEAD: re-make the mask on the DI-corrected image before continuing
             separator("Make mask for next iteration")
-            CurrentMaskName=make_mask('image_dirin_SSD_m_c_di.app.restored.fits',
-                                    o['thresholds'][0],
-                                    external_mask=external_mask,
-                                    catcher=catcher) if o['use_external_mask'][0] else None
-            scatter_if_set(MPI_Manager, CurrentMaskName)
+            CurrentMaskName=next_mask('image_dirin_SSD_m_c_di', step=0)
 
             CurrentBaseDicoModelName=ddf_image('image_dirin_SSD_m_c_di_m', o['mslist'],
                       cleanmode=o['cleanmode'],
@@ -2492,12 +2500,8 @@ def main(o):
 
             # make a mask from the full-res image
             separator("Make mask for next iteration")
-            CurrentMaskName=make_mask('image_dirin_SSD_m_c_di_m.app.restored.fits',
-                                    o['thresholds'][1],
-                                    external_mask=external_mask,
-                                    catcher=catcher) if o['use_external_mask'][1] else None
+            CurrentMaskName=next_mask('image_dirin_SSD_m_c_di_m', step=1)
 
-            scatter_if_set(MPI_Manager, CurrentMaskName)
             exit_after('dirin_di')
 
 
@@ -2570,9 +2574,8 @@ def main(o):
         exit_after('phase')
 
         separator("Mask for deeper deconv")
-        CurrentMaskName=make_mask('image_phase1.app.restored.fits',o['thresholds'][1],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][1] else None
-        scatter_if_set(MPI_Manager, CurrentMaskName)
-        CurrentBaseDicoModelName=mask_dicomodel('image_phase1.DicoModel',CurrentMaskName if o['use_external_mask'][1] else None,'image_phase1_masked.DicoModel',catcher=catcher)
+        CurrentMaskName=next_mask('image_phase1', step=1)
+        CurrentBaseDicoModelName=mask_dicomodel('image_phase1.DicoModel',CurrentMaskName,'image_phase1_masked.DicoModel',catcher=catcher)
         MPI_Manager.scpScatter(f"{CurrentBaseDicoModelName}.DicoModel")
 
         separator("DD calibration")
@@ -2616,9 +2619,8 @@ def main(o):
         exit_after('ampphase')
 
         separator("Make Mask")
-        CurrentMaskName=make_mask('image_ampphase1.app.restored.fits',o['thresholds'][1],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][1] else None
-        scatter_if_set(MPI_Manager, CurrentMaskName)
-        CurrentBaseDicoModelName=mask_dicomodel('image_ampphase1.DicoModel',CurrentMaskName if o['use_external_mask'][1] else None,'image_ampphase1m_masked.DicoModel',catcher=catcher)
+        CurrentMaskName=next_mask('image_ampphase1', step=1)
+        CurrentBaseDicoModelName=mask_dicomodel('image_ampphase1.DicoModel',CurrentMaskName,'image_ampphase1m_masked.DicoModel',catcher=catcher)
         MPI_Manager.scpScatter(f"{CurrentBaseDicoModelName}.DicoModel")
 
         if not o['skip_di']:
@@ -2732,9 +2734,8 @@ def main(o):
 
         if not o['skip_di']:
             separator("Make Mask")
-            CurrentMaskName=make_mask('image_ampphase1_di.app.restored.fits',o['thresholds'][1],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][1] else None
-            scatter_if_set(MPI_Manager, CurrentMaskName)
-            CurrentBaseDicoModelName=mask_dicomodel('image_ampphase1_di.DicoModel',CurrentMaskName if o['use_external_mask'][1] else None,'image_ampphase1_di_masked.DicoModel',catcher=catcher)
+            CurrentMaskName=next_mask('image_ampphase1_di', step=1)
+            CurrentBaseDicoModelName=mask_dicomodel('image_ampphase1_di.DicoModel',CurrentMaskName,'image_ampphase1_di_masked.DicoModel',catcher=catcher)
             MPI_Manager.scpScatter(f"{CurrentBaseDicoModelName}.DicoModel")
             CurrentImageName= 'image_ampphase1_di'
         else:
@@ -2887,8 +2888,7 @@ def main(o):
     exit_after('fullampphase')
 
     separator("MakeMask")
-    CurrentMaskName=make_mask(ImageName+'.app.restored.fits',o['thresholds'][2],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][2] else None
-    scatter_if_set(MPI_Manager, CurrentMaskName)
+    CurrentMaskName=next_mask(ImageName, step=2)
 
     separator("Finish Deconvolution AP (full mslist)")
     if not o['skip_di']:
@@ -2925,10 +2925,9 @@ def main(o):
     )
 
     separator("MakeMask")
-    CurrentMaskName=make_mask(ImageName+'.app.restored.fits',o['thresholds'][2],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][2] else None
-    CurrentBaseDicoModelName=mask_dicomodel(ImageName+'.DicoModel',CurrentMaskName if o['use_external_mask'][2] else None,ImageName+'_masked.DicoModel',catcher=catcher)
+    CurrentMaskName=next_mask(ImageName, step=2)
+    CurrentBaseDicoModelName=mask_dicomodel(ImageName+'.DicoModel',CurrentMaskName,ImageName+'_masked.DicoModel',catcher=catcher)
     MPI_Manager.scpScatter(f"{CurrentBaseDicoModelName}.DicoModel")
-    scatter_if_set(MPI_Manager, CurrentMaskName)
             
     separator("DD Calibration (full mslist)")
     CurrentDDkMSSolName=killms_data(ImageName,
