@@ -175,6 +175,15 @@ def stop(v=2):
         update_status(None,'Stopped')
     sys.exit(v)
 
+# valid values of 'exitafter'
+EXIT_STEPS=('wide','initial','dirin','dirin_di','bootstrap','phase','ampphase','ampphase_di','fullampphase','fulllow')
+
+def exit_after(step):
+    """Stop the pipeline here if the user set exitafter to this step."""
+    if o['exitafter'] == step:
+        warn(f'User specified exit after {step}')
+        stop(2)
+
 def logfilename(s,options=None):
     if options is None:
         options=o
@@ -1967,6 +1976,10 @@ def main(o):
         o=MyPickle.Load("ddf-pipeline.last")
     print(f"{o}")
 
+    # first look at if the user specified a 'exitafter'
+    if o['exitafter'] is not None and o['exitafter'] not in EXIT_STEPS:
+        die(f"Unknown exitafter step '{o['exitafter']}', choose from: {', '.join(EXIT_STEPS)}")
+
 
     lCat=[]
     if ((o['tgss'] is not None) and ('$$' in o['tgss'])):
@@ -2169,9 +2182,6 @@ def main(o):
             if f not in keep:
                 mvglob(f,o['archive_dir'])
 
-        if o['exitafter'] == 'cleanup':
-            warn('User specified exit after cleanup')
-            stop(2)
 
 
     mpi_manager.Print("EEE")
@@ -2233,9 +2243,7 @@ def main(o):
         #NPixSmall=int(o['imsize']/float(ReduceFactor))
         #o['imsize']=NPixSmall
         #o['ndir']=int(o['ndir']/float(ReduceFactor))
-        if o['exitafter'] == 'wide':
-            warn('User specified exit after wide field source subtraction')
-            stop(2)
+        exit_after('wide')
     
     # start of 'Big If' for reducing multiple datasets with a pre-made sky model
     mpi_manager.Print("Start the real stuff")
@@ -2342,9 +2350,7 @@ def main(o):
                   mpiManager=MPI_Manager,
         )
 
-        if o['exitafter'] == 'initial':
-            warn('User specified exit after initial image')
-            stop(2)
+        exit_after('initial')
 
 
         #########################
@@ -2400,9 +2406,7 @@ def main(o):
                   mpiManager=MPI_Manager,
         )
 
-        if o['exitafter'] == 'dirin':
-            warn('User specified exit after image_dirin.')
-            stop(2)
+        exit_after('dirin')
 
         if not o['skip_di']:
             separator("DI CAL")
@@ -2494,9 +2498,7 @@ def main(o):
                                     catcher=catcher) if o['use_external_mask'][1] else None
 
             scatter_if_set(MPI_Manager, CurrentMaskName)
-            if o['exitafter'] == 'dirin_di':
-                warn('User specified exit after image_dirin with DI calibration.')
-                stop(2)
+            exit_after('dirin_di')
 
 
 
@@ -2534,9 +2536,7 @@ def main(o):
             if bootstrap_status is not None:
                 die('bootstrap failed: ' + bootstrap_status)
             colname=colname+'_SCALED' # DI corrected, scaled
-            if o['exitafter'] == 'bootstrap':
-                warn('User specified exit after bootstrap.')
-                stop(2)
+            exit_after('bootstrap')
 
             CurrentBaseDicoModelName=scale_dicomodel(f'{CurrentBaseDicoModelName}.DicoModel',f'{CurrentBaseDicoModelName}_scaled.DicoModel',catcher=catcher)
             MPI_Manager.scpScatter(f"{CurrentBaseDicoModelName}.DicoModel")
@@ -2567,9 +2567,7 @@ def main(o):
         )
 
 
-        if o['exitafter'] == 'phase':
-            warn('User specified exit after phase-only deconvolution.')
-            stop(2)
+        exit_after('phase')
 
         separator("Mask for deeper deconv")
         CurrentMaskName=make_mask('image_phase1.app.restored.fits',o['thresholds'][1],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][1] else None
@@ -2615,9 +2613,7 @@ def main(o):
                   mpiManager=MPI_Manager,
         )
 
-        if o['exitafter'] == 'ampphase':
-            warn('User specified exit after amp-phase deconvolution.')
-            stop(2)
+        exit_after('ampphase')
 
         separator("Make Mask")
         CurrentMaskName=make_mask('image_ampphase1.app.restored.fits',o['thresholds'][1],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][1] else None
@@ -2703,9 +2699,7 @@ def main(o):
                       mpiManager=MPI_Manager,
             )
 
-            if o['exitafter'] == 'ampphase_di':
-                warn('User specified exit after amp-phase plus DI deconvolution.')
-                stop(2)
+            exit_after('ampphase_di')
 
 
         # small mslist cache not needed from this point so clear it to
@@ -2890,9 +2884,7 @@ def main(o):
             **ddf_kw
     )
 
-    if o['exitafter'] == 'fullampphase':
-        warn('User specified exit after image_ampphase.')
-        stop(2)
+    exit_after('fullampphase')
 
     separator("MakeMask")
     CurrentMaskName=make_mask(ImageName+'.app.restored.fits',o['thresholds'][2],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][2] else None
@@ -3131,9 +3123,7 @@ def main(o):
                 make_external_mask(external_mask,'image_full_ampphase.app.restored.fits',use_tgss=True,clobber=False,extended_use='full-mask-high.fits')
 
     # ##########################################################
-    if o['exitafter'] == 'fulllow':
-        warn('User specified exit after full low.')
-        stop(2)
+    exit_after('fulllow')
 
     # before starting the final image, run the download thread if needed
     if o['method'] is not None:
