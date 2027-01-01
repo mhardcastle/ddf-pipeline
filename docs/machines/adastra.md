@@ -175,6 +175,8 @@ The 12-node × 2-rank test with only 12 MS deadlocked in
 MS; that configuration is now rejected before the pipeline starts. The realistic
 LoTSS big 6 nodes × 2 ranks run (job `6324418`, 24 MS, 96 threads/rank) completed
 `05:12:43` with smoke `PASS` against `tests/data/smoke_reference_lotss.json`
+(see `docs/runs.md`). The LoTSS big 12 nodes × 1 rank run (job `6334097`, 24 MS,
+192 threads/rank) completed `05:00:49` and also passed the LoTSS smoke reference
 (see `docs/runs.md`).
 
 Run-to-run spread over the three pairs: mean 2.3 / 0.4 / 3.1 %, std 0.7 / 1.0 / 0.7 %,

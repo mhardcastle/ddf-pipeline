@@ -29,7 +29,9 @@ The new heads were first re-run on the cluster for the 1-node simulated smoke on
 (job `6299249`, 2026-12-18, `e2c37cc` / DDFacet `9342496d` / killMS `eb27de4`):
 `COMPLETED 0:0`, elapsed `00:35:21`, MaxRSS/rank 3.0 GB, smoke `PASS` against
 `tests/data/smoke_reference_june26.json` (mean 3.17 %, std 0.40 %, p1 0.70 %, p99
-1.08 %, max 1.63 %). The Adastra 12-node pair with the new heads is still the pending check.
+1.08 %, max 1.63 %). The Adastra 12-node 1-rank LoTSS big run (job `6334097`,
+2026-12-31, 24 MS, 192 threads/rank) completed `05:00:49` and passed the LoTSS smoke
+reference (see `docs/runs.md`); the 12-node 2-rank run is queued.
 
 The same heads were used for the multi-rank simulated smoke matrix on Adastra: 1 node ×
 2 ranks (job `6323862`), 3 nodes × 2 ranks (`6323897`), 3 nodes × 3 ranks (`6323899`) and

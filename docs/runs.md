@@ -41,7 +41,7 @@ Configuration `examples/lotss_mpi-no_low.cfg`; key parameters:
 | `masking` | `tgss = $$/TGSSADR1_7sigma_catalog.fits`, `extended_size = 2000`, `thresholds = [15, 5, 5, 5]`, `rmsfacet = True`, `force_disable_extmask = True` |
 | `control` | `restart = True`, `bootstrap = False`, `polcubes = False`, `spectral_restored = False`, `clearcache = False`, `monitor_dir = .` |
 | `machine` | cfg sets `NCPU_DDF = NCPU_killms = 40`; overridden per run below |
-| code versions | ddf-pipeline `e2c37cc` (Run 1) / `468df91` (Run 2, same pipeline code) / `5ad6460` (Runs 3–6); DDFacet `9342496d` (`58543529` docs-only CI commit in Runs 3–6), killMS `eb27de4` (Runs 1–2) / `58fa22b` (Runs 3–6) |
+| code versions | ddf-pipeline `e2c37cc` (Run 1) / `468df91` (Run 2, same pipeline code) / `5ad6460` (Runs 3–6) / `28400a9` (Run 7); DDFacet `9342496d` (`58543529` docs-only CI commit in Runs 3–6), killMS `eb27de4` (Runs 1–2, 7) / `58fa22b` (Runs 3–6) |
 
 ## Jean Zay
 
@@ -343,6 +343,7 @@ des autres), mémoire par nœud et I/O agrégé.
 | Run | Elapsed | CPU efficiency | CPU cores avg | MaxRSS/rank | Energy |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 6 nœuds × 1 rang | 07:38:36 | 21.27 % | 245.1 | 209.15 GiB | 66.90 MJ |
+| 12 nœuds × 1 rang | 05:00:49 | 16.25 % | 374.3 | 201.56 GiB | 82.12 MJ |
 
 ### Run 1 — Adastra, 6 nodes, 1 MPI rank/node
 
@@ -472,3 +473,65 @@ is `PASS` (mean 6.3313e-06 vs 6.2951e-06, abs 3.62e-08; std rel 1.93 %; p1/p99 a
 
 Généré par `MemMonitor.py --Mode PlotOnce:3` depuis une copie anonymisée des CSV de
 monitoring (hôtes remplacés par `node0`…`node5`).
+
+### Run 7 — Adastra, 12 nodes, 1 MPI rank/node
+
+#### Input — Configuration SLURM
+
+| Field | Value |
+| --- | --- |
+| machine | Adastra (GENOA) |
+| partition | genoa |
+| date | 2026-12-31 |
+| jobid | 6334097 |
+| launcher | `slurm/adastra.slurm` |
+| nodes | 12 |
+| ntasks_per_node | 1 |
+| cpus_per_task | 192 |
+| threads_per_core | 1 |
+| exclusive | true |
+| time_limit | 13:00:00 |
+| node CPUs | 192 physical (`NCPU_DDF = NCPU_killms = 192` in the run cfg) |
+
+#### Output — sacct
+
+| Field | Value |
+| --- | --- |
+| state | `COMPLETED` |
+| exit_code | `0:0` |
+| elapsed | `05:00:49` |
+| elapsed_s | 18 049 |
+| maxrss_gib | 201.56 GiB |
+| averss_gib | 184.94 GiB |
+| total_cpu_s | 6 755 958 s |
+| cpu_capacity_threads | 2 304 (12 × 1 × 192) |
+| cpu_cores_avg | 374.3 (31.19 per node) |
+| cpu_efficiency_pct | 16.25 % |
+| energy_j | 82 117 807 J (82.12 MJ, 22.81 kWh; 4.55 kW average over 18 049 s) |
+
+The two final restored images are `image_full_ampphase_di_m.NS.app.restored.fits`
+and `image_full_ampphase_di_m.NS.int.restored.fits` (392 MiB each); no `Traceback`
+appears in `logs/`, and the smoke check against `tests/data/smoke_reference_lotss.json`
+is `PASS` (mean 6.3188e-06 vs 6.2951e-06, abs 2.37e-08; std 0.0013145 vs 0.0013136,
+rel 0.06 %; p1/p99 abs 2.65e-06/2.73e-06; max rel 2.43 %).
+
+#### Output — Taille du répertoire de données
+
+`du -sb` total: **1 305.81 GiB** (`1 402 104 287 875` bytes; `du -sh` rounds to 1.3T).
+
+| Poste | Taille | Détail |
+| --- | ---: | --- |
+| MS après run | 472.13 GiB | 24 répertoires `.ms` (133 GiB à l'extraction ; colonnes/solutions ajoutées par le pipeline) |
+| Cache DDFacet | 511.91 GiB | 60 répertoires `*.ddfcache` |
+| `SOLSDIR` | 172.76 GiB | solutions et produits de calibration |
+| Images FITS intermédiaires | 133.68 GiB | 339 fichiers `*.fits` hors images restaurées finales |
+| Images restaurées finales | 0.76 GiB | 2 fichiers (392 MiB chacun) |
+| Solutions `.npz` | 13.98 GiB | `DDS*_merged.npz` / `*_smoothed.npz` |
+| CSV monitoring | 0.11 GiB | 36 fichiers : 12 `DDF_monitor`, 12 `DDF_io_monitor`, 12 `DDF_register` |
+| Logs | 0.13 GiB | `logs/` |
+| Autres | 0.35 GiB | DicoModel, parset, fichiers de contrôle |
+
+#### Output — Profil mémoire et I/O
+
+Pic mémoire surveillé par nœud : **169,4–189,9 GiB** (moyenne 180,4 GiB), sur
+`DDF_monitor` ; les CSV bruts restent dans le répertoire de run.
