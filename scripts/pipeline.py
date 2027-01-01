@@ -1391,10 +1391,11 @@ def scale_dicomodel(indico,outdico,catcher=None):
             f0 = np.exp(logf0)
 
             # different deconvmodes have slightly different dicomodels
-            # and wscms2 can be linear or asinh
-            if D['Type'] in ('WSCMS','WSCMS2'):
+            # and wscms2 and ddmsc can be linear or asinh
+            if D['Type'] in ('WSCMS','WSCMS2','DDMSC'):
                 comps = [c['SolsArray'] for scale in D['Comp'].values() for key,c in scale.items() if key!='NumComps']
-                if D['Type']=='WSCMS2' and D['GD']['WSCMS'].get('SignedLogBasis',False):
+                section = D['GD']['DDMSC' if D['Type']=='DDMSC' else 'WSCMS']
+                if D['Type']!='WSCMS' and section.get('SignedLogBasis',False):
                     iflux, ialpha = 0, 1
                 else:
                     # polynomial in frequency: all coefficients scale with the flux, the slope is ignored
