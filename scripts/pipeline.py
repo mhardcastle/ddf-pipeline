@@ -844,10 +844,10 @@ def ddf_image(
         runcommand += f' --DDMSC-LocalRMS={ddmsc_localrms} --DDMSC-LocalRMSStrength={ddmsc_localrmsstrength} --DDMSC-LocalRMSSig={ddmsc_localrmssig}'
 
         # Deconv-section knobs the hook reads that the base command doesn't emit.
-        # Peak/RMS overrides use the WSCMS STEP lists (fast early-stop defaults).
+        # Peak/RMS are shared with WSCMS (default: its STEP lists).
         runcommand += f' --Deconv-Gain={ddmsc_gain} --Deconv-AllowNegative={ddmsc_allow_negative}'
-        runcommand += f' --Deconv-PeakFactor {options["wscms_peakfactor"][STEP]}'
-        runcommand += f' --Deconv-RMSFactor={options["wscms_rms_factor"][STEP]}'
+        runcommand += f' --Deconv-PeakFactor {wscms_peakfactor}'
+        runcommand += f' --Deconv-RMSFactor={wscms_rms_factor}'
         # ddmsc_device is a pipeline-side stub for now: 0 = CPU/host backend.
         # GPU execution will be wired here (and in DDF) once supported.
 
