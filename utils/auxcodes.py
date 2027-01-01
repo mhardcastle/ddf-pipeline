@@ -46,6 +46,7 @@ from astropy.wcs import WCS
 import signal
 import pyregion
 import multiprocessing as mp
+import queue
 
 # these are small routines used by more than one part of the pipeline
 
@@ -345,8 +346,16 @@ def get_rms_map3(infilename,ds9region,outfilename,**kwargs):
     for direction,ds9region in enumerate(polylist):
         p=mp.Process(target=calc_facet_noise,args=(q,hduflat,direction,ds9region))
         p.start()
-    while mp.active_children():
-        direction,rmsval,facet=q.get()
+    # 'while mp.active_children()' can hang in rare cases, so auto-continue once all files are in, or raise
+    ndone=0
+    while ndone<len(polylist):
+        try:
+            direction,rmsval,facet=q.get(timeout=60)
+        except queue.Empty:
+            if not mp.active_children():
+                raise RuntimeError('Facet noise map: only %i of %i facets returned a result'%(ndone,len(polylist)))
+            continue
+        ndone+=1
         print('RMS = %s for direction %i'%(rmsval,direction))
         result+=facet
     template[0].data[0,0]=result

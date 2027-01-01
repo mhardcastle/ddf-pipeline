@@ -175,6 +175,15 @@ def stop(v=2):
         update_status(None,'Stopped')
     sys.exit(v)
 
+# valid values of 'exitafter'
+EXIT_STEPS=('wide','initial','dirin','dirin_di','bootstrap','phase','ampphase','ampphase_di','fullampphase','fulllow')
+
+def exit_after(step):
+    """Stop the pipeline here if the user set exitafter to this step."""
+    if o['exitafter'] == step:
+        warn(f'User specified exit after {step}')
+        stop(2)
+
 def logfilename(s,options=None):
     if options is None:
         options=o
@@ -433,9 +442,13 @@ def ddf_image(
     # HMP
     OuterSpaceTh=None,
 
+    # SSD3
+    ssd3_NLastCyclesDeconvAll=None,
+
     # WSCMS settings
     # allows the option for per pipeline-step scale adjustments
     wscms_MultiScaleBias=None,
+    wscms_scale_bias_mode=None,
     wscms_scale_density=None,
     wscms_scales=None,
     wscms_max_scale=None,
@@ -452,8 +465,6 @@ def ddf_image(
     wscms_local_rms_strength=None,
     wscms_local_rms_sig=None,
     wscms_signed_log_basis=None,
-    wscms_allow_refreeze=False,
-    wscms_refreeze_depth=None,
 
     # DDMSC (fast-deconv) settings. Mirrors the [DDMSC] section the DDFacet
     # DDMSC hook reads; ddmsc_device is a stub for a later GPU switch (0 = CPU).
@@ -534,6 +545,7 @@ def ddf_image(
 
     # pull default WSCMS settings from options if not specified
     if wscms_MultiScaleBias      is None: wscms_MultiScaleBias      = options['wscms_multiscale_bias']
+    if wscms_scale_bias_mode     is None: wscms_scale_bias_mode     = options['wscms_scale_bias_mode']
     if wscms_scale_density       is None: wscms_scale_density       = options['wscms_scale_density']
     if wscms_scales              is None: wscms_scales              = options['wscms_scales']
     if wscms_max_scale           is None: wscms_max_scale           = options['wscms_max_scale'][STEP]
@@ -644,8 +656,8 @@ def ddf_image(
 
     # Weight
     runcommand += f" --Weight-Robust {robust}"
-    if options['weight_beam_power'] and 'Weight-BeamPower' in keywords:
-        runcommand += ' --Weight-BeamPower=1'
+    if options['weight_beam_power'] and 'Weight-JonesPowerReweight' in keywords:
+        runcommand += ' --Weight-JonesPowerReweight=1'
     weight_col = "IMAGING_WEIGHT" if apply_weights else ("WEIGHT_SPECTRUM" if use_weightspectrum else "None")
     runcommand += f' --Weight-ColName="{weight_col}"'
 
@@ -664,27 +676,33 @@ def ddf_image(
         runcommand += f' --Selection-UVRangeKm=[{uvrange[0]},{uvrange[1]}]'
 
     # RIME
-    if do_decorr: runcommand +=  ' --RIME-DecorrMode=FT'
+    if do_decorr: runcommand +=  ' --RIME-DecorrMode=FT --RIME-DecorrLocation=Edge'
 
-    # CF
+    # CF: one w-plane per ~500 m
     runcommand += f" --CF-wmax {options['wmax']}"
-    runcommand +=  " --CF-Nw 100"
+    runcommand += f" --CF-Nw {int(options['wmax']//500) or 200}"
 
     # Beam (version-compat shims live with the Beam flag they guard)
     runcommand +=  " --Beam-CenterNorm=1"
     runcommand += f" --Beam-Model={options['BeamModel']}"
     runcommand +=  " --Beam-NBand 1"
     if 'Beam-PhasedArrayMode' in keywords: # incompatible change
-        runcommand += ' --Beam-PhasedArrayMode=A'
+        runcommand += f" --Beam-PhasedArrayMode={options['beam_mode']}"
     else:
-        runcommand+=' --Beam-LOFARBeamMode=A'
+        runcommand += f" --Beam-LOFARBeamMode={options['beam_mode']}"
     if 'Beam-At' in keywords: runcommand += f' --Beam-At={options["beam_at"]}'
-    if smooth: runcommand += ' --Beam-Smooth=1'
+    if smooth:
+        runcommand += ' --Beam-Smooth=1'
+        
+        if 'Beam-SmoothFacetNorm' in keywords:
+            runcommand += ' --Beam-SmoothFacetNorm=1'
+        else:
+            warn('No --Beam-SmoothFacetNorm found, flux-scale likely wrong')
 
     # Freq
     runcommand += " --Freq-NDegridBand 1"
     if cubemode or polcubemode:
-        # number of slices equals number of distinct freqs in data
+        # cubemode: one slice per distinct freq in the data; polcubemode (MSs of a single freq): one slice per channel
         freqs=[]
         mss=[l.rstrip() for l in open(mslist).readlines()]
         for ms in mss:
@@ -693,7 +711,7 @@ def ddf_image(
                 if freq not in freqs:
                     freqs.append(freq)
 
-        n_cube_slices = len(freqs)
+        n_cube_slices = endchan - startchan if polcubemode else len(freqs)
         
         if cubemode:    runcommand += f' --Output-Cubes I --Freq-NBand={n_cube_slices}'
         if polcubemode: runcommand += f' --Output-Cubes=dD --RIME-PolMode=IQU --Output-Mode=Dirty --Freq-NBand={n_cube_slices} --Selection-ChanStart={startchan} --Selection-ChanEnd={endchan}'
@@ -741,9 +759,16 @@ def ddf_image(
         if cleanmode == 'SSD3':
             runcommand += ' --SSDClean-ConvFFTSwitch 500'
             if options['use_splitisland']: runcommand += f' --SSD3-MaxIslandSize={options["splitisland_size"]}'
+            runcommand += ' --SSD3-NPixEnlargeIslands auto' # overlap between split islands
             runcommand += f" --SSD3-InitType {options['ssd3_init_type'].replace(' ', '')}"
             runcommand += ' --SSD3-NLookBackModels 0'
-            runcommand += ' --SSD3-NLastCyclesDeconvAll 1'
+
+            # This setting deconvs all islands, also those below the stopping flux.
+            # Fine for longer runs, but don't enable if the run only has 1 major cycle.
+            if ssd3_NLastCyclesDeconvAll is None: 
+                ssd3_NLastCyclesDeconvAll = int(majorcycles > 1)
+
+            runcommand += f' --SSD3-NLastCyclesDeconvAll {ssd3_NLastCyclesDeconvAll}'
             runcommand += ' --SSD3-AllowFacetOverlap 0'
             runcommand += ' --SSD3-RunSimpleClean 0'
             runcommand += ' --SSD3-PropagatePrevGen 1'
@@ -752,13 +777,19 @@ def ddf_image(
             runcommand += ' --GAClean-NMaxGen 30'
             runcommand += ' --GAClean-NSourceKin 30'
             runcommand += ' --MultiSliceDeconv-HyperSmooth 3.0'
+
             # GA only on islands within this size range (pixels across); the others keep their initial model
-            if options['ga_island_size'] not in (None, "", "None") and 'SSD3-GAIslSize' in keywords:
+            if options['ga_island_size'] not in (None, "", "None"):
                 runcommand += f' --SSD3-GAIslSize={str(options["ga_island_size"]).replace(" ", "")}'
-            # noise map for the WSCMS2 init (feeds its asinh normalization)
-            # islands are bounded by SSD3's automask threshold, so LocalRMSSig is left out
-            runcommand += f' --WSCMS-LocalRMS=1 --WSCMS-LocalRMSStrength={float(wscms_local_rms_strength)}'
-             
+
+            # local noise map, used by the WSCMS2 and NNLS inits for asinh scaling
+            if 'WSCMS2' in options['ssd3_init_type'] or 'NNLS' in options['ssd3_init_type']:
+                runcommand += f' --WSCMS-LocalRMS=1 --WSCMS-LocalRMSStrength={float(wscms_local_rms_strength)}'
+
+            # pass other values onto the wscms2-init
+            if 'WSCMS2' in options['ssd3_init_type']:
+                runcommand += f' --WSCMS-MultiScaleBias={wscms_MultiScaleBias} --WSCMS-ScaleBiasMode={wscms_scale_bias_mode}'
+
     ########################
     #### WSCMS / WSCMS2 ####
     ########################
@@ -775,9 +806,6 @@ def ddf_image(
         runcommand += f' --WSCMS-AutoMask={automask}'
         if automask:
             runcommand += f' --WSCMS-AutoMaskRMSFactor={wscms_automask_rms_factor}'
-            # if majorcycles is 0 or 1, disable forcelast, since that would fire freeze instantly.
-            if majorcycles <= 1:
-                runcommand += ' --WSCMS-AutoMaskForceLast=False'
         if wscms_rescue_rms_factor is not None: runcommand += f' --WSCMS-RescueRMSFactor={float(wscms_rescue_rms_factor)}'
 
         runcommand += f' --WSCMS-NegModelMode={int(wscms_neg_model_mode)}'
@@ -789,13 +817,8 @@ def ddf_image(
 
         # frequency-axis behaviour
         runcommand += ' --WSCMS-NumFreqBasisFuncs=2'
-        if cleanmode == 'WSCMS2' and wscms_signed_log_basis:
-            runcommand += ' --WSCMS-SignedLogBasis=1'
-
-        # handle refreeze
-        if wscms_allow_refreeze:
-            runcommand += ' --WSCMS-AllowRefreeze=True'
-        if wscms_refreeze_depth is not None: runcommand += f' --WSCMS-RefreezeDepth={wscms_refreeze_depth}'
+        if cleanmode == 'WSCMS2':
+            runcommand += f' --WSCMS-SignedLogBasis={int(wscms_signed_log_basis)} --WSCMS-ScaleBiasMode={wscms_scale_bias_mode}'
 
     ############################
     #### DDMSC (fast-deconv) ###
@@ -1182,7 +1205,7 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
 
             # check for option to stop pdb call and use it if present
 
-            if 'DebugPdb' in keywords:
+            if 'Actions-DebugPdb' in keywords:
                 runcommand+=' --DebugPdb=0'
 
             if "Actions-NChains" in keywords:
@@ -1223,11 +1246,11 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
                     runcommand += f" --BeamModel {options['BeamModel']}"
                 print(f"keywords={keywords}")
                 if 'Beam-PhasedArrayMode' in keywords: # incompatible change
-                    runcommand+=' --PhasedArrayMode=A'
+                    runcommand += f" --PhasedArrayMode={options['beam_mode']}"
                 else:
-                    runcommand += ' --LOFARBeamMode=A'
+                    runcommand += f" --LOFARBeamMode={options['beam_mode']}"
                 runcommand += ' --DDFCacheDir='+cache_dir
-                if 'BeamAt' in keywords:
+                if 'Beam-BeamAt' in keywords:
                     runcommand += f' --BeamAt={options["beam_at"]}'
 
                 if clusterfile is not None:
@@ -1248,20 +1271,22 @@ def killms_data_serial(imagename,mslist,outsols,clusterfile=None,colname='CORREC
 
                 _,_,ModelColName,_=DISettings
 
+                # solution intervals of this MS only: do not overwrite dt and NChanSols, the next MSs would reuse them
+                dt_ms, NChanSols_ms = dt, NChanSols
                 if not options['dryrun'] or os.path.isfile(f):
                     print(socket.gethostname(),f,colname,ModelColName)
                     _,dt_give,_,n_df_give=give_dt_dnu(f,
                                             DataCol=colname,
                                             ModelCol=ModelColName,
                                             T=10.)
-                    if dt is None:
-                        dt=dt_give
-                    if NChanSols is None:
-                        NChanSols=n_df_give
+                    if dt_ms is None:
+                        dt_ms=dt_give
+                    if NChanSols_ms is None:
+                        NChanSols_ms=n_df_give
                 else:
-                    if dt is None: dt=1.0
-                    if NChanSols is None: NChanSols=1
-                runcommand += f" --dt {dt+1e-4} --NChanSols {NChanSols}"
+                    if dt_ms is None: dt_ms=1.0
+                    if NChanSols_ms is None: NChanSols_ms=1
+                runcommand += f" --dt {dt_ms+1e-4} --NChanSols {NChanSols_ms}"
 
             try:
                 Register.register("[killMS ms%i] %s"%(iFile,outsols),"Calibration")
@@ -1335,6 +1360,66 @@ def mask_dicomodel(indico,maskname,outdico,catcher=None,filterneg=True):
     result = outdico.split(".")[0]
     if comm is not None and size > 1:
         comm.bcast(result, root=0)
+    return result
+
+def scale_dicomodel(indico,outdico,catcher=None):
+    # The bootstrap changes the flux scale of the data, so a model made before it has to be scaled too.
+    # Components are stored as flux*(freq/RefFreq)**alpha.
+    if catcher: catcher.check()
+
+    result = outdico.split(".")[0]
+    should_run, comm, size, rank = _mpi_rank0_guard()
+    if should_run:
+        # dont overwrite model
+        if o['restart'] and os.path.isfile(outdico):
+            warn('File '+outdico+' already exists, skipping scaling of the model')
+        elif not o['dryrun']:
+            m = MSList(o['mslist'])
+
+            # file depends on if the mode was 'rfs' or 'classic'
+            resfile='crossmatch-results_rfs.npy' if o['bootstrap_method']=='rfs' else 'crossmatch-results-2.npy'
+
+            freqs, factors = [], []
+            for obsid in sorted(set(m.obsids)):
+                # bootstrap.py saves the factors in frequency order
+                freqs += sorted(f for f, ob in zip(m.freqs, m.obsids) if ob == obsid)
+                factors += list(np.load(obsid + resfile)[:, 0])
+
+            # load the dicomodel
+            D = MyPickle.Load(indico)
+            slope, logf0 = np.polyfit(np.log(np.array(freqs)/D['RefFreq']), np.log(factors), 1)
+            f0 = np.exp(logf0)
+
+            # different deconvmodes have slightly different dicomodels
+            # and wscms2 can be linear or asinh
+            if D['Type'] in ('WSCMS','WSCMS2'):
+                comps = [c['SolsArray'] for scale in D['Comp'].values() for key,c in scale.items() if key!='NumComps']
+                if D['Type']=='WSCMS2' and D['GD']['WSCMS'].get('SignedLogBasis',False):
+                    iflux, ialpha = 0, 1
+                else:
+                    # polynomial in frequency: all coefficients scale with the flux, the slope is ignored
+                    iflux, ialpha = slice(None), None
+            else:
+                names = list(D['SolveParam'])
+                iflux = names.index('S' if D['Type']=='SSD' else 'Poly0')
+                alpha = 'Alpha' if D['Type']=='SSD' else 'Poly1'
+                ialpha = names.index(alpha) if alpha in names else None
+                if D['Type']=='SSD3':
+                    comps=[D['Comp']['Vals']] # one array (parameter,x,y)
+                else:
+                    comps=[v for c in D['Comp'].values() for v in c['Vals']]
+
+            for c in comps:
+                c[iflux] *= f0
+                if ialpha is not None and len(c) > ialpha: c[ialpha] += slope * (c[iflux] != 0)
+
+            # write the new dicomodel
+            MyPickle.Save(D,outdico)
+            report(f"Scaled {indico} with the bootstrap factors: flux x {f0:.3f}, spectral index {slope:+.3f}")
+
+    if comm is not None and size > 1:
+        comm.Barrier()
+
     return result
 
 def rmtglob(path):
@@ -1787,6 +1872,7 @@ def subtractOuterSquare(o, mpiManager=None):
             phasecenter=o['phasecenter'],
             majorcycles=2,
             peakfactor=0.001,
+            ssd3_NLastCyclesDeconvAll=0,
             cleanmask=extmask,
             use_dicomodel=False,
             normalization=o['normalize'][2],
@@ -1804,7 +1890,7 @@ def subtractOuterSquare(o, mpiManager=None):
 
     external_mask='wide_external_mask.fits'
     make_external_mask(external_mask,'image_full_wide.dirty.fits',use_tgss=True,clobber=False)
-    wide_mask_name = make_mask('image_full_wide.app.restored.fits',o['wide_threshold'],external_mask=external_mask,catcher=catcher)
+    wide_mask_name = make_mask('image_full_wide.app.restored.fits',o['wide_threshold'],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][0] else None
     scatter_if_set(mpiManager, wide_mask_name)
     
     ddf_image('image_full_wide_im', o['mslist'],
@@ -1818,7 +1904,8 @@ def subtractOuterSquare(o, mpiManager=None):
             majorcycles=1,
             previous_image='image_full_wide.app.restored.fits',
             peakfactor=0.001,
-            cleanmask='image_full_wide.app.restored.fits.mask.fits',
+            ssd3_NLastCyclesDeconvAll=0,
+            cleanmask=wide_mask_name,
             use_dicomodel=True,
             dicomodel_base='image_full_wide',
             reuse_psf=True,
@@ -1838,12 +1925,16 @@ def subtractOuterSquare(o, mpiManager=None):
     # predict outside the central rectangle
     NpixMaskSquare = int(np.floor(0.95*o['imsize']*o['cellsize']/o['wide_cell']))
 
+    # DATA_SUB first holds the predicted outer sources (HasPredicted), and then the subtracted data (HasSubtracted)
     FileHasPredicted='image_full_wide_predict.HasPredicted'
-    do_predict = not (o['restart'] and os.path.isfile(FileHasPredicted))
+    FileHasSubtracted='image_full_wide_predict.HasSubtracted'
+    do_subtract = not (o['restart'] and os.path.isfile(FileHasSubtracted))
+    do_predict = do_subtract and not (o['restart'] and os.path.isfile(FileHasPredicted))
     if USE_MPI:
+        do_subtract = MPI.COMM_WORLD.bcast(do_subtract, root=0)
         do_predict = MPI.COMM_WORLD.bcast(do_predict, root=0)
     if not do_predict:
-        warn(f'File {FileHasPredicted} already exists, skipping Predict step')
+        warn(f'File {FileHasPredicted if do_subtract else FileHasSubtracted} already exists, skipping Predict step')
     else:
         ddf_image('image_full_wide_predict', o['full_mslist'],
                   cleanmode=o['cleanmode'],
@@ -1859,11 +1950,11 @@ def subtractOuterSquare(o, mpiManager=None):
                   #automask_threshold=o['thresholds'][1],
                   #ddsols='wide_killms_p1',
                   #applysols='AP'
-                  cleanmask='image_full_wide.app.restored.fits.mask.fits',
+                  cleanmask=wide_mask_name,
                   use_dicomodel=True,
                   dicomodel_base='image_full_wide_im',
                   #normalization=o['normalize'][0],
-                  #uvrange=wide_uvrange,
+                  uvrange=wide_uvrange,
                   apply_weights=False,
                   use_weightspectrum=o['use_weightspectrum'],
                   catcher=catcher,
@@ -1877,13 +1968,12 @@ def subtractOuterSquare(o, mpiManager=None):
 
 
     # subtract predicted visibilities
-    FileHasSubtracted='image_full_wide_predict.HasSubtracted'
-    do_subtract = not (o['restart'] and os.path.isfile(FileHasSubtracted))
-    if USE_MPI:
-        do_subtract = MPI.COMM_WORLD.bcast(do_subtract, root=0)
     if not do_subtract:
         warn(f'File {FileHasSubtracted} already exists, skipping subtract vis step')
     elif not o['dryrun']:
+        # This overwrites the prediction, MS by MS. If it gets interrupted, a restart has to predict again,
+        # otherwise it could subtract twice
+        os.system(f"rm -f {FileHasPredicted} _has_predicted_OK.image_full_wide_predict.info")
         subtract_vis(mslist=o['full_mslist'],colname_a=colname,colname_b="DATA_SUB",out_colname="DATA_SUB",
                      mpiManager=mpiManager, mslist_str='full_mslist')
         os.system(f"touch {FileHasSubtracted}")
@@ -1901,7 +1991,8 @@ def subtractOuterSquare(o, mpiManager=None):
               majorcycles=1,
               previous_image='image_full_wide_im.app.restored.fits',
               peakfactor=0.001,
-              cleanmask='image_full_wide.app.restored.fits.mask.fits',
+              ssd3_NLastCyclesDeconvAll=0,
+              cleanmask=wide_mask_name,
               use_dicomodel=False,
               reuse_psf=True,
               normalization=o['normalize'][2],
@@ -1954,6 +2045,10 @@ def main(o):
         o=MyPickle.Load("ddf-pipeline.last")
     print(f"{o}")
 
+    # first look at if the user specified a 'exitafter'
+    if o['exitafter'] is not None and o['exitafter'] not in EXIT_STEPS:
+        die(f"Unknown exitafter step '{o['exitafter']}', choose from: {', '.join(EXIT_STEPS)}")
+
 
     lCat=[]
     if ((o['tgss'] is not None) and ('$$' in o['tgss'])):
@@ -1992,6 +2087,8 @@ def main(o):
         killms_uvrange[0]=o['solutions_uvmin']
     if o['mslist'] is None:
         die('MS list must be specified')
+    if o['polcubes'] and USE_MPI: # stop here, and not after the whole calibration
+        die('polcubes is not implemented for MPI yet')
 
     # In dryrun mode, create placeholder mslist files so the pipeline doesn't crash
     # They contain a single dummy MS name for command printing.
@@ -2154,9 +2251,6 @@ def main(o):
             if f not in keep:
                 mvglob(f,o['archive_dir'])
 
-        if o['exitafter'] == 'cleanup':
-            warn('User specified exit after cleanup')
-            stop(2)
 
 
     mpi_manager.Print("EEE")
@@ -2218,10 +2312,26 @@ def main(o):
         #NPixSmall=int(o['imsize']/float(ReduceFactor))
         #o['imsize']=NPixSmall
         #o['ndir']=int(o['ndir']/float(ReduceFactor))
-        if o['exitafter'] == 'wide':
-            warn('User specified exit after wide field source subtraction')
-            stop(2)
+        exit_after('wide')
     
+    def next_mask(image, step, threshold=None):
+        """Make the mask for the next step from image's restored map.
+        step indexes the per-step [masking] lists.
+        """
+
+        # Returns None if use_external_mask[step] is off.
+        if not o['use_external_mask'][step]:
+            return None
+
+        # allow threshold override
+        if threshold is None:
+            threshold = o['thresholds'][step]
+
+        # make the mask
+        mask = make_mask(f'{image}.app.restored.fits', threshold, external_mask=external_mask, catcher=catcher)
+        scatter_if_set(MPI_Manager, mask)
+        return mask
+
     # start of 'Big If' for reducing multiple datasets with a pre-made sky model
     mpi_manager.Print("Start the real stuff")
     if o['basedicomodel'] is None:
@@ -2295,13 +2405,7 @@ def main(o):
         
         # make a mask from the final image
         separator("Make mask for next iteration")
-        CurrentMaskName=make_mask('image_dirin_SSD.app.restored.fits',
-                                  o['thresholds'][0],
-                                  external_mask=external_mask,
-                                  catcher=catcher) if o['use_external_mask'][0] else None
-
-        if MPI_Manager.UseMPI:
-            scatter_if_set(MPI_Manager, CurrentMaskName)
+        CurrentMaskName=next_mask('image_dirin_SSD', step=0)
 
         separator("Continue deconvolution")
         CurrentBaseDicoModelName=ddf_image('image_dirin_SSD_m', o['mslist'],
@@ -2327,9 +2431,7 @@ def main(o):
                   mpiManager=MPI_Manager,
         )
 
-        if o['exitafter'] == 'initial':
-            warn('User specified exit after initial image')
-            stop(2)
+        exit_after('initial')
 
 
         #########################
@@ -2385,9 +2487,7 @@ def main(o):
                   mpiManager=MPI_Manager,
         )
 
-        if o['exitafter'] == 'dirin':
-            warn('User specified exit after image_dirin.')
-            stop(2)
+        exit_after('dirin')
 
         if not o['skip_di']:
             separator("DI CAL")
@@ -2440,11 +2540,7 @@ def main(o):
 
             # From HEAD: re-make the mask on the DI-corrected image before continuing
             separator("Make mask for next iteration")
-            CurrentMaskName=make_mask('image_dirin_SSD_m_c_di.app.restored.fits',
-                                    o['thresholds'][0],
-                                    external_mask=external_mask,
-                                    catcher=catcher) if o['use_external_mask'][0] else None
-            scatter_if_set(MPI_Manager, CurrentMaskName)
+            CurrentMaskName=next_mask('image_dirin_SSD_m_c_di', step=0)
 
             CurrentBaseDicoModelName=ddf_image('image_dirin_SSD_m_c_di_m', o['mslist'],
                       cleanmode=o['cleanmode'],
@@ -2473,15 +2569,9 @@ def main(o):
 
             # make a mask from the full-res image
             separator("Make mask for next iteration")
-            CurrentMaskName=make_mask('image_dirin_SSD_m_c_di_m.app.restored.fits',
-                                    o['thresholds'][1],
-                                    external_mask=external_mask,
-                                    catcher=catcher) if o['use_external_mask'][1] else None
+            CurrentMaskName=next_mask('image_dirin_SSD_m_c_di_m', step=1)
 
-            scatter_if_set(MPI_Manager, CurrentMaskName)
-            if o['exitafter'] == 'dirin_di':
-                warn('User specified exit after image_dirin with DI calibration.')
-                stop(2)
+            exit_after('dirin_di')
 
 
 
@@ -2519,9 +2609,10 @@ def main(o):
             if bootstrap_status is not None:
                 die('bootstrap failed: ' + bootstrap_status)
             colname=colname+'_SCALED' # DI corrected, scaled
-            if o['exitafter'] == 'bootstrap':
-                warn('User specified exit after bootstrap.')
-                stop(2)
+            exit_after('bootstrap')
+
+            CurrentBaseDicoModelName=scale_dicomodel(f'{CurrentBaseDicoModelName}.DicoModel',f'{CurrentBaseDicoModelName}_scaled.DicoModel',catcher=catcher)
+            MPI_Manager.scpScatter(f"{CurrentBaseDicoModelName}.DicoModel")
 
         separator("PhaseOnly deconv")
         print('Smoothing is',o['smoothing'],'Current DDkMS name is',CurrentDDkMSSolName)
@@ -2532,7 +2623,7 @@ def main(o):
                   robust=o['image_robust'],
                   phasecenter=o['phasecenter'],
                   majorcycles=2,
-                  previous_image='image_dirin_SSD_m_c_di_m.app.restored.fits',
+                  previous_image=('image_dirin_SSD_m_c_di_m.app.restored.fits' if not o['skip_di'] else 'image_dirin_SSD_m_c.app.restored.fits'),
                   peakfactor=0.001,
                   cleanmask=CurrentMaskName,
                   ddsols=CurrentDDkMSSolName,
@@ -2549,14 +2640,11 @@ def main(o):
         )
 
 
-        if o['exitafter'] == 'phase':
-            warn('User specified exit after phase-only deconvolution.')
-            stop(2)
+        exit_after('phase')
 
         separator("Mask for deeper deconv")
-        CurrentMaskName=make_mask('image_phase1.app.restored.fits',o['thresholds'][1],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][1] else None
-        scatter_if_set(MPI_Manager, CurrentMaskName)
-        CurrentBaseDicoModelName=mask_dicomodel('image_phase1.DicoModel',CurrentMaskName if o['use_external_mask'][1] else None,'image_phase1_masked.DicoModel',catcher=catcher)
+        CurrentMaskName=next_mask('image_phase1', step=1)
+        CurrentBaseDicoModelName=mask_dicomodel('image_phase1.DicoModel',CurrentMaskName,'image_phase1_masked.DicoModel',catcher=catcher)
         MPI_Manager.scpScatter(f"{CurrentBaseDicoModelName}.DicoModel")
 
         separator("DD calibration")
@@ -2597,14 +2685,11 @@ def main(o):
                   mpiManager=MPI_Manager,
         )
 
-        if o['exitafter'] == 'ampphase':
-            warn('User specified exit after amp-phase deconvolution.')
-            stop(2)
+        exit_after('ampphase')
 
         separator("Make Mask")
-        CurrentMaskName=make_mask('image_ampphase1.app.restored.fits',o['thresholds'][1],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][1] else None
-        scatter_if_set(MPI_Manager, CurrentMaskName)
-        CurrentBaseDicoModelName=mask_dicomodel('image_ampphase1.DicoModel',CurrentMaskName if o['use_external_mask'][1] else None,'image_ampphase1m_masked.DicoModel',catcher=catcher)
+        CurrentMaskName=next_mask('image_ampphase1', step=1)
+        CurrentBaseDicoModelName=mask_dicomodel('image_ampphase1.DicoModel',CurrentMaskName,'image_ampphase1m_masked.DicoModel',catcher=catcher)
         MPI_Manager.scpScatter(f"{CurrentBaseDicoModelName}.DicoModel")
 
         if not o['skip_di']:
@@ -2685,9 +2770,7 @@ def main(o):
                       mpiManager=MPI_Manager,
             )
 
-            if o['exitafter'] == 'ampphase_di':
-                warn('User specified exit after amp-phase plus DI deconvolution.')
-                stop(2)
+            exit_after('ampphase_di')
 
 
         # small mslist cache not needed from this point so clear it to
@@ -2720,9 +2803,8 @@ def main(o):
 
         if not o['skip_di']:
             separator("Make Mask")
-            CurrentMaskName=make_mask('image_ampphase1_di.app.restored.fits',o['thresholds'][1],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][1] else None
-            scatter_if_set(MPI_Manager, CurrentMaskName)
-            CurrentBaseDicoModelName=mask_dicomodel('image_ampphase1_di.DicoModel',CurrentMaskName if o['use_external_mask'][1] else None,'image_ampphase1_di_masked.DicoModel',catcher=catcher)
+            CurrentMaskName=next_mask('image_ampphase1_di', step=1)
+            CurrentBaseDicoModelName=mask_dicomodel('image_ampphase1_di.DicoModel',CurrentMaskName,'image_ampphase1_di_masked.DicoModel',catcher=catcher)
             MPI_Manager.scpScatter(f"{CurrentBaseDicoModelName}.DicoModel")
             CurrentImageName= 'image_ampphase1_di'
         else:
@@ -2853,7 +2935,7 @@ def main(o):
             robust=o['final_robust'],
             phasecenter=o['phasecenter'],
             majorcycles=0,
-            previous_image=('image_ampphase1_di.app.restored.fits' if not o['skip_di'] else 'image_ampphase1.app.restored.fits'),
+            previous_image=None if o['basedicomodel'] else ('image_ampphase1_di.app.restored.fits' if not o['skip_di'] else 'image_ampphase1.app.restored.fits'),
             peakfactor=0.001,
             cleanmask=CurrentMaskName,
             ddsols=CurrentDDkMSSolName,
@@ -2872,13 +2954,10 @@ def main(o):
             **ddf_kw
     )
 
-    if o['exitafter'] == 'fullampphase':
-        warn('User specified exit after image_ampphase.')
-        stop(2)
+    exit_after('fullampphase')
 
     separator("MakeMask")
-    CurrentMaskName=make_mask(ImageName+'.app.restored.fits',o['thresholds'][2],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][2] else None
-    scatter_if_set(MPI_Manager, CurrentMaskName)
+    CurrentMaskName=next_mask(ImageName, step=2)
 
     separator("Finish Deconvolution AP (full mslist)")
     if not o['skip_di']:
@@ -2915,10 +2994,9 @@ def main(o):
     )
 
     separator("MakeMask")
-    CurrentMaskName=make_mask(ImageName+'.app.restored.fits',o['thresholds'][2],external_mask=external_mask,catcher=catcher) if o['use_external_mask'][2] else None
-    CurrentBaseDicoModelName=mask_dicomodel(ImageName+'.DicoModel',CurrentMaskName if o['use_external_mask'][2] else None,ImageName+'_masked.DicoModel',catcher=catcher)
+    CurrentMaskName=next_mask(ImageName, step=2)
+    CurrentBaseDicoModelName=mask_dicomodel(ImageName+'.DicoModel',CurrentMaskName,ImageName+'_masked.DicoModel',catcher=catcher)
     MPI_Manager.scpScatter(f"{CurrentBaseDicoModelName}.DicoModel")
-    scatter_if_set(MPI_Manager, CurrentMaskName)
             
     separator("DD Calibration (full mslist)")
     CurrentDDkMSSolName=killms_data(ImageName,
@@ -3009,6 +3087,7 @@ def main(o):
                 smooth=True,
                 catcher=catcher,
                 STEP=3,
+                wscms_automask_rms_factor=o['wscms_automask_rms_factor'][3] or o['low_threshold'],
                 mpiManager=MPI_Manager,
                 **ddf_kw,
         )
@@ -3041,6 +3120,7 @@ def main(o):
                   smooth=True,
                   catcher=catcher,
                   STEP=3,
+                  wscms_automask_rms_factor=o['wscms_automask_rms_factor'][3] or o['low_threshold'],
                   mpiManager=MPI_Manager,
                   **ddf_kw,
         )
@@ -3095,6 +3175,7 @@ def main(o):
                 smooth=True,
                 catcher=catcher,
                 STEP=3,
+                wscms_automask_rms_factor=o['wscms_automask_rms_factor'][3] or o['low_threshold'],
                 mpiManager=MPI_Manager,
                 **ddf_kw,
         )
@@ -3110,9 +3191,7 @@ def main(o):
                 make_external_mask(external_mask,'image_full_ampphase.app.restored.fits',use_tgss=True,clobber=False,extended_use='full-mask-high.fits')
 
     # ##########################################################
-    if o['exitafter'] == 'fulllow':
-        warn('User specified exit after full low.')
-        stop(2)
+    exit_after('fulllow')
 
     # before starting the final image, run the download thread if needed
     if o['method'] is not None:
@@ -3147,7 +3226,7 @@ def main(o):
             robust=o['final_robust'],
             phasecenter=o['phasecenter'],
             majorcycles=1,
-            previous_image='image_full_ampphase_di_m.app.restored.fits',
+            previous_image=('image_full_ampphase_di_m.app.restored.fits' if not o['skip_di'] else 'image_full_ampphase_m.app.restored.fits'),
             peakfactor=0.001,
             cleanmask=CurrentMaskName,
             ddsols=CurrentDDkMSSolName,
@@ -3162,7 +3241,6 @@ def main(o):
             smooth=True,
             catcher=catcher,
             STEP=3,
-            wscms_allow_refreeze=True,
             mpiManager=MPI_Manager,
             **ddf_kw
     )
@@ -3213,8 +3291,6 @@ def main(o):
                                                   catcher=catcher)
 
     if o['polcubes']:
-        # TODO mpi
-        raise NotImplementedError('Pol cubes not implemented yet')
         if o['clearcache_end']:
             full_clearcache(o)
         from do_polcubes import do_polcubes

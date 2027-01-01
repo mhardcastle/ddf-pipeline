@@ -22,8 +22,12 @@ except ImportError:
 import pyrap.tables as pt
 import numpy as np
 from scipy.interpolate import InterpolatedUnivariateSpline
+from scipy.ndimage import map_coordinates
 import shutil
+import astropy.units as u
+from astropy.coordinates import SkyCoord
 from astropy.io import fits
+from astropy.wcs import WCS
 
 LOCAL_DEV = os.environ.get("DDF_LOCAL_DEV", "0") == "1"
 if not LOCAL_DEV:
@@ -40,6 +44,68 @@ def logfilename(s):
         return o['logging']+'/'+s 
     else:
         return None
+
+def mean_image(filenames,outname,phasecenter=None):
+    # Mean of the images.
+    # In co-deconvolution mode with multiple ms, each bootstrap image is at each ms' own un-rephased phasecenter to lessen beam effect. 
+    # We therefore need to mosaic them onto the phasecenter. For now, we use a simple unweighted average.
+    
+    hdus = fits.open(filenames[0])
+    header = hdus[0].header
+
+    # if phasecenter is given, use it
+    if phasecenter is not None:
+        c = SkyCoord(phasecenter[0], phasecenter[1], unit=(u.hourangle, u.deg))
+        header['CRVAL1'] = c.ra.deg
+        header['CRVAL2'] = c.dec.deg
+
+    wcs = WCS(header).celestial
+    ny, nx = hdus[0].data.shape[-2:]
+    total = np.zeros((ny, nx))
+    count = np.zeros((ny, nx), dtype=int)
+    ra, dec = wcs.pixel_to_world_values(*np.meshgrid(np.arange(nx), np.arange(ny)))
+
+    # loop over all the different files, and align them
+    for filename in filenames:
+        with fits.open(filename) as hdu:
+            x, y = WCS(hdu[0].header).celestial.world_to_pixel_values(ra, dec)
+            image = map_coordinates(hdu[0].data[0, 0], [y, x], order=1, cval=np.nan)
+        inside = np.isfinite(image)
+        total[inside] += image[inside]
+        count[inside] += 1
+
+    hdus[0].data[0, 0] = total / np.maximum(count, 1)
+    hdus.writeto(outname)
+
+def di_amplitude_ratio(ms,rawcolname,dicolname,nchunk=20,chunksize=10000):
+    # How much the DI step has changed the amplitudes of this ms; median(|DI corrected| / |raw|)
+    # Reading the full ms is slow, so we only use a couple chunks.
+
+    ratios = []
+    with pt.table(ms, readonly=True, ack=False) as t:
+        nrow = min(chunksize, t.nrows())
+        starts = np.linspace(0, t.nrows() - nrow, nchunk).astype(int)
+
+        # loop over the blocks
+        for start in np.unique(starts):
+            raw = np.abs(t.getcol(rawcolname, start, nrow))
+            di = np.abs(t.getcol(dicolname, start, nrow))
+            flag = t.getcol('FLAG', start, nrow)
+            ant1 = t.getcol('ANTENNA1', start, nrow)
+            ant2 = t.getcol('ANTENNA2', start, nrow)
+
+            # leave out flagged and empty data, autocorrelations, and XY and YX
+            good = ~flag & (raw > 0) & (di > 0)
+            good[ant1 == ant2] = False
+            good[:, :, 1:-1] = False
+
+            ratios.append(di[good] / raw[good])
+
+    ratio = np.median(np.concatenate(ratios))
+    if not np.isfinite(ratio):
+        die(f'No unflagged data to compare {rawcolname} and {dicolname} in {ms}')
+
+    return ratio
 
 def run_bootstrap_mpi(MPI_Manager,o):
     ListJobs=[]
@@ -205,7 +271,8 @@ def run_bootstrap(o):
         if boot_cleanmode in ('WSCMS', 'WSCMS2', 'HMP'):
             external_mask=None
         else:
-            external_mask='bootstrap_external_mask.fits'
+            # one mask per pointing
+            external_mask='bootstrap_external_mask_'+obsid+'.fits'
             make_external_mask(external_mask,'image_bootstrap_'+obsid+'_init.dirty.fits',use_tgss=True,clobber=False,cellsize='bootstrap_cell' if o['bootstrap_psf_arcsec'] is not None else 'low_cell',options=o)
 
         # Deep clean with the external mask (if any) and automasking
@@ -231,6 +298,8 @@ def run_bootstrap(o):
                   rfi_filter_th=None,
                   smooth=True,
                   cubemode=True,
+                  wscms_rms_factor=3.0,
+                  wscms_local_rms_sig=5.0,
                   wscms_peakfactor=0.01,
                   wscms_rescue_rms_factor=5.0,
                   wscms_max_scale=128,
@@ -325,8 +394,11 @@ def run_bootstrap(o):
                      f'--anchor-name {band} --output-dir "{outdir}" '
                      f'--save-correction-factors --save-csv --output-name {band} '
                      f'--seed 0 --minimum-position-error 1.5 '
-                     f'--minimum-frequency-spacing {2e6:.1f} '
+                     f'--minimum-frequency-spacing {1e6:.1f} '
                      f'--unit-fallback --spatial-filter')
+
+                # sources that were not cleaned have wrong integrated fluxes, so RFS only gets the ones on the clean model
+                cmd += f' --model-image "{os.path.abspath("image_bootstrap_"+obsid+".int.model.fits")}"'
 
                 if o['rfs_catalog_dir'] is not None:
                     cmd += f' --reference-dir "{os.path.abspath(o["rfs_catalog_dir"])}"'
@@ -434,6 +506,18 @@ def run_bootstrap(o):
             # InterpolatedUS gives us linear interpolation between points
             # and extrapolation outside it
             spl = InterpolatedUnivariateSpline(freqs, scale, k=1)
+
+            # The factors are measured on the DI corrected data. The DI amplitudes have already changed the flux scale of
+            # each pointing, so the raw data (SCALED_DATA) also need the change made by the DI step
+            rawspl = spl
+            rawcolname = 'DATA_SUB' if o['do_wide'] else o['colname']
+            if colname=='DATA_DI_CORRECTED':
+                ratios = []
+                for ms in omslist:
+                    ratio = di_amplitude_ratio(ms, rawcolname, colname)
+                    warn(f'{ms}: amplitude of DI corrected / raw data = {ratio:.3f}')
+                    ratios.append(ratio)
+                rawspl = InterpolatedUnivariateSpline(freqs, scale*np.array(ratios), k=1)
             
             bigmslist=[s.strip() for s in open(o['full_mslist']).readlines()]
             obigmslist = [ms for ms in bigmslist if obsid in ms]
@@ -450,9 +534,9 @@ def run_bootstrap(o):
                 else:
                     # in this version we need to scale both the original data and the data in colname
                     t = pt.table(ms+'::SPECTRAL_WINDOW', readonly=True, ack=False)
-                    frq=t[0]['REF_FREQUENCY']
+                    frq=np.mean(t.getcol('CHAN_FREQ')[0])
                     factor=spl(frq)
-                    print(frq,factor)
+                    print(f'{frq/1e6:.1f} MHz: factor {factor:.3f}, for the raw data {rawspl(frq):.3f}')
                     t=pt.table(ms,readonly=False)
                     if o['do_wide']:
                         warn('Using DATA_SUB column in bootstrap')
@@ -466,7 +550,7 @@ def run_bootstrap(o):
                         d=t.getcol('DATA_SUB')
                     else:
                         d=t.getcol(o['colname'])
-                    d*=factor
+                    d*=rawspl(frq)
                     t.putcol('SCALED_DATA',d)
                     try:
                         dummy=t.getcoldesc(colname)
@@ -486,13 +570,7 @@ def run_bootstrap(o):
         warn('Mean bootstrap image exists, not creating it')
     else:
         warn('Creating mean bootstrap image')
-        hdus=[]
-        for obsid in Uobsid:
-            hdus.append(fits.open('image_bootstrap_'+obsid+'.app.restored.fits'))
-        for i in range(1,len(Uobsid)):
-            hdus[0][0].data+=hdus[i][0].data
-        hdus[0][0].data/=len(Uobsid)
-        hdus[0].writeto('image_bootstrap.app.mean.fits')
+        mean_image([f'image_bootstrap_{obsid}.app.restored.fits' for obsid in Uobsid], 'image_bootstrap.app.mean.fits', phasecenter=o['phasecenter'])
                 
 def driver():
     if not LOCAL_DEV:
