@@ -1273,6 +1273,10 @@ def make_model(maskname,imagename,catcher=None):
 def mask_dicomodel(indico,maskname,outdico,catcher=None,filterneg=True):
     if catcher: catcher.check()
 
+    # skip masking the dico model if user asks for it, return the same model.
+    if not o['do_mask_dicomodel']:
+        return indico.split(".")[0]
+
     should_run, comm, size, rank = _mpi_rank0_guard()
     if not should_run:
         if comm is not None and size > 1:

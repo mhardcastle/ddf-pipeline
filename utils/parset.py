@@ -116,7 +116,8 @@ option_list = (
 
     ( 'masking',    'wscms_automask_rms_factor', list,  [10, 7, 5, 3], 'WSCMS2 automask freeze sigma per (self)cal step'),
     ( 'masking',    'wscms_rescue_rms_factor',   float, None, 'WSCMS2 rescue threshold at the automask freeze (default: off)'),
-    ( 'masking',    'use_external_mask',         list,  [True, True, True, True], 'Use the external/step mask as cleanmask and calibration-model clip, per pipeline step (default: True)'),
+    ( 'masking',    'use_external_mask',         list,  [True, True, True, True], 'Use the external/step mask as cleanmask and (with do_mask_dicomodel) calibration-model clip, per pipeline step (default: True)'),
+    ( 'masking',    'do_mask_dicomodel',         bool,  True,  'Before each calibration, remove model components outside the mask and those that make the model negative. False = calibrate on the full model'),
     ( 'masking',    'thresholds',                list,  [15, 10, 10, 5], 'sigmas to use in (auto)masking for initial clean and 3 self-cals'),
     ( 'masking',    'residual_thresholds',       list,  [20, 15, 10, 5], 'SSD automask: also mask residual pixels above this many sigma, per pipeline step (DDFacet --Mask-ResidualSigTh; catches extended emission the brutal HMP model misses). 0 = off'),
     ( 'masking',    'low_threshold',             float, 3.0,   'Mask sigma for low-res masking' ),
