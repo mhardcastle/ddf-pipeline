@@ -41,7 +41,7 @@ Configuration `examples/lotss_mpi-no_low.cfg`; key parameters:
 | `masking` | `tgss = $$/TGSSADR1_7sigma_catalog.fits`, `extended_size = 2000`, `thresholds = [15, 5, 5, 5]`, `rmsfacet = True`, `force_disable_extmask = True` |
 | `control` | `restart = True`, `bootstrap = False`, `polcubes = False`, `spectral_restored = False`, `clearcache = False`, `monitor_dir = .` |
 | `machine` | cfg sets `NCPU_DDF = NCPU_killms = 40`; overridden per run below |
-| code versions | ddf-pipeline `e2c37cc` (Run 1) / `468df91` (Run 2, same pipeline code) / `5ad6460` (Runs 3–6) / `28400a9` (Run 7); DDFacet `9342496d` (`58543529` docs-only CI commit in Runs 3–6), killMS `eb27de4` (Runs 1–2, 7) / `58fa22b` (Runs 3–6) |
+| code versions | ddf-pipeline `e2c37cc` (Run 1) / `468df91` (Run 2, same pipeline code) / `5ad6460` (Runs 3–6, 8) / `28400a9` (Run 7); DDFacet `9342496d` (`58543529` docs-only CI commit in Runs 3–6, 8), killMS `eb27de4` (Runs 1–2, 7) / `58fa22b` (Runs 3–6, 8) |
 
 ## Jean Zay
 
@@ -58,10 +58,17 @@ Deux rangs par nœud ne sont pas retenus sur Jean Zay : les deux rangs dépassen
 
 | Run | Elapsed | CPU efficiency | CPU cores avg | MaxRSS/rank | Energy |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 nœud × 1 rang (2 jobs) | 71:00:00 + 03:37:15 = 74:37:15 | 63.31 % | 25.3 | 62.7 GiB | 62.66 MJ |
 | 3 nœuds × 1 rang | 1-01:58:25 | 59.92 % | 71.9 | 227.31 GiB | 63.09 MJ |
 | 6 nœuds × 1 rang | 14:43:24 | 53.31 % | 127.9 | 112.61 GiB | 70.60 MJ |
 | 12 nœuds × 1 rang | 08:59:17 | 43.38 % | 208.2 | 52.35 GiB | 79.68 MJ |
 | 24 nœuds × 1 rang | 06:05:40 | 31.64 % | 303.7 | 27.68 GiB | 95.60 MJ |
+
+The 1-node Jean Zay run was executed as **two jobs**, not a single one-shot job:
+job `533885` reached the 71 h time limit (`TIMEOUT`, 255 600 s), and job `774434`
+restarted from the existing run directory and completed in `03:37:15` (13 035 s).
+Its elapsed, CPU efficiency, energy and run-directory figures aggregate the two
+jobs; peak memory is the maximum of the two attempts.
 
 ### Run 3 — Jean Zay, 6 nodes, 1 MPI rank/node
 
@@ -535,3 +542,73 @@ rel 0.06 %; p1/p99 abs 2.65e-06/2.73e-06; max rel 2.43 %).
 
 Pic mémoire surveillé par nœud : **169,4–189,9 GiB** (moyenne 180,4 GiB), sur
 `DDF_monitor` ; les CSV bruts restent dans le répertoire de run.
+
+### Run 8 — Jean Zay, 1 node, 1 MPI rank/node (two jobs)
+
+#### Input — Configuration SLURM
+
+| Field | Value |
+| --- | --- |
+| machine | Jean Zay (cpu_p1) |
+| partition | cpu_p1 |
+| date | 2026-12-29 (job 1), 2027-01-01 (job 2) |
+| jobid | 533885 (job 1, TIMEOUT) + 774434 (job 2, restart) |
+| launcher | `slurm/jean-zay-big.slurm` |
+| nodes | 1 |
+| ntasks_per_node | 1 |
+| cpus_per_task | 40 |
+| threads_per_core | 1 |
+| exclusive | true |
+| time_limit | 71:00:00 (job 1), 100:00:00 (job 2) |
+| node CPUs | 40 physical (`NCPU_DDF = NCPU_killms = 40` in the run cfg) |
+
+#### Output — sacct
+
+| Field | Value |
+| --- | --- |
+| state | job 1 `TIMEOUT`; job 2 `COMPLETED` |
+| exit_code | job 1 `0:0` (TIMEOUT); job 2 `0:0` |
+| elapsed | `71:00:00 + 03:37:15 = 74:37:15` |
+| elapsed_s | 255 600 + 13 035 = 268 635 |
+| maxrss_gib | 692.80 GiB (job 1) / 328.81 GiB (job 2) — Slurm step aggregate anomaly, not physical |
+| averss_gib | 692.80 GiB (job 1) / 328.81 GiB (job 2) |
+| total_cpu_s | 6 803 139 s (steps `.0`: 6 418 689 + 384 450 s) |
+| cpu_capacity_threads | 40 (1 × 1 × 40) |
+| cpu_cores_avg | 25.3 |
+| cpu_efficiency_pct | 63.31 % |
+| energy_j | 62 660 509 J (62.66 MJ, 17.41 kWh; 0.233 kW average over 268 635 s) |
+
+The 1-node run was executed as two jobs: the first job (`533885`) reached the 71 h
+time limit and was cancelled, and the second job (`774434`) restarted from the
+existing run directory and completed in `03:37:15`. Elapsed, CPU efficiency and
+energy aggregate the two jobs; peak memory is the maximum of the two attempts.
+The two final restored images are `image_full_ampphase_di_m.NS.app.restored.fits`
+and `image_full_ampphase_di_m.NS.int.restored.fits` (392 MiB each); no `Traceback`
+appears in `logs/`, and the smoke check against
+`tests/data/smoke_reference_lotss.json` is `PASS` (mean 6.3711e-06 vs 6.2951e-06,
+abs 7.6e-08; std rel 3.11 %; p1/p99 abs 1.73e-06/2.27e-06; max rel 2.94 %).
+
+#### Output — Taille du répertoire de données
+
+`du -sb` total: **1 002.72 GiB** (`1 076 665 846 876` bytes; `du -sh` rounds to 1.0T).
+
+| Poste | Taille | Détail |
+| --- | ---: | --- |
+| MS après run | 472.13 GiB | 24 répertoires `.ms` (133 GiB à l'extraction ; colonnes/solutions ajoutées par le pipeline) |
+| Cache DDFacet | 208.41 GiB | 26 répertoires `*.ddfcache` |
+| `SOLSDIR` | 173.13 GiB | solutions et produits de calibration |
+| Images FITS intermédiaires | 133.68 GiB | 339 fichiers `*.fits` hors images restaurées finales |
+| Images restaurées finales | 0.76 GiB | 2 fichiers (392 MiB chacun) |
+| Solutions `.npz` | 13.98 GiB | `DDS*_merged.npz` / `*_smoothed.npz` |
+| CSV monitoring | 0.13 GiB | 6 fichiers : 2 `DDF_monitor`, 2 `DDF_io_monitor`, 2 `DDF_register` |
+| Logs | 0.16 GiB | `logs/` |
+| Autres | 0.34 GiB | DicoModel, parset, fichiers de contrôle |
+
+Inodes: `find | wc -l` = `du --inodes -s` = **6 163** entries
+(5 386 files, 561 directories, 216 symlinks).
+
+#### Output — Profil mémoire et I/O
+
+`DDF_monitor` peak per node: **62.69 GiB** (job `533885`, `r2i7n29`) and
+**57.16 GiB** (job `774434`, `r1i6n7`); maximum across both jobs **62.7 GiB/node**.
+`memTotal` is 186.78 GiB; swap stays at 0. Raw CSVs remain in the run directory.
